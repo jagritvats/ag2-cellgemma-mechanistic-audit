@@ -4,8 +4,8 @@
 
 This repository contains the complete, reproducible analysis code, programmatic manuscript verifiers (`428/428` assertions passing), publication-ready figures, and self-contained arXiv preprint bundles for two complementary mechanistic genomics studies:
 
-1. **Pilot 1 (`paper_pilot1/`):** *Cis-Regulatory Rewiring and Log-Space Baseline Dilution Resolve the AlphaGenome 2 Cell-Conditioning Paradox* ([manuscript.pdf](paper_pilot1/manuscript.pdf), [manuscript.tex](paper_pilot1/manuscript.tex), `226/226` checks PASS).
-2. **Pilot 2 (`paper_pilot2/`):** *Asymmetric Grounding, Sliding-Window Routing, and Decoder Calibration in CellGemma: A Mechanistic Audit and Training-Free Cross-Model Comparison* ([manuscript.pdf](paper_pilot2/manuscript.pdf), [manuscript.tex](paper_pilot2/manuscript.tex), `202/202` checks PASS).
+1. **Pilot 1 (`paper_pilot1/`):** *Cis-Regulatory Rewiring and Log-Space Baseline Dilution Resolve the AlphaGenome 2 Cell-Conditioning Paradox* ([manuscript.pdf](paper_pilot1/manuscript.pdf), [manuscript.tex](paper_pilot1/manuscript.tex), Zenodo DOI: [10.5281/zenodo.24852435](https://doi.org/10.5281/zenodo.24852435), `226/226` checks PASS).
+2. **Pilot 2 (`paper_pilot2/`):** *Asymmetric Grounding, Sliding-Window Routing, and Decoder Calibration in CellGemma: A Mechanistic Audit and Training-Free Cross-Model Comparison* ([manuscript.pdf](paper_pilot2/manuscript.pdf), [manuscript.tex](paper_pilot2/manuscript.tex), Zenodo DOI: [10.5281/zenodo.24852441](https://doi.org/10.5281/zenodo.24852441), `202/202` checks PASS).
 
 See [DASHBOARD.md](DASHBOARD.md) for all aggregate tables and [NOTICE.md](NOTICE.md) for strict license separation and AlphaGenome 2 Terms of Service compliance.
 

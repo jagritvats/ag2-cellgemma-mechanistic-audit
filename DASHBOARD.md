@@ -262,9 +262,11 @@
 
 ---
 
-## Final Repo Freeze Status (`COMPLETE — READY FOR GITHUB & ZENODO`)
-- **Preprint Bundles:** [paper_pilot1/manuscript.pdf](file:///D:/dev/research/ag2_cellgemma/paper_pilot1/manuscript.pdf) (`16` pp, `226/226` checks PASS) + [paper_pilot2/manuscript.pdf](file:///D:/dev/research/ag2_cellgemma/paper_pilot2/manuscript.pdf) (`12` pp, `202/202` checks PASS) = **`428 / 428` programmatic numerical assertions passing**, `0` LaTeX errors/warnings/Overfull `\hbox`es.
-- **ToS & Hygiene Freeze:** `0` executable `sklearn` / fitted ML imports across `src/ag2_*`, `paper_pilot1/`, and `paper_pilot2/`; `0` raw AlphaGenome 2 files tracked or outside gitignored `results/raw/` & `results/cache/`; [NOTICE.md](file:///D:/dev/research/ag2_cellgemma/NOTICE.md) and [.gitignore](file:///D:/dev/research/ag2_cellgemma/.gitignore) verified.
+## Final Repo Freeze & Publication Status (`PUBLISHED & HARD-CLOSED`)
+- **GitHub Repository:** `https://github.com/jagritvats/ag2-cellgemma-mechanistic-audit` (`163` verified files, `0` secrets, `0` raw AlphaGenome 2 files).
+- **Pilot 1 Zenodo Preprint (`cc-by-4.0` + Non-Commercial AG2 Reproduction Notice):** DOI `10.5281/zenodo.24852435` (`https://doi.org/10.5281/zenodo.24852435`) — [paper_pilot1/manuscript.pdf](file:///D:/dev/research/ag2_cellgemma/paper_pilot1/manuscript.pdf) (`16` pp, `226/226` checks PASS).
+- **Pilot 2 Zenodo Preprint (`apache-2.0`, cross-linked to GitHub + Pilot 1 DOI):** DOI `10.5281/zenodo.24852441` (`https://doi.org/10.5281/zenodo.24852441`) — [paper_pilot2/manuscript.pdf](file:///D:/dev/research/ag2_cellgemma/paper_pilot2/manuscript.pdf) (`12` pp, `202/202` checks PASS).
+- **Combined Verification & ToS Freeze:** **`428 / 428`** programmatic numerical assertions passing, `0` LaTeX errors/warnings/Overfull `\hbox`es, `0` executable `sklearn` / fitted ML imports across `src/ag2_*`, `paper_pilot1/`, and `paper_pilot2/`; [NOTICE.md](file:///D:/dev/research/ag2_cellgemma/NOTICE.md) and [.gitignore](file:///D:/dev/research/ag2_cellgemma/.gitignore) verified.
 
 ---
 
