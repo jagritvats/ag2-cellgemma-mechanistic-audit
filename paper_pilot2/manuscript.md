@@ -186,6 +186,8 @@ Our findings unify seemingly contradictory behaviors of text-native perturbation
 
 All data analyzed are public, de-identified cell-line and PBMC datasets (Tahoe-100M, Replogle 2022, GSE96583, STRING v12). Code and CellGemma audit summaries are released under Apache 2.0 (matching `google/cellgemma-e4b`). All Phase 2 comparisons touching AlphaGenome 2 `encode_cells()` embeddings comply strictly with the AlphaGenome 2 API Terms of Service: (i) zero machine-learning models, classifiers, regressors, or learned orthogonal alignments were trained or fitted on any AlphaGenome 2 output; (ii) zero AlphaGenome 1 weights were used; and (iii) zero raw AlphaGenome 2 embedding arrays are redistributed in tracked repository paths (raw caches reside strictly in gitignored `results/raw/` and `results/cache/`; reproducing Phase 2 requires supplying one's own `ALPHAGENOME_API_KEY`). All figures and tables are programmatically verified by `verify_manuscript_numbers.py`.
 
+**Use of AI Tools:** AI coding and writing assistants were used for code implementation, plotting, and manuscript editing/formatting. The author directed the study design, programmatically verified all reported results against primary experimental outputs, and takes full responsibility for the content of the manuscript.
+
 ---
 
 ## References

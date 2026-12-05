@@ -16,6 +16,7 @@ See [DASHBOARD.md](DASHBOARD.md) for all aggregate tables and [NOTICE.md](NOTICE
 - **Code & CellGemma (`google/cellgemma-e4b`) artifacts:** Licensed under **Apache License 2.0** ([LICENSE](LICENSE)).
 - **AlphaGenome 2 API outputs are NOT redistributed:** All raw API responses, gradient arrays, `encode_cells()` embeddings, `delta_z` arrays, and raw `score_variant` dumps are excluded via `.gitignore` and kept strictly local. Reproducing AlphaGenome 2 results requires your own non-commercial `ALPHAGENOME_API_KEY` under the AlphaGenome Terms of Service (non-commercial research only, no clinical/diagnostic use, and no training of machine learning models on API outputs).
 - **Strictly training-free AG2 diagnostics:** Zero ML classifiers, regressors, linear probes, Ridge/Lasso/SVM/MLP models, or fitted Procrustes projections are trained on AlphaGenome 2 outputs anywhere in this repository. All AG2 analyses use training-free statistics (PERMANOVA $R^2$, pure-SciPy silhouette, centroid SNR, raw-score Mann–Whitney U AUROC, circular-shift permutation tests, Mantel RSA, Song/Murphy debiased linear CKA, mutual $k$-NN overlap, and exact analytical log-to-linear transforms).
+- **Use of AI Tools:** AI coding and writing assistants were used for code implementation, plotting, and manuscript editing/formatting. The author directed the study design, programmatically verified all reported results against primary experimental outputs, and takes full responsibility for the content of the manuscript.
 
 ---
 

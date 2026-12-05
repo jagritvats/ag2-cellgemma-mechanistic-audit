@@ -221,6 +221,8 @@ python src/ag2_conditioning/phase1_reviewer2_audit.py
 python src/ag2_conditioning/phase1_figures.py
 ```
 
+**Use of AI Tools:** AI coding and writing assistants were used for code implementation, plotting, and manuscript editing/formatting. The author directed the study design, programmatically verified all reported results against primary experimental outputs, and takes full responsibility for the content of the manuscript.
+
 ---
 
 ## References
