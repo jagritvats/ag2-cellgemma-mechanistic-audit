@@ -1,0 +1,82 @@
+{
+  "matrix_id": "MA0493.3",
+  "name": "KLF1",
+  "base_id": "MA0493",
+  "version": 3,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0493.3.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA0493/versions",
+  "sites_url": null,
+  "pfm": {
+    "A": [
+      1.0,
+      1.0,
+      1.0,
+      125.0,
+      1.0,
+      1.0,
+      82.0,
+      1.0
+    ],
+    "C": [
+      1.0,
+      1.0,
+      1.0,
+      529.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "G": [
+      998.0,
+      998.0,
+      998.0,
+      1.0,
+      998.0,
+      675.0,
+      896.0,
+      998.0
+    ],
+    "T": [
+      1.0,
+      1.0,
+      1.0,
+      346.0,
+      1.0,
+      324.0,
+      21.0,
+      1.0
+    ]
+  },
+  "class": [
+    "C2H2 zinc finger factors"
+  ],
+  "family": [
+    "Three-zinc finger Kruppel-related"
+  ],
+  "tfe_id": [],
+  "medline": [
+    "7682653"
+  ],
+  "pazar_tf_id": [],
+  "remap_tf_name": "KLF1",
+  "source": "27852650",
+  "tax_group": "vertebrates",
+  "type": "ChIP-seq",
+  "tfe_ids": [],
+  "pubmed_ids": [
+    "7682653"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+    "Q13351"
+  ],
+  "species": [
+    {
+      "tax_id": 9606,
+      "name": "Homo sapiens"
+    }
+  ],
+  "tffm": null
+}

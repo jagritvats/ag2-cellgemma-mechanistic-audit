@@ -1,0 +1,26 @@
+# Secrets & virtual environments
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Raw downloaded datasets & HF model assets
+data/gse96583/*.gz
+data/gse96583/*.h5ad
+data/cellgemma_assets/
+*.h5ad
+
+# AlphaGenome 2 API raw responses & derived arrays (NEVER redistribute under AG2 ToS)
+results/raw/
+results/cache/
+*_gradients.npz
+*_gradients*.npy
+*_delta_z.npz
+*_delta_z*.npy
+*_embeddings*.npy
+*_embeddings*.npz
+*score_variant*.json
+*score_variant*.csv
+*score_variant*.parquet
+*drawB*.npz

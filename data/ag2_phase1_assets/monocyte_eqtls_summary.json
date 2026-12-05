@@ -1,0 +1,448 @@
+{
+  "n_datasets_queried": 17,
+  "raw_download_dir": "E:\\research\\ag2_cellgemma_data\\eqtl_catalogue_susie",
+  "total_raw_download_mb": 56.41,
+  "all_in_131kb_window": {
+    "total": 9246,
+    "unique_gene_variant_pairs": 3813,
+    "unique_genes": 82,
+    "proximal_le_2kb": 678,
+    "distal_gt_2kb": 8568
+  },
+  "all_pip_ge_0_5": {
+    "total": 159,
+    "unique_gene_variant_pairs": 89,
+    "unique_genes": 46,
+    "proximal_le_2kb": 47,
+    "distal_gt_2kb": 112
+  },
+  "by_condition_class_all": {
+    "ifn_stim": {
+      "total": 1668,
+      "unique_gene_variant_pairs": 1280,
+      "unique_genes": 41,
+      "proximal_le_2kb": 101,
+      "distal_gt_2kb": 1567
+    },
+    "ifn_viral_stim": {
+      "total": 1487,
+      "unique_gene_variant_pairs": 1153,
+      "unique_genes": 56,
+      "proximal_le_2kb": 159,
+      "distal_gt_2kb": 1328
+    },
+    "lps_stim": {
+      "total": 3187,
+      "unique_gene_variant_pairs": 1788,
+      "unique_genes": 48,
+      "proximal_le_2kb": 203,
+      "distal_gt_2kb": 2984
+    },
+    "naive": {
+      "total": 2904,
+      "unique_gene_variant_pairs": 1965,
+      "unique_genes": 59,
+      "proximal_le_2kb": 215,
+      "distal_gt_2kb": 2689
+    }
+  },
+  "by_condition_class_pip_ge_0_5": {
+    "ifn_stim": {
+      "total": 24,
+      "unique_gene_variant_pairs": 19,
+      "unique_genes": 16,
+      "proximal_le_2kb": 8,
+      "distal_gt_2kb": 16
+    },
+    "ifn_viral_stim": {
+      "total": 54,
+      "unique_gene_variant_pairs": 40,
+      "unique_genes": 30,
+      "proximal_le_2kb": 15,
+      "distal_gt_2kb": 39
+    },
+    "lps_stim": {
+      "total": 38,
+      "unique_gene_variant_pairs": 30,
+      "unique_genes": 25,
+      "proximal_le_2kb": 11,
+      "distal_gt_2kb": 27
+    },
+    "naive": {
+      "total": 43,
+      "unique_gene_variant_pairs": 34,
+      "unique_genes": 25,
+      "proximal_le_2kb": 13,
+      "distal_gt_2kb": 30
+    }
+  },
+  "naive_pip_ge_0_5": {
+    "total": 43,
+    "unique_gene_variant_pairs": 34,
+    "unique_genes": 25,
+    "proximal_le_2kb": 13,
+    "distal_gt_2kb": 30
+  },
+  "ifn_and_viral_stim_pip_ge_0_5": {
+    "total": 78,
+    "unique_gene_variant_pairs": 57,
+    "unique_genes": 38,
+    "proximal_le_2kb": 23,
+    "distal_gt_2kb": 55
+  },
+  "stim_specific_pip_ge_0_5": {
+    "total": 79,
+    "unique_gene_variant_pairs": 56,
+    "unique_genes": 37,
+    "proximal_le_2kb": 20,
+    "distal_gt_2kb": 59
+  },
+  "ifn_viral_stim_specific_pip_ge_0_5": {
+    "total": 57,
+    "unique_gene_variant_pairs": 43,
+    "unique_genes": 31,
+    "proximal_le_2kb": 15,
+    "distal_gt_2kb": 42
+  },
+  "by_panel_group_pip_ge_0_5": {
+    "constitutive_ctrl": {
+      "total": 38,
+      "unique_gene_variant_pairs": 23,
+      "unique_genes": 11,
+      "proximal_le_2kb": 10,
+      "distal_gt_2kb": 28
+    },
+    "downregulated": {
+      "total": 17,
+      "unique_gene_variant_pairs": 8,
+      "unique_genes": 5,
+      "proximal_le_2kb": 0,
+      "distal_gt_2kb": 17
+    },
+    "isg_up": {
+      "total": 104,
+      "unique_gene_variant_pairs": 58,
+      "unique_genes": 30,
+      "proximal_le_2kb": 37,
+      "distal_gt_2kb": 67
+    }
+  },
+  "by_panel_group_ifn_viral_pip_ge_0_5": {
+    "constitutive_ctrl": {
+      "total": 17,
+      "unique_gene_variant_pairs": 12,
+      "unique_genes": 8,
+      "proximal_le_2kb": 6,
+      "distal_gt_2kb": 11
+    },
+    "downregulated": {
+      "total": 7,
+      "unique_gene_variant_pairs": 5,
+      "unique_genes": 3,
+      "proximal_le_2kb": 0,
+      "distal_gt_2kb": 7
+    },
+    "isg_up": {
+      "total": 54,
+      "unique_gene_variant_pairs": 40,
+      "unique_genes": 27,
+      "proximal_le_2kb": 17,
+      "distal_gt_2kb": 37
+    }
+  },
+  "canonical_5_isg_pip_ge_0_5_examples": [
+    {
+      "gene_symbol": "MX1",
+      "ensembl_id": "ENSG00000157601",
+      "study_label": "Quach_2016",
+      "sample_group": "monocyte_LPS",
+      "condition_class": "lps_stim",
+      "variant": "chr21_41426246_A_C",
+      "rsid": "rs464138",
+      "pip": 0.993579369688475,
+      "beta": -0.335216,
+      "signed_dist_to_tss": 7,
+      "distance_bin": "proximal_le_2kb",
+      "is_stim_specific_pip50": false
+    },
+    {
+      "gene_symbol": "MX1",
+      "ensembl_id": "ENSG00000157601",
+      "study_label": "Quach_2016",
+      "sample_group": "monocyte_R848",
+      "condition_class": "ifn_viral_stim",
+      "variant": "chr21_41426246_A_C",
+      "rsid": "rs464138",
+      "pip": 0.989012933859774,
+      "beta": -0.895122,
+      "signed_dist_to_tss": 7,
+      "distance_bin": "proximal_le_2kb",
+      "is_stim_specific_pip50": false
+    },
+    {
+      "gene_symbol": "MX1",
+      "ensembl_id": "ENSG00000157601",
+      "study_label": "Quach_2016",
+      "sample_group": "monocyte_naive",
+      "condition_class": "naive",
+      "variant": "chr21_41426246_A_C",
+      "rsid": "rs464138",
+      "pip": 0.968543988479978,
+      "beta": -0.31569,
+      "signed_dist_to_tss": 7,
+      "distance_bin": "proximal_le_2kb",
+      "is_stim_specific_pip50": false
+    },
+    {
+      "gene_symbol": "OAS1",
+      "ensembl_id": "ENSG00000089127",
+      "study_label": "Fairfax_2014",
+      "sample_group": "monocyte_naive",
+      "condition_class": "naive",
+      "variant": "chr12_112919388_G_A",
+      "rsid": "rs10774671",
+      "pip": 0.897604378431176,
+      "beta": -0.805753,
+      "signed_dist_to_tss": 12426,
+      "distance_bin": "distal_gt_2kb",
+      "is_stim_specific_pip50": false
+    },
+    {
+      "gene_symbol": "OAS1",
+      "ensembl_id": "ENSG00000089127",
+      "study_label": "Fairfax_2014",
+      "sample_group": "monocyte_LPS2",
+      "condition_class": "lps_stim",
+      "variant": "chr12_112919388_G_A",
+      "rsid": "rs10774671",
+      "pip": 0.51867404174817,
+      "beta": 1.16591,
+      "signed_dist_to_tss": 12426,
+      "distance_bin": "distal_gt_2kb",
+      "is_stim_specific_pip50": false
+    }
+  ],
+  "per_dataset_stats": [
+    {
+      "dataset_id": "QTD000001",
+      "study_label": "Alasoo_2018",
+      "sample_group": "macrophage_naive",
+      "condition_label": "naive",
+      "condition_class": "naive",
+      "sample_size": 84,
+      "raw_file_bytes": 2074939,
+      "n_raw_rows": 71634,
+      "n_panel_gene_rows": 73,
+      "n_in_131kb_window": 73,
+      "n_pip_ge_0_5": 1
+    },
+    {
+      "dataset_id": "QTD000006",
+      "study_label": "Alasoo_2018",
+      "sample_group": "macrophage_IFNg",
+      "condition_label": "IFNg_18h",
+      "condition_class": "ifn_stim",
+      "sample_size": 84,
+      "raw_file_bytes": 1857478,
+      "n_raw_rows": 61056,
+      "n_panel_gene_rows": 584,
+      "n_in_131kb_window": 244,
+      "n_pip_ge_0_5": 3
+    },
+    {
+      "dataset_id": "QTD000021",
+      "study_label": "BLUEPRINT",
+      "sample_group": "monocyte",
+      "condition_label": "naive",
+      "condition_class": "naive",
+      "sample_size": 191,
+      "raw_file_bytes": 10099722,
+      "n_raw_rows": 284106,
+      "n_panel_gene_rows": 1732,
+      "n_in_131kb_window": 978,
+      "n_pip_ge_0_5": 11
+    },
+    {
+      "dataset_id": "QTD000081",
+      "study_label": "Fairfax_2014",
+      "sample_group": "monocyte_naive",
+      "condition_label": "naive",
+      "condition_class": "naive",
+      "sample_size": 420,
+      "raw_file_bytes": 7139636,
+      "n_raw_rows": 224952,
+      "n_panel_gene_rows": 2113,
+      "n_in_131kb_window": 1310,
+      "n_pip_ge_0_5": 14
+    },
+    {
+      "dataset_id": "QTD000082",
+      "study_label": "Fairfax_2014",
+      "sample_group": "monocyte_IFN24",
+      "condition_label": "IFNg_24h",
+      "condition_class": "ifn_stim",
+      "sample_size": 370,
+      "raw_file_bytes": 7226826,
+      "n_raw_rows": 229997,
+      "n_panel_gene_rows": 2013,
+      "n_in_131kb_window": 1424,
+      "n_pip_ge_0_5": 21
+    },
+    {
+      "dataset_id": "QTD000083",
+      "study_label": "Fairfax_2014",
+      "sample_group": "monocyte_LPS2",
+      "condition_label": "LPS_2h",
+      "condition_class": "lps_stim",
+      "sample_size": 256,
+      "raw_file_bytes": 4330120,
+      "n_raw_rows": 138988,
+      "n_panel_gene_rows": 1633,
+      "n_in_131kb_window": 1513,
+      "n_pip_ge_0_5": 8
+    },
+    {
+      "dataset_id": "QTD000084",
+      "study_label": "Fairfax_2014",
+      "sample_group": "monocyte_LPS24",
+      "condition_label": "LPS_24h",
+      "condition_class": "lps_stim",
+      "sample_size": 325,
+      "raw_file_bytes": 6377101,
+      "n_raw_rows": 210236,
+      "n_panel_gene_rows": 1212,
+      "n_in_131kb_window": 868,
+      "n_pip_ge_0_5": 12
+    },
+    {
+      "dataset_id": "QTD000752",
+      "study_label": "Kim-Hellmuth_2017",
+      "sample_group": "monocyte_naive",
+      "condition_label": "naive",
+      "condition_class": "naive",
+      "sample_size": 96,
+      "raw_file_bytes": 1956689,
+      "n_raw_rows": 71336,
+      "n_panel_gene_rows": 157,
+      "n_in_131kb_window": 156,
+      "n_pip_ge_0_5": 1
+    },
+    {
+      "dataset_id": "QTD000753",
+      "study_label": "Kim-Hellmuth_2017",
+      "sample_group": "monocyte_IVT_6h",
+      "condition_label": "IVT_6h",
+      "condition_class": "ifn_viral_stim",
+      "sample_size": 96,
+      "raw_file_bytes": 565766,
+      "n_raw_rows": 20014,
+      "n_panel_gene_rows": 177,
+      "n_in_131kb_window": 161,
+      "n_pip_ge_0_5": 0
+    },
+    {
+      "dataset_id": "QTD000754",
+      "study_label": "Kim-Hellmuth_2017",
+      "sample_group": "monocyte_IVT_90min",
+      "condition_label": "IVT_90min",
+      "condition_class": "ifn_viral_stim",
+      "sample_size": 96,
+      "raw_file_bytes": 1652727,
+      "n_raw_rows": 57957,
+      "n_panel_gene_rows": 232,
+      "n_in_131kb_window": 215,
+      "n_pip_ge_0_5": 1
+    },
+    {
+      "dataset_id": "QTD000755",
+      "study_label": "Kim-Hellmuth_2017",
+      "sample_group": "monocyte_LPS_6h",
+      "condition_label": "LPS_6h",
+      "condition_class": "lps_stim",
+      "sample_size": 96,
+      "raw_file_bytes": 1576960,
+      "n_raw_rows": 58238,
+      "n_panel_gene_rows": 367,
+      "n_in_131kb_window": 311,
+      "n_pip_ge_0_5": 1
+    },
+    {
+      "dataset_id": "QTD000409",
+      "study_label": "Quach_2016",
+      "sample_group": "monocyte_naive",
+      "condition_label": "naive",
+      "condition_class": "naive",
+      "sample_size": 200,
+      "raw_file_bytes": 3307282,
+      "n_raw_rows": 106639,
+      "n_panel_gene_rows": 469,
+      "n_in_131kb_window": 387,
+      "n_pip_ge_0_5": 16
+    },
+    {
+      "dataset_id": "QTD000414",
+      "study_label": "Quach_2016",
+      "sample_group": "monocyte_LPS",
+      "condition_label": "LPS_6h",
+      "condition_class": "lps_stim",
+      "sample_size": 184,
+      "raw_file_bytes": 2805624,
+      "n_raw_rows": 87436,
+      "n_panel_gene_rows": 623,
+      "n_in_131kb_window": 495,
+      "n_pip_ge_0_5": 17
+    },
+    {
+      "dataset_id": "QTD000424",
+      "study_label": "Quach_2016",
+      "sample_group": "monocyte_R848",
+      "condition_label": "R848_6h",
+      "condition_class": "ifn_viral_stim",
+      "sample_size": 191,
+      "raw_file_bytes": 2591603,
+      "n_raw_rows": 79647,
+      "n_panel_gene_rows": 882,
+      "n_in_131kb_window": 536,
+      "n_pip_ge_0_5": 25
+    },
+    {
+      "dataset_id": "QTD000429",
+      "study_label": "Quach_2016",
+      "sample_group": "monocyte_IAV",
+      "condition_label": "Influenza_6h",
+      "condition_class": "ifn_viral_stim",
+      "sample_size": 198,
+      "raw_file_bytes": 2749176,
+      "n_raw_rows": 90967,
+      "n_panel_gene_rows": 607,
+      "n_in_131kb_window": 536,
+      "n_pip_ge_0_5": 28
+    },
+    {
+      "dataset_id": "QTD000595",
+      "study_label": "Randolph_2021",
+      "sample_group": "monocytes_NI",
+      "condition_label": "naive",
+      "condition_class": "naive",
+      "sample_size": 89,
+      "raw_file_bytes": 49863,
+      "n_raw_rows": 1283,
+      "n_panel_gene_rows": 0,
+      "n_in_131kb_window": 0,
+      "n_pip_ge_0_5": 0
+    },
+    {
+      "dataset_id": "QTD000596",
+      "study_label": "Randolph_2021",
+      "sample_group": "monocytes_flu",
+      "condition_label": "Influenza_6h",
+      "condition_class": "ifn_viral_stim",
+      "sample_size": 89,
+      "raw_file_bytes": 49653,
+      "n_raw_rows": 1260,
+      "n_panel_gene_rows": 45,
+      "n_in_131kb_window": 39,
+      "n_pip_ge_0_5": 0
+    }
+  ]
+}

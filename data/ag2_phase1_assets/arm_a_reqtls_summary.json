@@ -1,0 +1,34 @@
+{
+  "n_arm_a_genes": 155,
+  "all_in_131kb_rows": 11450,
+  "all_pip50_rows": 232,
+  "all_pip50_unique_gene_variant_targets": 134,
+  "all_pip50_unique_genes": 66,
+  "ifn_viral_reqtl_pip50_rows": 89,
+  "ifn_viral_reqtl_pip50_unique_gene_variant_targets": 70,
+  "ifn_viral_reqtl_pip50_unique_genes": 51,
+  "ifn_viral_reqtl_pip50_distance_bins": {
+    "distal_gt_2kb": 55,
+    "proximal_le_2kb": 15
+  },
+  "ifn_viral_reqtl_pip50_by_panel_group_targets": {
+    "isg_up": 32,
+    "reqtl_extra": 27,
+    "constitutive_ctrl": 10,
+    "downregulated": 1
+  },
+  "ifn_viral_reqtl_pip50_by_panel_group_genes": {
+    "constitutive_ctrl": 7,
+    "downregulated": 1,
+    "isg_up": 23,
+    "reqtl_extra": 20
+  },
+  "orig_135_ifn_viral_reqtl_rows": 57,
+  "orig_135_ifn_viral_reqtl_unique_targets": 43,
+  "orig_135_ifn_viral_reqtl_unique_genes": 31,
+  "extra_20_ifn_viral_reqtl_rows": 32,
+  "extra_20_ifn_viral_reqtl_unique_targets": 27,
+  "extra_20_ifn_viral_reqtl_unique_genes": 20,
+  "n_snv_among_reqtl_targets": 51,
+  "n_indel_among_reqtl_targets": 19
+}

@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+
+\title{\textbf{Asymmetric Grounding, Sliding-Window Routing, and Decoder Calibration in CellGemma: A Mechanistic Audit and Training-Free Cross-Model Comparison}}
+
+\author{
+  \textbf{Jagrit Vats}\thanks{ORCID: \href{https://orcid.org/0009-0007-6256-031X}{0009-0007-6256-031X}. Correspondence: Independent Researcher, Bengaluru, India.} \\
+  \small Independent Researcher, Bengaluru, India
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Text-native single-cell perturbation models such as CellGemma (\texttt{google/cellgemma-e4b}, built on Gemma~4~E4B) translate multi-thousand-token cell-state prompts, SMILES chemical strings, and STRING protein-interaction descriptions into signed differentially expressed gene (DEG) lists decoded via an MLP \texttt{ExpressionDecoder}. Yet little is known about whether such models rely on drug-name memorization, verbatim knowledge-graph copying, internal biological inference, or decoder artifacts---or whether their latent perturbation geometry converges with sequence-to-function models such as AlphaGenome~2. Here we present a comprehensive mechanistic, architectural, and systems audit of CellGemma across primary Tahoe-100M small-molecule (\texttt{SW480}, $n=20$ drugs across named clinical and code-named tiers) and Replogle~2022 K562 CRISPRi ($n=20$ knockdowns) counterfactuals, paired with strictly training-free layerwise representational geometry against AlphaGenome~2 \texttt{encode\_cells()} embeddings. First, we uncover a sharp \emph{asymmetric grounding dissociation}: on Tahoe small molecules, drug-name memorization is decisively falsified---anonymizing names to \texttt{Compound\_X} (\texttt{D1}) produces zero significant drop ($\Delta r = -0.0069$, $p=0.349$), and under zero-MOA-overlap conflict (\texttt{D2\_swap}) CellGemma follows SMILES over drug name on $19/20$ ($95\%$) compounds including $10/10$ ($100\%$) well-known clinical drugs ($J_{50}=0.806$ vs.\ $0.232$, Wilcoxon $p=3.81\times 10^{-6}$), while $100\times$ dose reduction (\texttt{D3}) strongly reshapes outputs ($J_{50}=0.176$, $\Delta r_{\text{pred}}=-0.0298$, $p=0.0215$). Conversely, on K562 CRISPRi, removing STRING context (\texttt{C1}) collapses $\text{NDCG}@100$ by $-0.280$ ($0.784 \rightarrow 0.503$, $p=1.91\times 10^{-6}$), and under zero-partner-overlap swap (\texttt{C3\_swap}), $20/20$ ($100\%$) knockdowns follow swapped STRING partner identities over the target gene symbol ($J_{50}=0.521$ vs.\ $0.035$, $p=1.91\times 10^{-6}$)---yet literal STRING-partner copying is only $1.86\%$ ($2.7\times$ higher on false positives than true DEGs), proving semantic neighborhood inference rather than verbatim copying. Second, layerwise training-free Mantel RSA, debiased linear CKA, and mutual $k$-NN across all 43 layers against AlphaGenome~2 $\Delta z$ expose a two-factor causal split behind \texttt{C1}'s collapse: Gemma~4's 512-token \texttt{sliding\_attention} barrier at layers $0$--$4$ breaks at the first \texttt{full\_attention} layer (Layer~5), driving \texttt{C0} alignment at \texttt{Target:} to peak RSA $=0.850$ (Layer~28), debiased CKA $=0.810$ (Layer~27), and $\text{mKNN}@5 = 0.730$ ($z=+9.99$, $p=10^{-4}$); causal routing interventions show $\sim 0\%$ length/topology effect, $\sim 43\%$ RSA / $65$--$69\%$ CKA from 4,000-token sliding-window routing decay, and $\sim 57\%$ RSA / $31$--$35\%$ CKA from real STRING partner semantics. Third, we expose an \texttt{ExpressionDecoder} \texttt{BatchNorm1d} list-length potency coupling that drives $96.2\%$ of K562's $256\rightarrow 2048$-token residual gain (vs.\ $30.5\%$ in Tahoe) and causes a stark calibration guard split: fixing $(\text{len\_up}, \text{len\_down})$ to training means improves $19/20$ ($95\%$) active Stage~B K562 knockdowns (RMSE $0.1266\rightarrow 0.1160$) but degrades $0/5$ ($0\%$) weak unselected Phase~0 K562 knockdowns ($+46.8\%$ RMSE, $1.80\times$ L2 overshoot), proving constant list-length override is unsafe across weak or null perturbations. Finally, anchor ablations confirm genuine internal residual subtraction ($18/20$ collapse under \texttt{M1\_shuffle}, $p=1.34\times 10^{-5}$), 5-seed \texttt{MeanDelta} consensus quantifies a $5\times$ test-time compute trade-off ($r_{\text{pred,std}}: 0.4608\rightarrow 0.4848$, $r_{\text{pred,bn0}}: 0.5143\rightarrow 0.5630$), and a CPU-resident per-layer-embedding recipe yields $>60\times$ consumer-GPU speedup ($2.68\,$GiB peak VRAM, $5.97$--$8.97\,$tok/s) with $1.000$ sign parity ($r_{\text{LFC}}=0.9864$) against \texttt{bf16}.
+\end{abstract}
+
+\section{Introduction}
+
+Foundation models for single-cell perturbation biology have recently diverged into two distinct paradigms. Sequence-to-function models such as AlphaGenome~2~\cite{avsec2026ag2} map genomic DNA directly to expression conditioned on compressed single-cell transcriptomic latents (\texttt{encode\_cells()}). By contrast, text-native perturbation language models such as CellGemma (\texttt{google/cellgemma-e4b})~\cite{cellgemma2026}, built atop the 8.45B-parameter Gemma~4~E4B architecture~\cite{gemma42026}, serialize a baseline cell's top-1,000 expressed genes (\texttt{Source:}), a natural-language perturbation specification (chemical name, SMILES string, and concentration for small molecules; gene symbol plus STRING protein-interaction description for CRISPRi knockdowns), and a dataset-specific mean-shift anchor into a $\sim 4{,}100$--$4{,}800$-token prompt, autoregressively generate signed differentially expressed gene tokens (\texttt{+GENE}/\texttt{-GENE}), and map ranked token lists to continuous $\log_1\text{p}$ expression deltas through a lightweight per-assay MLP \texttt{ExpressionDecoder}~\cite{cellgemma2026}.
+
+This hybrid LLM-plus-decoder design raises five urgent mechanistic and systems questions that standard aggregate benchmarks leave unanswered:
+\begin{enumerate}
+  \item \textbf{Grounding vs.\ memorization and copying:} Do small-molecule predictions reflect chemical-structure reasoning from SMILES or drug-name memorization from pretraining? Do CRISPRi predictions exploit internal gene-biology representations, verbatim copying of STRING interaction partners from the prompt, or semantic neighborhood inference?
+  \item \textbf{Cross-model convergence and attention routing:} Does CellGemma's internal perturbation geometry align with an orthogonal DNA-trained encoder (AlphaGenome~2 \texttt{encode\_cells()}) without training any mapping, and how does Gemma~4's hybrid 512-token \texttt{sliding\_attention} / periodic \texttt{full\_attention} schedule govern information flow across 4,000-token prompts?
+  \item \textbf{Decoder calibration vs.\ token-budget plateaus:} How much of CellGemma's accuracy gain between 256 and 2,048 generated tokens reflects genuine tail-gene biology versus \texttt{BatchNorm1d} amplitude un-blunting inside \texttt{ExpressionDecoder}, and is overriding list lengths to training means safe across weak or null perturbations?
+  \item \textbf{Residual arithmetic and sampling variance:} Does CellGemma genuinely subtract the prompt's mean-shift anchor internally, and how much variance does $t=0.7$ decoding introduce across random seeds?
+  \item \textbf{Consumer-GPU reproducibility:} Why does naive \texttt{device\_map="auto"} collapse Gemma~4~E4B to $\sim 0.08\,$tok/s under $<4\,$GiB free VRAM, and can 4-bit NF4 quantization preserve \texttt{bf16} biological fidelity?
+\end{enumerate}
+
+We answer all five questions through controlled counterfactual ablations on Tahoe-100M~\cite{zhang2025tahoe} and Replogle~2022 K562~\cite{replogle2022}, strictly training-free representational geometry~\cite{kriegeskorte2008,song2012hsic,huh2024platonic}, exact decoder decomposition, and hardware-level profiling.
+
+\section{Results}
+
+\subsection{Asymmetric Perturbation Grounding: Tahoe Small Molecules (\texorpdfstring{\texttt{D0--D3}}{D0-D3}) vs.\ K562 CRISPRi (\texorpdfstring{\texttt{C0--C3}}{C0-C3})}
+
+To test how CellGemma grounds perturbation identity across modalities, we constructed matched 20-perturbation counterfactual suites on Tahoe-100M \texttt{SW480} \texttt{plate3} (10 well-known clinical drugs vs.\ 10 opaque code-named compounds, all paired with zero-MOA-overlap partners) and Replogle~2022 K562 CRISPRi (the exact 20 active essential-gene knockdowns profiled in AlphaGenome~2 \texttt{encode\_cells()}, paired with zero-STRING-partner-overlap donors; all 160 prompts evaluated at greedy $t=0.0$, 512 tokens; Table~\ref{tab:grounding}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Asymmetric perturbation grounding across Tahoe small-molecule (\texttt{D0--D3}, $n=20$) and K562 CRISPRi (\texttt{C0--C3\_swap}, $n=20$) counterfactuals.} All runs use greedy decoding ($t=0.0$, 512 tokens; $100\%$ valid vocabulary). $r_{\text{pred,std}}$ and $r_{\text{res,std}}$ denote measured-gene Pearson correlation under the standard \texttt{ExpressionDecoder}; $r_{\text{res,bn0}}$ uses fixed \texttt{bn0\_mean} lengths. Global mean-shift baselines: Tahoe $r_{\text{mean}}=0.1942$; K562 $r_{\text{mean}}=0.5564$. Paired Wilcoxon $p$-values compare against baseline \texttt{D0}/\texttt{C0} (or dual-scored conflict arms).}
+\label{tab:grounding}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrl@{}}
+\toprule
+\textbf{Dataset / Arm} & \textbf{Perturbation Prompt} & \textbf{P@50} & \textbf{NDCG@100} & \textbf{$r_{\text{pred,std}}$} & \textbf{$r_{\text{res,std}}$} & \textbf{$r_{\text{res,bn0}}$} & \textbf{$J_{50}$ vs.\ base} & \textbf{Key Paired Test / Diagnostic} \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\emph{Tahoe-100M SW480 Small Molecules ($n=20$: 10 Named Clinical + 10 Code-Named; $\text{bn0\_art}=0.0000$)}} \\
+\texttt{D0} (Baseline) & Name + SMILES + $5\,\mu\text{M}$ & $0.202$ & $0.4241$ & $0.2944$ & $0.2199$ & $0.2369$ & $1.000$ & Named $0.2898$, Code $0.2990$ \\
+\texttt{D1} (Anon.\ Name) & \texttt{Compound\_X} + SMILES & $0.203$ & $0.4184$ & $0.2875$ & $0.2107$ & $0.2292$ & $0.692$ & $\Delta r=-0.0069$ ($p=0.349$ NS; Code $-0.0009$) \\
+\texttt{D2\_swap} (vs.\ Name $i$) & Name $i$ + SMILES $j$ (0 MOA) & $0.152$ & $0.3481$ & $0.2509$ & $0.1620$ & $0.1642$ & $0.232$ & Follows Name: \textbf{1/20 (5\%)} \\
+\texttt{D2\_swap} (vs.\ SMILES $j$) & \emph{Dual-scored vs.\ SMILES $j$} & $0.197$ & $0.4063$ & $0.2837$ & $0.2051$ & --- & \textbf{0.806} & \textbf{19/20 follow SMILES} ($p=3.81\times 10^{-6}$; Named \textbf{10/10}) \\
+\texttt{D3} ($100\times$ Low Dose) & Name + SMILES + $0.05\,\mu\text{M}$ & $0.155$ & $0.3506$ & $0.2646$ & $0.1809$ & $0.1846$ & \textbf{0.176} & $\Delta r_{\text{pred}}=-0.0298$ ($p=0.0215$); $\Delta r_{\text{res}}=-0.0389$ ($p=0.0400$) \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\emph{Replogle~2022 K562 CRISPRi ($n=20$ Active Essential KDs; $\text{bn0\_art}\le 0.0033$, $>92$--$99.7\%$ true LLM drop)}} \\
+\texttt{C0} (Full STRING KG) & Symbol $i$ + STRING($i$) & $0.494$ & $0.7835$ & $0.5640$ & $0.1973$ & $0.4949$ & $1.000$ & Copy rate $=1.86\%$ (FP $2.32\%$ vs.\ TP $0.85\%$) \\
+\texttt{C1} (Bare Symbol) & Symbol $i$ only (no KG) & $0.231$ & $0.5033$ & $0.5241$ & $0.0883$ & $0.3012$ & $0.196$ & $\Delta\text{NDCG}=-0.280$ ($p=1.91\times 10^{-6}$); $r_{\text{pred}}<r_{\text{mean}}$ \\
+\texttt{C2} (Masked Topology) & Symbol $i$ + masked KG($i$) & $0.194$ & $0.4532$ & $0.5208$ & $0.0860$ & $0.2793$ & $0.168$ & \texttt{C1}$-$\texttt{C2}: $\Delta r_{\text{pred}}=+0.0032$ ($p=0.674$ NS) \\
+\texttt{C3\_swap} (vs.\ Sym.\ $i$) & Symbol $i$ + STRING($j$) & $0.046$ & $0.1721$ & $0.4861$ & $0.0009$ & $0.0498$ & $0.035$ & Self-pred($i$) $=15\%$; Copy($i$) $=0.70\%$ \\
+\texttt{C3\_swap} (vs.\ KG $j$) & \emph{Dual-scored vs.\ donor $j$} & \textbf{0.473} & \textbf{0.7484} & \textbf{0.5570} & \textbf{0.1795} & \textbf{0.4845} & \textbf{0.521} & \textbf{20/20 follow KG $j$} ($p=1.91\times 10^{-6}$); Self($j$) $=55\%$, Copy $=1.99\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Tahoe small molecules: SMILES structure dominates over drug names.}
+Removing drug identity completely by replacing the name with \texttt{Compound\_X} (\texttt{D1}) caused no statistically significant accuracy loss across all 20 drugs ($\Delta r_{\text{pred,std}} = -0.0069$, Wilcoxon $p=0.349$; code-named tier $-0.0009$; named tier $-0.0129$; $\text{NDCG}@100$: $0.4241 \rightarrow 0.4184$, $p=0.546$; Figure~\ref{fig:fig1}A). Under direct zero-MOA-overlap conflict (\texttt{D2\_swap}, pairing drug name $i$ with SMILES string $j$), CellGemma followed the \textbf{SMILES string over the drug name on $19/20$ ($95\%$) compounds}, with top-50 signed Jaccard $J_{50} = 0.806$ against SMILES donor \texttt{D0}$(j)$ versus $0.232$ against name target \texttt{D0}$(i)$ (paired Wilcoxon $p=3.81\times 10^{-6}$; Figure~\ref{fig:fig1}B). Critically, SMILES dominance was \textbf{unanimous ($10/10 = 100\%$, $p=0.00195$)} on well-known clinical drugs (e.g., Bortezomib, Trametinib, Panobinostat) and $9/10$ ($p=0.00391$) on code-named compounds. Reducing prompt concentration $100\times$ (\texttt{D3}: $5\,\mu\text{M} \rightarrow 0.05\,\mu\text{M}$) dramatically rewrote predicted gene sets ($J_{50}=0.176$ vs.\ \texttt{D0}) and significantly degraded accuracy against $5\,\mu\text{M}$ ground truth ($\Delta r_{\text{pred,std}} = -0.0298$, $p=0.0215$; $\Delta r_{\text{res,std}} = -0.0389$, $p=0.0400$). Because every Tahoe arm emitted exactly $(\text{len\_up}, \text{len\_down}) = (128, 128)$, the \texttt{BatchNorm1d} length-artifact component was identically $0.0000$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_tahoe_smiles_vs_name.png}
+  \caption{\textbf{Tahoe-100M small-molecule counterfactual audit (\texttt{D0--D3}, $n=20$ drugs across named clinical and code-named tiers).} \textbf{(A)} Performance across \texttt{D0} (baseline), \texttt{D1} (\texttt{Compound\_X} anonymization: NS drop, $p=0.349$), \texttt{D2\_swap}, and \texttt{D3} ($100\times$ lower dose: $p=0.0215$) stratified by named clinical ($n=10$) vs.\ code-named ($n=10$) drugs. \textbf{(B)} Dual-scored in-set conflict (\texttt{D2\_swap}): $19/20$ ($95\%$) compounds---including $10/10$ ($100\%$) named clinical drugs---track the SMILES string ($J_{50}=0.806$) rather than the drug name ($J_{50}=0.232$, Wilcoxon $p=3.81\times 10^{-6}$).}
+  \label{fig:fig1}
+\end{figure}
+
+\paragraph{K562 CRISPRi: unanimous STRING partner-identity dependence without verbatim copying.}
+In stark contrast to Tahoe small molecules, K562 CRISPRi predictions depend overwhelmingly on the STRING protein-interaction context~\cite{szklarczyk2023string} appended to the prompt (which covers $100\%$ of K562 vocabulary genes across $19{,}881$ entries, median $15$ K562 partners/entry; \texttt{kg\_audit\_summary.json}). Stripping STRING context to leave only the bare target symbol (\texttt{C0} $\rightarrow$ \texttt{C1}) unanimously degraded $20/20$ knockdowns: $\text{NDCG}@100$ plunged by $-0.280$ ($0.7835 \rightarrow 0.5033$, $p=1.91\times 10^{-6}$), residual Pearson $r_{\text{res,std}}$ fell more than half ($0.1973 \rightarrow 0.0883$, $p=1.91\times 10^{-6}$), and standard total Pearson $r_{\text{pred,std}}$ dropped below the constant global mean-shift baseline ($0.5241 < 0.5564$; Figure~\ref{fig:fig2}A). Preserving exact sentence structure and interaction counts while masking partner symbols (\texttt{C2}: \texttt{PARTNER\_1}, \texttt{PARTNER\_2}, \dots) performed indistinguishably from bare symbol \texttt{C1} (\texttt{C1}$-$\texttt{C2}: $\Delta r_{\text{pred,std}} = +0.0032$, $p=0.674$ NS; $\Delta r_{\text{res,std}} = +0.0023$, $p=0.898$ NS), ruling out prompt-format or graph-degree shortcuts.
+
+Under zero-partner-overlap conflict (\texttt{C3\_swap}: target symbol $i$ paired with STRING paragraph of unrelated knockdown $j$), \textbf{$20/20$ ($100\%$) knockdowns followed the swapped STRING KG $j$ over target symbol $i$} across every metric ($J_{50}=0.521$ vs.\ $0.035$; $\text{NDCG}@100=0.7484$ vs.\ $0.1721$; $r_{\text{res,std}}=+0.1795$ vs.\ $+0.0009$; $r_{\text{res,bn0}}=+0.4845$ vs.\ $+0.0498$; all paired Wilcoxon $p=1.91\times 10^{-6}$; Figure~\ref{fig:fig2}B). Controlling for list-length shifts confirmed that $\text{bn0\_length\_artifact} \le 0.0033$, so $>92\%$--$99.7\%$ of the \texttt{C0}$\rightarrow$\texttt{C1}/\texttt{C2}/\texttt{C3\_swap} drop is genuine LLM degradation.
+
+Crucially, however, \textbf{verbatim STRING partner copying is NOT the mechanism} (Figure~\ref{fig:fig2}C). In \texttt{C0}, only $1.86\%$ of predicted genes literally appear in the prompt's STRING partner list---and copy precision is $2.7\times$ \emph{higher} among false-positive predictions ($2.32\%$) than among true DEGs ($0.85\%$). Under \texttt{C3\_swap}, copying of donor partners $j$ remained just $1.99\%$ (vs.\ $0.70\%$ for $i$), yet \emph{self-prediction} of the unmentioned donor target gene $j$ jumped from $15\%$ (for named target $i$) to $55\%$ (for absent donor $j$)! Thus, CellGemma infers the perturbed biological complex semantically from the named interaction neighborhood rather than regurgitating prompt tokens.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_k562_string_conflict_and_copy.png}
+  \caption{\textbf{K562 CRISPRi STRING-context ablation, conflict swap, and verbatim copy audit (\texttt{C0--C3\_swap}, $n=20$ knockdowns).} \textbf{(A)} Removing STRING partner names (\texttt{C1}) or masking partner identities while preserving exact graph topology (\texttt{C2}) collapses $\text{NDCG}@100$ by $-0.280$ to $-0.330$ ($p=1.91\times 10^{-6}$); \texttt{C1} vs.\ \texttt{C2} is null ($p=0.674$). \textbf{(B)} Under \texttt{C3\_swap}, $20/20$ ($100\%$) knockdowns follow swapped STRING KG $j$ over target symbol $i$ ($J_{50}: 0.521$ vs.\ $0.035$, $p=1.91\times 10^{-6}$). \textbf{(C)} Verbatim STRING copy precision is only $1.86\%$ in \texttt{C0} ($2.32\%$ on false positives vs.\ $0.85\%$ on true DEGs) and $1.99\%$ in \texttt{C3\_swap}, while unmentioned donor self-prediction flips $15\% \rightarrow 55\%$, proving semantic neighborhood inference.}
+  \label{fig:fig2}
+\end{figure}
+
+\subsection{Gemma~4 Sliding-Window Routing and Training-Free Cross-Model Alignment with AlphaGenome~2}
+
+Why does removing STRING context (\texttt{C1}) devastate generation even though CellGemma is built on an 8.45B pretrained language model that should recognize symbols like \textit{GATA1} or \textit{RPL6}? To separate \emph{missing internal biology} from \emph{architectural routing across 4,000-token prompts}, we extracted residual-stream hidden states across all 43 layers (Layer~0 embedding + 42 decoder layers, $d=2{,}560$) for the exact 20 K562 knockdowns on \emph{one identical fixed shared \texttt{Source:} cell prompt} across six causal prompt conditions, and compared their $20\times 20$ representational geometry against AlphaGenome~2 \texttt{encode\_cells()} perturbation shifts ($\Delta z \in \mathbb{R}^{20\times 256}$, mean centroid SNR $=2.43\times$, led by \textit{GATA1} at $3.74\times$; \texttt{k562\_encode\_cells\_geometry.json}) using strictly training-free Mantel RSA~\cite{kriegeskorte2008}, Song/Murphy debiased linear CKA~\cite{song2012hsic,kornblith2019cka}, and mutual $k$-NN ($\text{mKNN}@\{3,5\}$~\cite{huh2024platonic}, $10{,}000$ exact permutations; Table~\ref{tab:phase2}, Figure~\ref{fig:fig3}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Training-free layerwise cross-model alignment between CellGemma-E4B hidden states (Layers $0$--$42$) and AlphaGenome~2 \texttt{encode\_cells()} $\Delta z$ across 20 K562 CRISPRi knockdowns ($10{,}000$ permutations, fixed shared \texttt{Source:}).} \texttt{pert\_mean} averages over perturbation-specification tokens; \texttt{target\_last} reads the final prompt token (\texttt{Target:}) immediately preceding generation. Chance $\text{mKNN}@5 = 5/19 = 0.263$.}
+\label{tab:phase2}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Condition / Probe} & \textbf{Causal Role} & \textbf{L0 RSA} & \textbf{L7 RSA} & \textbf{Peak RSA (Layer)} & \textbf{Peak Deb.\ CKA (Layer)} & \textbf{Peak mKNN@5 ($z$)} & \textbf{Mantel $p$} \\
+\midrule
+\texttt{C0\_target\_last} & Full STRING KG at \texttt{Target:} & $0.000$ & $+0.414$ & \textbf{+0.850} (L28) & \textbf{+0.810} (L27) & \textbf{0.730} ($+9.99$, L27) & $10^{-4}$ \\
+\texttt{C0\_pert\_mean} & Full STRING KG local tokens & $+0.779$ & $+0.355$ & $+0.814$ (L15) & $+0.807$ (L18) & $0.640$ ($+8.18$, L22) & $10^{-4}$ \\
+\texttt{C1\_pert\_mean} & Bare symbol local tokens & $+0.203$ & \textbf{+0.750} & \textbf{+0.750} (L7) & \textbf{+0.807} (L7) & $0.550$ ($+6.12$, L7) & $10^{-4}$ \\
+\texttt{C1\_target\_last} & Bare symbol 4k tokens upstream & $0.000$ & $-0.011$ & $+0.188$ (L36) & $+0.300$ (L23) & $0.450$ ($+4.01$, L21) & $0.0046$ \\
+\texttt{C1\_late\_only\_target\_last} & Bare symbol placed right before \texttt{Target:} & $0.000$ & $+0.066$ & \textbf{+0.475} (L17) & \textbf{+0.633} (L27) & $0.520$ ($+5.68$, L18) & $10^{-4}$ \\
+\texttt{C1\_repeat\_late\_target\_last} & Bare symbol repeated right before \texttt{Target:} & $0.000$ & $+0.034$ & $+0.432$ (L22) & \textbf{+0.650} (L27) & \textbf{0.580} ($+7.03$, L18) & $0.0002$ \\
+\texttt{C2\_target\_last} & Masked KG topology (no partner names) & $0.000$ & $+0.035$ & $+0.188$ (L37) & $+0.237$ (L33) & $0.420$ ($+3.51$, L20) & $0.0026$ \\
+\texttt{C1\_pad\_target\_last} & Length-matched neutral filler padding & $0.000$ & $-0.004$ & $+0.090$ (L17) & $+0.286$ (L36) & $0.440$ ($+3.87$, L13) & $0.101$ NS \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_phase2_layerwise_rsa_cka_routing.png}
+  \caption{\textbf{Training-free layerwise representational alignment between CellGemma-E4B and AlphaGenome~2 \texttt{encode\_cells()} $\Delta z$ across 20 K562 knockdowns.} \textbf{(A)} Layerwise Mantel RSA Spearman $r$ and \textbf{(B)} debiased linear CKA across all 43 layers; dotted verticals mark Gemma~4 \texttt{full\_attention} layers ($5, 11, 17, 23, 29, 35, 41$) and gold shading highlights Layer~5 where the 512-token \texttt{sliding\_attention} barrier breaks. \textbf{(C)} Peak alignment summary and exact two-factor causal split of the \texttt{C1}$\rightarrow$\texttt{C0} gap: $\sim 0\%$ length/topology (\texttt{C1\_pad}/\texttt{C2}), $43\%$ RSA / $65\%$ CKA from 4,000-token sliding-window routing decay (\texttt{C1\_late\_only}), and $57\%$ RSA / $35\%$ CKA from real STRING partner semantics.}
+  \label{fig:fig3}
+\end{figure}
+
+Four mechanistic findings emerge directly from Table~\ref{tab:phase2} and Figure~\ref{fig:fig3}:
+\begin{enumerate}
+  \item \textbf{Multi-layer biological computation beyond token embeddings (Layer~0 vs.\ Layer~7):} At \texttt{C1\_pert\_mean} (bare gene symbol only), Layer~0 token embeddings exhibit weak alignment with AlphaGenome~2 $\Delta z$ ($\text{RSA}=+0.203$), whereas by Layer~7 alignment surges to $\text{RSA}=+0.750$ and debiased $\text{CKA}=+0.807$ ($p=10^{-4}$). Thus, CellGemma \emph{does} possess rich internal biological representations of bare gene symbols (e.g., grouping ribosomal subunits, Integrator \textit{INTS2/8}, Mediator \textit{MED12/30}, and erythroid \textit{GATA1} in agreement with AlphaGenome~2) computed across early transformer layers---not merely lexical overlap (whereas \texttt{C0\_pert\_mean} starts high at $\text{L0 RSA}=+0.779$ because STRING paragraphs already share neighborhood tokens).
+  \item \textbf{Gemma~4's 512-token \texttt{sliding\_attention} barrier and Layer-5 emergence:} In Gemma~4~E4B, layers $0$--$4$ use strictly local 512-token \texttt{sliding\_attention}, preventing the final \texttt{Target:} token from attending to perturbation text positioned $\sim 4{,}000$ tokens earlier (\texttt{L0--L4} RSA $\approx 0.00$ across all \texttt{target\_last} probes). Immediately after the first \texttt{full\_attention} layer (Layer~5), \texttt{C0\_target\_last} jumps to $\text{RSA}=+0.414$ / $\text{CKA}=+0.532$ by Layer~7 and climbs to a remarkable cross-paradigm peak of \textbf{RSA $=0.850$} (Layer~28), \textbf{debiased CKA $=0.810$} (Layer~27), and \textbf{$\text{mKNN}@5 = 0.730$} ($z=+9.99$, $p=10^{-4}$; vs.\ $0.263$ chance). Meanwhile, \texttt{C1\_target\_last} remains nearly flat ($+0.188$ peak)!
+  \item \textbf{Exact two-factor causal decomposition of the \texttt{C1}$\rightarrow$\texttt{C0} routing collapse:} Why did \texttt{C1}'s strong local biological state ($\text{L7 RSA}=+0.750$) fail to reach \texttt{Target:}? Four targeted prompt interventions decompose the gap cleanly (Figure~\ref{fig:fig3}C): (i) \emph{Length and topology contribute $\sim 0\%$}: padding \texttt{C1} with neutral text to match \texttt{C0}'s exact length (\texttt{C1\_pad}: $\text{RSA}=+0.090$, $p=0.101$ NS) and preserving masked STRING syntax (\texttt{C2}: $+0.188$) provide zero rescue. (ii) \emph{4,000-token sliding-window routing decay accounts for $\sim 43\%$ of the RSA gap and $65$--$69\%$ of the CKA gap}: moving the bare gene symbol directly before \texttt{Target:} (\texttt{C1\_late\_only}) rescues alignment from $+0.188 \rightarrow +0.475$ RSA ($43.4\%$ of the $0.850-0.188$ gap) and $+0.300 \rightarrow +0.633$ CKA ($65.3\%$ of the gap; \texttt{C1\_repeat\_late}: $+0.432$ RSA, $+0.650$ CKA [$68.5\%$], $\text{mKNN}@5 = 0.580$, $z=+7.03$). (iii) \emph{Real STRING partner semantics account for the remaining $\sim 57\%$ of RSA and $31$--$35\%$ of CKA} ($+0.475 \rightarrow +0.850$ RSA, $+0.633 \rightarrow +0.810$ CKA).
+  \item \textbf{Cross-modality cytokine convergence on primary CD14$^+$ monocytes:} As an independent check outside K562, zero-shot \texttt{parse} \texttt{IFNB1} generation on held-out Kang~2018 CD14$^+$ monocytes (\texttt{parse\_ifnb1\_cross\_model.json}; $147/155$ matched Arm~A genes) yielded strong cross-model agreement between CellGemma predicted LFC and AlphaGenome~2 $\Delta\text{scalar\_score}$ (Spearman $\rho=+0.608$, $p=3.23\times 10^{-16}$) and even positive correlation with AlphaGenome~2 distal $>2\,$kb gradient rewiring energy ($\rho=+0.320$, $p=7.60\times 10^{-5}$), reinforcing genuine biological convergence across DNA-based and text-based paradigms.
+\end{enumerate}
+
+\subsection{\texorpdfstring{\texttt{ExpressionDecoder}}{ExpressionDecoder} Pathology (\texorpdfstring{\texttt{E1}}{E1}), Token Plateau Decomposition, and the \texorpdfstring{\texttt{bn0\_mean}}{bn0\_mean} Calibration Guard}
+
+Auditing the 3-layer MLP \texttt{ExpressionDecoder} (12-dim input passed through \texttt{BatchNorm1d} \texttt{bn0}, including \texttt{control\_expression}, \texttt{rank}, \texttt{len\_up}, and \texttt{len\_down}) revealed a critical systems interaction between generation token budget and output amplitude calibration (Table~\ref{tab:decoder}, Figure~\ref{fig:fig4}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Decoder \texttt{E1} positive-$\Delta$ pathology, $256\rightarrow 2048$-token plateau decomposition, and the two-sided \texttt{bn0\_mean} calibration guard.} Notice the sharp contrast between active Stage~B K562 knockdowns ($19/20$ RMSE improved) versus unselected weak Phase~0 K562 knockdowns ($0/5$ improved, $+46.8\%$ RMSE overshoot) and weak Tahoe drugs ($2/10$ improved).}
+\label{tab:decoder}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Cohort / Stratum (Decoder)} & \textbf{$n$} & \textbf{MSE Win} & \textbf{RMSE (Std)} & \textbf{RMSE (\texttt{bn0})} & \textbf{Cal.\ Slope (Std$\rightarrow$\texttt{bn0})} & \textbf{$r_{\text{pred}}$ (Std$\rightarrow$\texttt{bn0})} & \textbf{$r_{\text{res}}$ (Std$\rightarrow$\texttt{bn0})} \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\emph{Panel A: Stage~B Active K562 (\texttt{C0}, 512 tok, Matched to Top-20 \texttt{encode\_cells} KDs)}} \\
+All Stage~B K562 & 20 & \textbf{19/20 (95\%)} & $0.1266$ & \textbf{0.1160} & $1.668 \rightarrow \mathbf{0.932}$ & $0.5640 \rightarrow 0.6435$ & $0.1973 \rightarrow 0.4949$ \\
+Strong half (top true $\|\Delta\|_2$) & 10 & $9/10$ ($90\%$) & $0.1380$ & $0.1257$ & $1.899 \rightarrow 1.026$ & $0.5820 \rightarrow 0.6337$ & $0.1923 \rightarrow 0.4730$ \\
+Weak half (bottom true $\|\Delta\|_2$) & 10 & $10/10$ ($100\%$) & $0.1153$ & $0.1062$ & $1.436 \rightarrow 0.837$ & $0.5460 \rightarrow 0.6533$ & $0.2023 \rightarrow 0.5168$ \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\emph{Panel B: Phase~0 Unselected K562 ($n=10$, Strong vs.\ Weak Split --- Exposes Potency Overshoot!)}} \\
+Phase~0 K562 @256 Strong & 5 & \textbf{5/5 (100\%)} & $0.1258$ & $0.1168$ & $1.541 \rightarrow 0.926$ & \multicolumn{2}{l}{L2 ratio $=0.63\times$ ($-7.1\%$ RMSE)} \\
+Phase~0 K562 @256 Weak & 5 & \textbf{0/5 (0\%)} & $0.0601$ & \textbf{0.0847} & $0.501 \rightarrow 0.263$ & \multicolumn{2}{l}{\textbf{$+41.0\%$ RMSE}, \textbf{$1.61\times$ L2 overshoot}} \\
+Phase~0 K562 @512 Strong & 5 & \textbf{5/5 (100\%)} & $0.1227$ & \textbf{0.1132} & $1.460 \rightarrow \mathbf{0.891}$ & \multicolumn{2}{l}{L2 ratio $=0.71\times$ ($-7.7\%$ RMSE)} \\
+Phase~0 K562 @512 Weak & 5 & \textbf{0/5 (0\%)} & $0.0615$ & \textbf{0.0903} & $0.468 \rightarrow \mathbf{0.251}$ & \multicolumn{2}{l}{\textbf{$+46.8\%$ RMSE}, \textbf{$1.80\times$ L2 overshoot}} \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\emph{Panel C: Stage~B Tahoe \texttt{SW480} (\texttt{D0}, 512 tok)}} \\
+All Stage~B Tahoe & 20 & $7/20$ ($35\%$) & $0.0531$ & $0.0538$ & $1.201 \rightarrow 0.649$ & $0.2944 \rightarrow 0.2983$ & $0.2199 \rightarrow 0.2369$ \\
+Strong half (top true $\|\Delta\|_2$) & 10 & $5/10$ ($50\%$) & $0.0594$ & $0.0589$ & $1.471 \rightarrow 0.813$ & $0.3224 \rightarrow 0.3406$ & $0.2578 \rightarrow 0.2845$ \\
+Weak half (bottom true $\|\Delta\|_2$) & 10 & \textbf{2/10 (20\%)} & $0.0468$ & \textbf{0.0487} & $0.931 \rightarrow \mathbf{0.485}$ & $0.2664 \rightarrow 0.2559$ & $0.1819 \rightarrow 0.1892$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{\texttt{E1} positive-$\Delta$ baseline bias and short-list sign inversion.}
+Static probing of \texttt{Expression\allowbreak Decoder} across $\text{control\_expression}\in [0, 6]$ (\texttt{decoder\_e1\_\allowbreak positive\_bias.json}; Figure~\ref{fig:fig4}A) uncovered two regime-specific pathologies. In \texttt{tahoe}, even at training-mean list lengths ($\text{len\_up}=959.5, \text{len\_down}=785.6$), Rank~0 positive predictions are blunted by $41.0\%$ at $\text{ctrl}=0$ relative to $\text{ctrl}=4$ ($+0.3171$ vs.\ $+0.5374$), worsening to $58.1\%$ blunting under short lists (\texttt{short\_50}: $+0.1216$ vs.\ $+0.2902$). In \texttt{k562} (where \texttt{bn0} training means are $\text{len\_up}=1021.9, \text{len\_down}=624.7$), short lists (\texttt{short\_50}) drive \emph{upregulated} Rank~0 outputs to $\le 0$ across all baselines ($0.0000$ at $\text{ctrl}=0$, $-0.0616$ at $\text{ctrl}=4$; \texttt{parse} similarly collapses from $+2.297$ to $+0.693$). In live generation on K562 \textit{GATA1} at 128 tokens ($\text{len\_up}=\text{len\_down}=32$; \texttt{token\_plateau\_sweep.json}), this \texttt{bn0} shift caused full sign inversion of residual correlation ($r_{\text{res}}=-0.2655$ at 128 tokens, flipping to $+0.1591$ at 512 tokens, $+0.3255$ at 2,048 tokens, and immediately to $+0.3358$ at 128 tokens under \texttt{bn0\_mean} override).
+
+\paragraph{Additive decomposition of the $256 \rightarrow 2048$-token plateau.}
+Sweeping generation budgets from 128 to 2,048 tokens ($n=3$ K562 + $n=3$ Tahoe cases; \texttt{plateau\_decomposition.json}) and holding token prefixes fixed while substituting 2,048-token list lengths cleanly separated \texttt{bn0} amplitude un-blunting from genuine tail-gene signal (Figure~\ref{fig:fig4}B). On K562, \textbf{$96.22\%$} of the $256 \rightarrow 2048$-token residual correlation gain ($\Delta r_{\text{res}} = +0.1132$) came purely from \texttt{bn0} amplitude un-blunting versus only \textbf{$3.78\%$} from tail genes (tokens 257--2,048 had only $57.3\%$ sign accuracy). On Tahoe, by contrast, \textbf{$69.52\%$} of the $r_{\text{pred}}$ gain ($\Delta r_{\text{pred}}=+0.0514$; $63.62\%$ of $\Delta r_{\text{res}}=+0.0674$) came from genuine tail-gene biology ($72.6\%$ sign accuracy on tokens 257--2,048; $74.9\%$ on ranks 101--500) versus $30.48\%$ from \texttt{bn0} un-blunting.
+
+\paragraph{Calibration guard: why \texttt{bn0\_mean} is NOT a universally safe constant override.}
+Because \texttt{bn0\_mean} dramatically boosts correlation on short-budget K562 runs, one might be tempted to deploy it universally. Our two-sided calibration guard (Table~\ref{tab:decoder}, Figure~\ref{fig:fig4}C) falsifies that assumption:
+\begin{itemize}
+  \item On \textbf{Stage~B K562 (\texttt{C0}, $n=20$)}, \texttt{bn0\_mean} improved MSE on \textbf{$19/20$ ($95\%$)} knockdowns (mean RMSE $0.1266 \rightarrow 0.1160$; OLS calibration slope $1.668 \rightarrow 0.932$; $r_{\text{pred}}: 0.5640 \rightarrow 0.6435$; $r_{\text{res}}: +0.1973 \rightarrow +0.4949$).
+  \item However, on \textbf{Phase~0 unselected K562 ($n=10$)}, stratifying by true perturbation strength revealed an exact binary split: \textbf{$5/5$ ($100\%$)} strong knockdowns improved (RMSE $0.1227 \rightarrow 0.1132$, slope $1.460 \rightarrow 0.891$ at 512 tokens), whereas \textbf{$0/5$ ($0\%$)} weak knockdowns improved---instead suffering \textbf{$+41.0\%$ RMSE inflation at 256 tokens ($+46.8\%$ at 512 tokens)}, \textbf{$1.61$--$1.80\times$ L2 norm overshoot}, and calibration slope collapse ($0.468 \rightarrow 0.251$)! Similarly, on Stage~B Tahoe \texttt{D0}, the weak half suffered MSE degradation ($0.00219 \rightarrow 0.00238$, only $2/10$ wins) and slope collapse ($0.931 \rightarrow 0.485$).
+\end{itemize}
+Stage~B K562's $19/20$ win is directly explained by active-knockdown selection (matching the top-20 strong \texttt{encode\_cells()} KDs). Mechanistically, \texttt{ExpressionDecoder} uses $(\text{len\_up}, \text{len\_down})$ as a \textbf{hard-wired perturbation potency proxy}: overriding it to a large constant restores under-scaled amplitudes on strong perturbations at 512 tokens, but severely over-amplifies weak or null perturbations. Thus \texttt{bn0\_mean} must be reported strictly alongside standard-decoder metrics and is \emph{not} a safe universal override.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_e1_decoder_bn0_calibration.png}
+  \caption{\textbf{\texttt{ExpressionDecoder} \texttt{E1} positive-$\Delta$ bias, $256\rightarrow 2048$-token plateau decomposition, and two-sided \texttt{bn0\_mean} calibration guard.} \textbf{(A)} Rank~0 positive-$\Delta$ curves vs.\ baseline expression showing Tahoe's $41.0\%$ ($58.1\%$ \texttt{short\_50}) low-baseline blunting and K562's \texttt{short\_50} $\le 0$ collapse. \textbf{(B)} Additive $256\rightarrow 2048$ gain split: $96.2\%$ \texttt{bn0} amplitude vs.\ $3.8\%$ tail in K562, reversed to $30.5\%$ \texttt{bn0} vs.\ $69.5\%$ genuine tail biology in Tahoe. \textbf{(C)} Calibration guard contrasting strong vs.\ weak strata: \texttt{bn0\_mean} improves $19/20$ active Stage~B K562 and $5/5$ strong Phase~0 K562 KDs, but catastrophically inflates weak Phase~0 K562 RMSE by $+46.8\%$ ($0/5$ wins, slope $0.468 \rightarrow 0.251$).}
+  \label{fig:fig4}
+\end{figure}
+
+\subsection{Internal Residual Arithmetic (\texorpdfstring{\texttt{M1}}{M1}) and \texorpdfstring{$5\times$}{5x} Test-Time Compute Consensus (\texorpdfstring{\texttt{S1}}{S1})}
+
+We next probed how CellGemma uses the prompt's dataset-level mean-shift anchor (\texttt{M1}: $10$ Tahoe + $10$ K562 perturbations, 60 runs) and quantified sampling variance under CellGemma's default $t=0.7$ decoding (\texttt{S1}: $5$ Tahoe + $5$ K562 perturbations $\times 5$ seeds, 50 runs; Table~\ref{tab:m1s1}, Figure~\ref{fig:fig5}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Mean-shift anchor perturbation (\texttt{M1}, $n=20$) and $5\times$ test-time compute consensus (\texttt{S1}, $n=10$, seeds 101--105 at $t=0.7$).} \texttt{M1\_zero} zeroes the anchor; \texttt{M1\_shuffle} permutes anchor genes. \texttt{S1} reports both standard-decoder and \texttt{bn0\_mean} metrics alongside RMSE.}
+\label{tab:m1s1}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Experiment / Arm} & \textbf{$n$} & \textbf{NDCG (Resid)} & \textbf{NDCG (Total $\Delta$)} & \textbf{$r_{\text{pred,std}}$} & \textbf{$r_{\text{pred,bn0}}$} & \textbf{RMSE (Std / \texttt{bn0})} & \textbf{Key Test / Comparison} \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\emph{Panel A: \texttt{M1} Mean-Shift Anchor Perturbation ($10$ Tahoe + $10$ K562; greedy $t=0.0$)}} \\
+\texttt{M0} (Normal Anchor) & 20 & $0.5943$ & $0.6083$ & $0.4418$ & $0.4774$ & --- & Baseline residual prediction \\
+\texttt{M1\_zero} (Zero Anchor) & 20 & $0.5937$ & \textbf{0.6227} & $0.4402$ & $0.4790$ & --- & $15/20$ shift toward total $\Delta$ ($p=0.0266$; resid NS $p=0.812$) \\
+\texttt{M1\_shuffle} (Permuted) & 20 & \textbf{0.4778} & $0.4812$ & $0.4099$ & $0.4158$ & --- & \textbf{18/20 collapse} ($\Delta=-0.1166$, $p=1.34\times 10^{-5}$) \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\emph{Panel B: \texttt{S1} Sampling Stochasticity \& $5\times$ Test-Time Compute Consensus ($5$ Tahoe + $5$ K562)}} \\
+Greedy ($t=0.0$, $1\times$) & 10 & $0.6500$ & --- & $0.4608$ & $0.5143$ & $0.1058$ / $0.0981$ & $r_{\text{res,std}}=0.2421$, $r_{\text{res,bn0}}=0.4141$ \\
+Single Seed ($t=0.7$, $1\times$) & 10 & $0.6322$ & --- & $0.4578$ & $0.5192$ & $0.1060$ / $0.0982$ & Seed--seed $J_{50}=0.384 \pm 0.052$ (\textit{MED12} $0.194$) \\
+5-Seed Borda ($5\times$) & 10 & $0.6563$ & --- & $0.4664$ & $0.5289$ & $0.1057$ / $0.0972$ & Rank-averaged consensus \\
+5-Seed \texttt{MeanDelta} ($5\times$) & 10 & --- & --- & \textbf{0.4848} & \textbf{0.5630} & \textbf{0.1055 / 0.0948} & Wins: $9/10$ vs.\ greedy std; \textbf{10/10} vs.\ seed, Borda, greedy \texttt{bn0} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Genuine internal residual subtraction (\texttt{M1}).}
+Zeroing the prompt's mean-shift anchor (\texttt{M1\_zero}) shifted predictions subtly but significantly toward \emph{total} $\Delta$ ($\text{NDCG}@100$ vs.\ total $\Delta$ rose on $15/20$ items, $+0.0144$, Wilcoxon $p=0.0266$; K562 $8/10$, $p=0.0371$) with zero loss against true residuals ($\Delta=-0.0006$, $p=0.812$ NS). By contrast, permuting anchor genes (\texttt{M1\_shuffle}) collapsed $\text{NDCG}@100$ on \textbf{$18/20$ ($90\%$)} items by $-0.1166$ ($0.5943 \rightarrow 0.4778$, $p=1.34\times 10^{-5}$; $r_{\text{res,bn0}}$ drop $-0.0773$, $p=3.62\times 10^{-5}$; Figure~\ref{fig:fig5}A). Because corrupting the anchor actively injects wrong gene-specific subtractions rather than being ignored, CellGemma performs genuine internal residual arithmetic.
+
+\paragraph{Stochasticity and $5\times$ test-time compute (\texttt{S1}).}
+At CellGemma's recommended $t=0.7$, pairwise seed-to-seed top-50 gene overlap was surprisingly low: $J_{50}=0.384 \pm 0.052$ overall ($0.337$ K562, $0.431$ Tahoe), dropping to $0.194$ on \textit{MED12}, $0.268$ on \textit{GATA1}, and $0.296$ on Bortezomib. Averaging continuous decoded deltas across 5 seeds (\texttt{MeanDelta} consensus) transparently trades \textbf{$5\times$ test-time inference compute} for consistent variance reduction (Figure~\ref{fig:fig5}B--C): it improved standard-decoder $r_{\text{pred,std}}$ from $0.4608 \rightarrow 0.4848$ ($r_{\text{res,std}}: 0.2421 \rightarrow 0.2848$; RMSE $0.1058 \rightarrow 0.1055$), improved \texttt{bn0\_mean} $r_{\text{pred,bn0}}$ from $0.5143 \rightarrow 0.5630$ ($r_{\text{res,bn0}}: 0.4141 \rightarrow 0.4713$; RMSE $0.0981 \rightarrow 0.0948$), and beat single-seed $t=0.7$ ($10/10$), Borda rank averaging ($10/10$), and greedy \texttt{bn0\_mean} ($10/10$; $9/10$ on greedy standard), with the largest consensus gains occurring on the highest-variance perturbations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_m1_anchor_and_s1_consensus.png}
+  \caption{\textbf{Mean-shift anchor arithmetic (\texttt{M1}) and $5\times$ test-time compute consensus (\texttt{S1}).} \textbf{(A)} \texttt{M1\_zero} shifts outputs toward total $\Delta$ ($15/20$, $p=0.0266$) with zero residual loss ($p=0.812$), whereas \texttt{M1\_shuffle} collapses $18/20$ items ($\Delta=-0.117$, $p=1.34\times 10^{-5}$). \textbf{(B)} Comparing greedy ($1\times$), single-seed $t=0.7$ ($1\times$), Borda ($5\times$), and \texttt{MeanDelta} ($5\times$) across standard and \texttt{bn0\_mean} decoding. \textbf{(C)} Lower seed-to-seed $J_{50}$ stability predicts larger 5-seed consensus gains (e.g., \textit{MED12}, Bortezomib, \textit{GATA1}).}
+  \label{fig:fig5}
+\end{figure}
+
+\subsection{Consumer-GPU Gemma~4~E4B Systems Recipe and \texorpdfstring{\texttt{bf16}}{bf16} vs.\ 4-Bit NF4 Parity (\texorpdfstring{\texttt{Q1}}{Q1})}
+
+Profiling \texttt{google/cellgemma-e4b} ($8.45\,$B parameters, $14.40\,$GiB in \texttt{bf16}) on a consumer laptop GPU (NVIDIA RTX~5070~Ti Laptop, $12\,$GiB total / $2.91$--$3.75\,$GiB host-busy free VRAM; \texttt{runtime\_probe.json}) exposed a general Gemma~4~E4B systems trap:
+\begin{itemize}
+  \item \textbf{Per-layer embeddings (PLE) dominate memory and break naive offload:} \texttt{model.\allowbreak embed\_tokens\_\allowbreak per\_layer} ($282{,}240 \times 10{,}752$ \texttt{bf16}, $5.65\,$GiB) plus tied \texttt{embed\_tokens}/\allowbreak\texttt{lm\_head} ($1.35\,$GiB) account for $7.00\,$GiB of non-linear embedding tables that \texttt{bitsandbytes} does not quantize. Because these tables precede Layer~0, naive \texttt{device\_map="auto"} exhausts \texttt{max\_memory} before Layer~0, leaving $0.0\,$GiB on CUDA and collapsing throughput to $0.076$--$0.119\,$tok/s. Furthermore, leaving Accelerate's \texttt{AlignDevicesHook} on CPU-resident PLE triggers repeated PCIe weight copies per forward step.
+  \item \textbf{$>60\times$ speedup recipe ($2.68\,$GiB peak VRAM):} Placing the three embedding tables permanently on CPU RAM ($7.00\,$GiB, zero PCIe weight copy), stripping \texttt{AlignDevicesHook} so only small token-indexed activations transfer to CUDA, preserving exact \texttt{bf16} on the 85 PLE linear projections via \texttt{llm\_int8\_skip\_modules} (86 unquantized linears including \texttt{lm\_head}), and quantizing the 258 attention/MLP linears across all 42 layers to double-quantized 4-bit NF4 yields \textbf{$2.03\,$GiB allocated / $2.68\,$GiB peak VRAM} and \textbf{$5.97$--$8.97\,$tok/s} greedy throughput ($5.97\,$tok/s on 128-tok probe, $8.78\,$tok/s on Tahoe 512-tok, $8.97\,$tok/s on Parse \texttt{IFNB1})---a $>60\times$ speedup over naive offload.
+  \item \textbf{\texttt{Q1} quantization parity ($n=10$ prompts: 5 Tahoe + 5 K562, 128 tokens, greedy):} Against exact CPU \texttt{bf16} (\texttt{bf16\_vs\_nf4\_parity.json}), our NF4 recipe achieved \textbf{$1.000$ sign agreement ($0$ sign flips)} on shared genes, decoded LFC Pearson $r_{\text{LFC}} = 0.9864$ ($0.9875$ K562, $0.9854$ Tahoe), top-50 signed Jaccard $J_{50} = 0.6685$ (rank Spearman $0.8502$), identical list lengths ($0.0$ shift), and negligible ground-truth Pearson $\Delta$ drift ($-0.0032$ overall: $-0.0003$ K562, $-0.0061$ Tahoe), validating 4-bit NF4 for every Stage~B and Phase~2 audit.
+\end{itemize}
+
+\section{Discussion and Limitations}
+
+Our findings unify seemingly contradictory behaviors of text-native perturbation LLMs into a clear mechanistic map. On small molecules, CellGemma genuinely parses chemical structure from SMILES strings ($19/20$, $10/10$ clinical drugs) and respects dosage ($100\times$ concentration sensitivity) rather than memorizing compound names. On CRISPRi knockdowns, CellGemma computes strong internal biological representations of bare gene symbols by Layer~7 (matching AlphaGenome~2 at $\text{CKA}=0.807$), yet fails at generation without STRING text because of a two-factor bottleneck: $43\%$ of the RSA gap ($65$--$69\%$ of CKA) arises from Gemma~4's 512-token \texttt{sliding\_attention} routing decay across 4,000-token prompts, while $57\%$ of RSA ($31$--$35\%$ of CKA) reflects real semantic neighborhood inference from STRING partner identities (with $<2\%$ verbatim copying). Simply repeating the perturbation specification immediately before \texttt{Target:} recovers nearly half of the lost representational geometry at zero training cost. Finally, our decoder audit warns practitioners against blindly applying constant \texttt{bn0\_mean} list-length overrides: because \texttt{ExpressionDecoder} treats list length as a potency proxy, constant overrides boost strong active knockdowns ($19/20$) while catastrophically inflating weak or null perturbations ($+46.8\%$ RMSE).
+
+\paragraph{Limitations.}
+Four scope boundaries should be noted: (i) Stage~B counterfactuals evaluated $n=20$ perturbations per assay (balanced across named/code-named drugs in Tahoe and matched to the exact 20 active K562 knockdowns with AlphaGenome~2 \texttt{encode\_cells()} embeddings); (ii) we audited 2 of CellGemma's 13 assay-specific decoders in Stage~B (\texttt{tahoe}, \texttt{k562}) plus \texttt{parse} in \texttt{E1} and cross-model \texttt{IFNB1} checks; (iii) Tahoe evaluations used a single colorectal cancer line (\texttt{SW480}, \texttt{plate3}); and (iv) we did not perform head-to-head external benchmarks against State or C2S-Scale, focusing instead on within-model causal ablations and training-free cross-model geometry against AlphaGenome~2.
+
+\section{Methods}
+
+\paragraph{Counterfactual prompt construction and dual scoring.}
+Tahoe-100M \texttt{SW480} \texttt{plate3}~\cite{zhang2025tahoe} ($n=20$: 10 well-known clinical drugs, 10 code-named compounds) and Replogle~2022 K562~\cite{replogle2022} ($n=20$ active essential knockdowns) prompts followed CellGemma's official template (top-1,000 baseline \texttt{Source:} genes, perturbation header, dataset mean-shift anchor, \texttt{Target:}). For \texttt{D2\_swap} and \texttt{C3\_swap}, swap partners were matched strictly with zero MOA overlap (Tahoe) and zero STRING partner overlap (K562) and dual-scored against both original target $i$ and swapped donor $j$. List-length artifact decomposition held LLM outputs fixed while comparing standard vs.\ \texttt{bn0\_mean} decoding. All paired tests used two-sided exact Wilcoxon signed-rank tests.
+
+\paragraph{Training-free cross-model geometry (Phase~2).}
+Hidden states $H_\ell \in \mathbb{R}^{20\times 2560}$ ($\ell \in \{0,\dots,42\}$) were extracted via single forward passes over one fixed shared K562 \texttt{Source:} cell prompt across six conditions (\texttt{C0}, \texttt{C1}, \texttt{C2}, \texttt{C1\_pad}, \texttt{C1\_late\_only}, \texttt{C1\_repeat\_late}) and compared against AlphaGenome~2 \texttt{encode\_cells()} $\Delta z \in \mathbb{R}^{20\times 256}$ using strictly training-free NumPy/SciPy estimators (zero fitted models): (i) Mantel RSA (Spearman correlation across all $\binom{20}{2}=190$ pairwise cosine distances, $10{,}000$ row/column permutations, $2{,}000$ bootstraps); (ii) Song/Murphy unbiased HSIC debiased linear CKA~\cite{song2012hsic}; and (iii) mutual $k$-NN overlap ($\text{mKNN}@3,5$~\cite{huh2024platonic}) with permutation $z$-scores.
+
+\paragraph{Decoder calibration guard and hardware protocol.}
+\texttt{ExpressionDecoder} static sweeps evaluated \texttt{k562}, \texttt{tahoe}, and \texttt{parse} checkpoints across $\text{control\_expression}\in [0, 6]$ under \texttt{train\_mean}, \texttt{fixed\_501}, and \texttt{short\_50} list lengths. Calibration guards computed per-perturbation MSE, RMSE, L2 norm ratio $\|\hat{\Delta}\|_2 / \|\Delta\|_2$, and OLS calibration slope ($\text{slope}(\Delta \sim \hat{\Delta})$, ideal $=1.0$) stratified by median true $\|\Delta\|_2$. All GPU runs used PyTorch~2.11+cu128, Transformers~5.26, Accelerate~1.16, and bitsandbytes~0.50.2 on an RTX~5070~Ti Laptop GPU.
+
+\section{Ethics, Licensing, Terms of Service Compliance, and Reproducibility}
+
+All data analyzed are public, de-identified cell-line and PBMC datasets (Tahoe-100M, Replogle~2022, GSE96583, STRING~v12). Code and CellGemma audit summaries are released under Apache~2.0 (matching \texttt{google/cellgemma-e4b}). All Phase~2 comparisons touching AlphaGenome~2 \texttt{encode\_cells()} embeddings comply strictly with the AlphaGenome~2 API Terms of Service: (i) zero machine-learning models, classifiers, regressors, or learned orthogonal alignments were trained or fitted on any AlphaGenome~2 output; (ii) zero AlphaGenome~1 weights were used; and (iii) zero raw AlphaGenome~2 embedding arrays are redistributed in tracked repository paths (raw caches reside strictly in gitignored \texttt{results/raw/} and \texttt{results/cache/}; reproducing Phase~2 requires supplying one's own \texttt{ALPHAGENOME\_API\_KEY}). All figures and tables are programmatically verified by \texttt{verify\_manuscript\_numbers.py}.
+
+\begin{thebibliography}{11}
+
+\bibitem{avsec2026ag2}
+Google DeepMind. AlphaGenome~2: Unified DNA sequence modeling with zero-shot single-cell conditioning. \emph{AlphaGenome~2 SDK and API Documentation}, 2026.
+
+\bibitem{cellgemma2026}
+Google Research / DeepMind. CellGemma (\texttt{google/cellgemma-e4b}): Text-native single-cell perturbation modeling with Gemma~4. \emph{Hugging Face Model Card and Technical Documentation}, 2026.
+
+\bibitem{gemma42026}
+Gemma Team, Google DeepMind. Gemma~4: Open models with per-layer embeddings and hybrid sliding-window attention. \emph{Technical Report}, 2026.
+
+\bibitem{zhang2025tahoe}
+Zhang, J., Ubas, A.~A., de~Borja, R., Svensson, V., Thomas, N., Thakar, N., Lai, I., Winters, A., Khan, U., Jones, M.~G., et al. Tahoe-100M: A Giga-Scale Single-Cell Perturbation Atlas for Context-Dependent Gene Function and Cellular Modeling. \emph{bioRxiv}, 2025.
+
+\bibitem{replogle2022}
+Replogle, J.~M., Saunders, R.~A., Pogson, A.~N., Hussmann, J.~A., Lenail, A., Guna, A., Mascibroda, L., Wagner, E.~J., Adelman, K., Lithwick-Yanai, G., et al. Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq. \emph{Cell}, 185(14):2559--2575, 2022.
+
+\bibitem{szklarczyk2023string}
+Szklarczyk, D., Kirsch, R., Koutrouli, M., Nastou, K., Mehryary, F., Hachilif, R., Gable, A.~L., Fang, T., Doncheva, N.~T., Pyysalo, S., et al. The STRING database in 2023: protein--protein association networks and functional enrichment analyses for any sequenced genome of interest. \emph{Nucleic Acids Research}, 51(D1):D638--D646, 2023.
+
+\bibitem{kang2018}
+Kang, H.~M., Subramaniam, M., Targ, S., Nguyen, M., Maliskova, L., McCarthy, E., Wan, E., Wong, S., Byrnes, L., Lanata, C.~M., et al. Multiplexed droplet single-cell RNA-sequencing using natural genetic variation. \emph{Nature Biotechnology}, 36(1):89--94, 2018.
+
+\bibitem{kriegeskorte2008}
+Kriegeskorte, N., Mur, M., and Bandettini, P.~A. Representational similarity analysis---connecting the branches of systems neuroscience. \emph{Frontiers in Systems Neuroscience}, 2:4, 2008.
+
+\bibitem{song2012hsic}
+Song, L., Smola, A., Gretton, A., Bedo, J., and Borgwardt, K. Feature selection via dependence maximization. \emph{Journal of Machine Learning Research}, 13(47):1393--1434, 2012.
+
+\bibitem{kornblith2019cka}
+Kornblith, S., Norouzi, M., Lee, H., and Hinton, G. Similarity of neural network representations revisited. \emph{Proceedings of the 36th International Conference on Machine Learning (ICML)}, 3519--3529, 2019.
+
+\bibitem{huh2024platonic}
+Huh, M., Cheung, B., Wang, T., and Isola, P. The Platonic Representation Hypothesis. \emph{Proceedings of the 41st International Conference on Machine Learning (ICML)}, 2024.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,118 @@
+{
+  "matrix_id": "MA1418.2",
+  "name": "IRF3",
+  "base_id": "MA1418",
+  "version": 2,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA1418.2.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA1418/versions",
+  "sites_url": null,
+  "pfm": {
+    "A": [
+      8451.0,
+      12887.0,
+      18311.0,
+      19157.0,
+      14210.0,
+      288.0,
+      154.0,
+      19385.0,
+      19350.0,
+      19428.0,
+      423.0,
+      711.0,
+      394.0,
+      19322.0,
+      19386.0,
+      19410.0,
+      569.0
+    ],
+    "C": [
+      700.0,
+      17.0,
+      83.0,
+      214.0,
+      14600.0,
+      7338.0,
+      14.0,
+      15.0,
+      15.0,
+      22.0,
+      18363.0,
+      18316.0,
+      8.0,
+      137.0,
+      51.0,
+      84.0,
+      17758.0
+    ],
+    "G": [
+      14773.0,
+      9047.0,
+      3484.0,
+      193.0,
+      5575.0,
+      26852.0,
+      27999.0,
+      55.0,
+      59.0,
+      43.0,
+      1150.0,
+      3396.0,
+      27995.0,
+      83.0,
+      36.0,
+      56.0,
+      3274.0
+    ],
+    "T": [
+      2099.0,
+      629.0,
+      2153.0,
+      377.0,
+      6865.0,
+      3058.0,
+      19.0,
+      10.0,
+      54.0,
+      324.0,
+      864.0,
+      2348.0,
+      8.0,
+      26.0,
+      486.0,
+      787.0,
+      516.0
+    ]
+  },
+  "class": [
+    "Tryptophan cluster factors"
+  ],
+  "family": [
+    "Interferon-regulatory factors"
+  ],
+  "tfe_id": [],
+  "medline": [
+    "10938111"
+  ],
+  "pazar_tf_id": [],
+  "remap_tf_name": "IRF3",
+  "source": "23332764",
+  "tax_group": "vertebrates",
+  "type": "HT-SELEX",
+  "tfe_ids": [],
+  "pubmed_ids": [
+    "10938111"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+    "Q14653"
+  ],
+  "species": [
+    {
+      "tax_id": 9606,
+      "name": "Homo sapiens"
+    }
+  ],
+  "tffm": null
+}

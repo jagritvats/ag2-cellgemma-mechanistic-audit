@@ -1,0 +1,94 @@
+{
+  "matrix_id": "MA0050.4",
+  "name": "Irf1",
+  "base_id": "MA0050",
+  "version": 4,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0050.4.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA0050/versions",
+  "sites_url": null,
+  "pfm": {
+    "A": [
+      3724.0,
+      1661.0,
+      13772.0,
+      14795.0,
+      14878.0,
+      1939.0,
+      1900.0,
+      1017.0,
+      14145.0,
+      14424.0,
+      14172.0
+    ],
+    "C": [
+      1292.0,
+      637.0,
+      361.0,
+      253.0,
+      176.0,
+      9822.0,
+      933.0,
+      314.0,
+      298.0,
+      353.0,
+      365.0
+    ],
+    "G": [
+      2035.0,
+      12682.0,
+      1024.0,
+      258.0,
+      240.0,
+      3315.0,
+      274.0,
+      14013.0,
+      775.0,
+      499.0,
+      607.0
+    ],
+    "T": [
+      8589.0,
+      660.0,
+      483.0,
+      334.0,
+      346.0,
+      564.0,
+      12533.0,
+      296.0,
+      422.0,
+      364.0,
+      496.0
+    ]
+  },
+  "class": [
+    "Tryptophan cluster factors"
+  ],
+  "family": [
+    "Interferon-regulatory factors"
+  ],
+  "tfe_id": [],
+  "medline": [
+    "21803131"
+  ],
+  "pazar_tf_id": [],
+  "centrality_logp": "132.903",
+  "remap_tf_name": "Irf1",
+  "source": "ReMap",
+  "tax_group": "vertebrates",
+  "tfe_ids": [],
+  "pubmed_ids": [
+    "21803131"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+    "P15314"
+  ],
+  "species": [
+    {
+      "tax_id": 10090,
+      "name": "Mus musculus"
+    }
+  ],
+  "tffm": null
+}

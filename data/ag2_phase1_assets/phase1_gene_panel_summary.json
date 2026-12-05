@@ -1,0 +1,133 @@
+{
+  "n_total_genes": 135,
+  "group_counts": {
+    "isg_up": 80,
+    "constitutive_ctrl": 35,
+    "downregulated": 20
+  },
+  "window_size_bp": 131072,
+  "half_window_bp": 65536,
+  "assembly": "GRCh38",
+  "tss_definition": "ensembl_canonical_transcript_tss (with gene_boundary_tss stored alongside)",
+  "tss_source_counts": {
+    "canonical_transcript": 135
+  },
+  "canonical_5_isgs": [
+    {
+      "ensembl_id": "ENSG00000169245",
+      "gene_symbol": "CXCL10",
+      "ensembl_display_name": "CXCL10",
+      "chromosome": "chr4",
+      "strand": "-",
+      "canonical_transcript": "ENST00000306602.3",
+      "canonical_tss": 76023497,
+      "gene_boundary_tss": 76023518,
+      "window_start": 75957961,
+      "window_end": 76089033,
+      "eval_log2fc_cpm1": 8.18799100627629,
+      "group_rank": 3
+    },
+    {
+      "ensembl_id": "ENSG00000185745",
+      "gene_symbol": "IFIT1",
+      "ensembl_display_name": "IFIT1",
+      "chromosome": "chr10",
+      "strand": "+",
+      "canonical_transcript": "ENST00000371804.4",
+      "canonical_tss": 89392623,
+      "gene_boundary_tss": 89392546,
+      "window_start": 89327087,
+      "window_end": 89458159,
+      "eval_log2fc_cpm1": 7.200731985610598,
+      "group_rank": 4
+    },
+    {
+      "ensembl_id": "ENSG00000187608",
+      "gene_symbol": "ISG15",
+      "ensembl_display_name": "ISG15",
+      "chromosome": "chr1",
+      "strand": "+",
+      "canonical_transcript": "ENST00000649529.1",
+      "canonical_tss": 1013497,
+      "gene_boundary_tss": 1001138,
+      "window_start": 947961,
+      "window_end": 1079033,
+      "eval_log2fc_cpm1": 6.559668494346219,
+      "group_rank": 10
+    },
+    {
+      "ensembl_id": "ENSG00000157601",
+      "gene_symbol": "MX1",
+      "ensembl_display_name": "MX1",
+      "chromosome": "chr21",
+      "strand": "+",
+      "canonical_transcript": "ENST00000398598.8",
+      "canonical_tss": 41426239,
+      "gene_boundary_tss": 41420020,
+      "window_start": 41360703,
+      "window_end": 41491775,
+      "eval_log2fc_cpm1": 5.058761946134321,
+      "group_rank": 34
+    },
+    {
+      "ensembl_id": "ENSG00000089127",
+      "gene_symbol": "OAS1",
+      "ensembl_display_name": "OAS1",
+      "chromosome": "chr12",
+      "strand": "+",
+      "canonical_transcript": "ENST00000202917.10",
+      "canonical_tss": 112906962,
+      "gene_boundary_tss": 112905856,
+      "window_start": 112841426,
+      "window_end": 112972498,
+      "eval_log2fc_cpm1": 4.06690414079462,
+      "group_rank": 62
+    }
+  ],
+  "group_stats": {
+    "isg_up": {
+      "n": 80,
+      "eval_log2fc_min": 3.748600275097683,
+      "eval_log2fc_median": 4.8360118495468125,
+      "eval_log2fc_max": 8.540089109779979,
+      "eval_ctrl_cpm_median": 6.919736205461517,
+      "eval_stim_cpm_median": 253.48387864865177,
+      "donor_var_rms_median": 0.9537518940659442,
+      "donor_var_rms_max": 3.2719963459180894,
+      "biotypes": {
+        "protein_coding": 80
+      }
+    },
+    "constitutive_ctrl": {
+      "n": 35,
+      "eval_log2fc_min": -0.11280287404862732,
+      "eval_log2fc_median": -0.012432799465417164,
+      "eval_log2fc_max": 0.11269450916946011,
+      "eval_ctrl_cpm_median": 275.1925860172003,
+      "eval_stim_cpm_median": 275.21597668257544,
+      "donor_var_rms_median": 0.18228715916494567,
+      "donor_var_rms_max": 0.249791944228161,
+      "biotypes": {
+        "protein_coding": 35
+      }
+    },
+    "downregulated": {
+      "n": 20,
+      "eval_log2fc_min": -4.98354003513288,
+      "eval_log2fc_median": -3.5310699509216548,
+      "eval_log2fc_max": -2.8255344528876356,
+      "eval_ctrl_cpm_median": 182.21972007715328,
+      "eval_stim_cpm_median": 13.485926447928948,
+      "donor_var_rms_median": 0.8945128918622292,
+      "donor_var_rms_max": 1.4301315632542397,
+      "biotypes": {
+        "protein_coding": 20
+      }
+    }
+  },
+  "n_candidates_queried_ensembl": 270,
+  "n_candidates_excluded_ensembl": 1,
+  "excluded_candidate_examples": {
+    "ENSG00000163486": "not_found_in_ensembl_grch38"
+  }
+}

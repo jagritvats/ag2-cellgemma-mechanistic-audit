@@ -1,0 +1,82 @@
+[
+  {
+    "tf_label": "GATA1",
+    "matrix_id": "MA0035.5",
+    "jaspar_name": "GATA1",
+    "group": "erythroid",
+    "element": "GATA",
+    "width": 7,
+    "total_ic_bits": 9.557,
+    "consensus": "CTAATCT"
+  },
+  {
+    "tf_label": "GATA2",
+    "matrix_id": "MA0036.4",
+    "jaspar_name": "GATA2",
+    "group": "erythroid",
+    "element": "GATA",
+    "width": 7,
+    "total_ic_bits": 10.363,
+    "consensus": "CTTATCT"
+  },
+  {
+    "tf_label": "GATA1::TAL1",
+    "matrix_id": "MA0140.3",
+    "jaspar_name": "GATA1::TAL1",
+    "group": "erythroid",
+    "element": "EBOX_GATA",
+    "width": 17,
+    "total_ic_bits": 13.748,
+    "consensus": "TTATCTGTGAGGAGCAG"
+  },
+  {
+    "tf_label": "KLF1",
+    "matrix_id": "MA0493.3",
+    "jaspar_name": "KLF1",
+    "group": "erythroid",
+    "element": "CACCC",
+    "width": 8,
+    "total_ic_bits": 12.49,
+    "consensus": "GGGCGGGG"
+  },
+  {
+    "tf_label": "SPI1",
+    "matrix_id": "MA0080.7",
+    "jaspar_name": "Spi1",
+    "group": "myeloid",
+    "element": "PU1_ETS",
+    "width": 13,
+    "total_ic_bits": 14.165,
+    "consensus": "AAAGAGGAAGTGG"
+  },
+  {
+    "tf_label": "CEBPA",
+    "matrix_id": "MA0102.5",
+    "jaspar_name": "CEBPA",
+    "group": "myeloid",
+    "element": "CEBP",
+    "width": 10,
+    "total_ic_bits": 11.863,
+    "consensus": "ATTGCACAAT"
+  },
+  {
+    "tf_label": "CTCF",
+    "matrix_id": "MA0139.2",
+    "jaspar_name": "CTCF",
+    "group": "control",
+    "element": "CTCF",
+    "width": 15,
+    "total_ic_bits": 15.748,
+    "consensus": "GCCACCAGGGGGCGC"
+  },
+  {
+    "tf_label": "SP1",
+    "matrix_id": "MA0079.5",
+    "jaspar_name": "SP1",
+    "group": "control",
+    "element": "GC_BOX",
+    "width": 9,
+    "total_ic_bits": 13.819,
+    "consensus": "GGGGCGGGG"
+  }
+]

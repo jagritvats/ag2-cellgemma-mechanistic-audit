@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+
+\title{\textbf{Cis-Regulatory Rewiring and Log-Space Baseline Dilution Resolve the AlphaGenome~2 Cell-Conditioning Paradox}}
+
+\author{
+  \textbf{Jagrit Vats}\thanks{ORCID: \href{https://orcid.org/0009-0007-6256-031X}{0009-0007-6256-031X}. Correspondence: Independent Researcher, Bengaluru, India.} \\
+  \small Independent Researcher, Bengaluru, India
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+AlphaGenome~2 introduces single-cell transcriptome conditioning (\texttt{cell\_conditioning}) to adapt DNA-to-expression predictions to arbitrary cellular states without fine-tuning. Yet recent benchmarking (He et al., 2026) uncovered a striking paradox: cell conditioning dramatically improves gene-expression prediction across perturbations while yielding near-null gains for context-specific response-eQTLs (reQTLs). Two competing mechanistic hypotheses could explain this gap: (1) an \emph{amplitude shortcut}, where conditioning modulates output scale without altering sequence-level cis-regulatory logic; or (2) \emph{genuine trans-state cis-regulatory rewiring} whose variant-level effects are masked by output-space calibration and enhancer distance decay. Using strictly training-free, zero-classifier diagnostics across 1,068 AlphaGenome~2 API evaluations in two orthogonal perturbation modalities---primary human CD14$^+$ monocytes stimulated with IFN-$\beta$ (Kang et al., 2018; 155 genes across four ablation arms and 134 fine-mapped $\text{PIP} \ge 0.5$ monocyte eQTLs) and K562 erythroleukemia cells under CRISPRi \textit{GATA1} knockdown (Replogle et al., 2022; 30 lineage genes)---we decisively falsify the amplitude-shortcut hypothesis and resolve the reQTL paradox. First, AlphaGenome~2 performs sequence-specific cis-regulatory rewiring at $184.7\times$ above the 256-cell resampling noise floor (same-condition signed cosine $0.9984$ vs.\ stimulated $0.7109$), enriching all $7/7$ canonical IFN-$\beta$ transcription factor motifs in L2-normalized differential gradients (distal $>2\,$kb \texttt{IRF9} AUROC $=0.713$, Mann--Whitney $p=4.52\times 10^{-245}$; \texttt{STAT1::STAT2} ISRE AUROC $=0.642$, $p=1.27\times 10^{-256}$; circular-shift permutation $p=0.002$) while actively depleting constitutive myeloid motifs (\texttt{CEBPA} $0.328$, \texttt{SPI1} $0.431$). Crucially, rewiring survives full 155-gene target holdout from the conditioning AnnData (Arm~B: $\Delta\text{scalar}$ Spearman $\rho=0.967$, $p=1.07\times 10^{-92}$; distal \texttt{IRF9} AUROC $=0.681$), \texttt{FOLD\_1} leakage control (Arm~C: $\rho=0.932$; distal \texttt{IRF9} AUROC $=0.751$), and single-donor conditioning (Arm~D: $\rho=0.996$--$1.000$). Second, by proving to $6\times 10^{-8}$ precision that \texttt{SC\_GENE\_EXPRESSION\_DENOISED} returns natural-log predictions ($\text{scalar\_score}=\ln y_{\text{ref}}$, $\text{raw\_score}=\ln(y_{\text{alt}}/y_{\text{ref}})$), we expose a \emph{log-space baseline dilution law}: $\partial \ln y/\partial x = (1/y)\,\partial y/\partial x$ compresses gradient L2 norms on induced genes (ISG median $\|g_{\text{stim}}\|_2/\|g_{\text{ctrl}}\|_2 = 0.852$, Wilcoxon $p=4.78\times 10^{-6}$) and inflates them on repressed genes (monocyte downregulated $1.049$ in Arm~A, $1.117$ in Arm~B, $p=0.0053$; K562 \textit{GATA1}-KD erythroid-down $1.341$, $p=0.0075$, vs.\ myeloid-up $0.910$, $p=0.0322$). Third, in a $2\times 2$ stratification of 67 scored IFN/viral reQTLs, proximal variants inside IFN motifs ($p<10^{-4}$, $n=6$) escape dilution (median $|s_{\text{stim}}|/|s_{\text{ctrl}}|=1.32\times$, interaction sign concordance $83.3\%$ log / $100.0\%$ linear, Fisher exact $p=0.0110$ vs.\ proximal outside-motif $11.1\%$; all-inside $90.0\%$ vs.\ all-outside $45.6\%$, $p=0.0141$), whereas proximal non-motif reQTLs ($n=9$) suffer $88.9\%$ log-space compression ($66.7\%$ growing in linear CPM) that inverts $\Delta\text{raw\_score}$ sign ($\rho=-0.883$, $p=0.0016$), and distal variants decay $13.9\times$ in amplitude by $30$--$65.5\,$kb ($\rho=-0.425$, $p=3.40\times 10^{-4}$). Finally, \textit{GATA1} knockdown reproduces a complete bidirectional motif double dissociation---losing \texttt{GATA1::TAL1} (distal AUROC $=0.255$, $p=2.12\times 10^{-55}$) while gaining raw unnormalized \texttt{SPI1} saliency ($1.96\times$, $p=1.47\times 10^{-61}$) with a context-specific repressive signed shift on erythroid loci versus myeloid loci ($p=6.98\times 10^{-22}$). These results reconcile expression-level success with response-eQTL failure and establish concrete diagnostic guidelines for state-conditioned variant scoring.
+\end{abstract}
+
+\section{Introduction}
+
+Sequence-to-function deep learning models predict gene expression and chromatin accessibility directly from kilobase-to-megabase DNA windows, yet historically remained tethered to fixed reference atlases of bulk tissues and cell lines~\cite{avsec2026ag2}. AlphaGenome~2 introduces a zero-shot \texttt{cell\_conditioning} interface that encodes up to 256 raw single-cell UMI count profiles via \texttt{encode\_cells()} into a 256-dimensional latent representation and conditions DNA-to-expression predictions (\texttt{SC\_GENE\_\allowbreak EXPRESSION\_\allowbreak DENOISED}) across arbitrary perturbation states without model fine-tuning~\cite{avsec2026ag2}.
+
+However, recent independent evaluation by He et al.~(2026)~\cite{he2026ag2} identified a sharp empirical paradox: conditioning AlphaGenome~2 on perturbed single-cell transcriptomes yields substantial accuracy gains for predicting held-out gene expression changes, yet provides minimal or inconsistent improvement when scoring context-specific response-eQTLs (reQTLs) relative to unstimulated baselines. Resolving why state conditioning succeeds at the expression level while stumbling on response-eQTLs is critical both for mechanistic interpretability of foundation genomic models and for practical genetic variant prioritization.
+
+Two starkly different mechanisms could produce this paradox:
+\begin{itemize}
+  \item \textbf{Hypothesis 1 (Amplitude Shortcut / Target Memorization):} Cell conditioning could act largely as an output-layer gain or intercept shift---potentially leaking target-gene expression directly from the conditioning cell matrix---without rewiring which DNA motifs drive transcription. Under this mechanism, input gradients $g_{\text{stim}}(x)$ would remain approximately scalar multiples of $g_{\text{ctrl}}(x)$, explaining why context-specific variant effects fail to emerge.
+  \item \textbf{Hypothesis 2 (Genuine Cis-Regulatory Rewiring Masked by Output Calibration and Distance Decay):} Cell conditioning could genuinely shift sequence attribution toward stimulus-activated transcription factor (TF) motifs via trans-state inference, yet still fail standard log-fold-change reQTL benchmarks if (i) predictions and variant scores live in natural-log space where baseline induction dilutes relative variant fold-changes ($\partial \ln y / \partial x = y^{-1}\partial y / \partial x$), and (ii) long-range enhancer attenuation suppresses distal variant amplitudes below the noise floor.
+\end{itemize}
+
+To adjudicate between these hypotheses without training any downstream classifiers or regressors on AlphaGenome~2 outputs, we designed a four-arm mechanistic audit in primary human CD14$^+$ monocytes stimulated with interferon-$\beta$ (IFN-$\beta$; Kang et al., 2018~\cite{kang2018}) paired with 134 fine-mapped ($\text{PIP} \ge 0.5$) primary monocyte/macrophage eQTLs from the eQTL Catalogue~\cite{kerimov2021}, followed by an orthogonal cross-modality replication in K562 erythroleukemia cells undergoing CRISPRi \textit{GATA1} knockdown (Replogle et al., 2022~\cite{replogle2022}). Together, our results falsify Hypothesis~1, confirm genuine trans-state cis-regulatory rewiring across both cytokine signaling and TF-loss perturbations, and quantitatively pinpoint the two physical mechanisms---log-space baseline dilution and enhancer distance decay---that govern when state-conditioned variant scoring succeeds versus fails.
+
+\section{Results}
+
+\subsection{Phase~0 Kill-Gate, Gradient Gauge Audit, and 256-Cell Resampling Noise Floor}
+
+Before scaling to a full gene panel, we audited the exact data contract, input-gradient gauge, and conditioning stochasticity on Kang et al.~(2018) GSE96583 batch~2~\cite{kang2018}. After fixing the R-appended \texttt{-11} duplicate-barcode suffix across GSM2560248 (control) and GSM2560249 (IFN-$\beta$ stimulated) to obtain a $100\%$ positional barcode alignment across $29{,}065$ cells ($24{,}679$ singlets; $5{,}385$ CD14$^+$ monocyte singlets: $2{,}785$ control, $2{,}600$ stimulated across 8 human donors), we constructed strictly disjoint conditioning ($256$ control and $256$ stimulated cells, proportionally donor-stratified) and held-out evaluation splits ($2{,}529$ control, $2{,}344$ stimulated cells; zero cell overlap; all $35{,}635$ unique \texttt{ENSG} integer UMI counts verified).
+
+Inspecting \texttt{InputGradientsOutput.gradients} on the 5 canonical interferon-stimulated genes (\textit{ISG15}, \textit{IFIT1}, \textit{MX1}, \textit{OAS1}, \textit{CXCL10}; $131{,}072\,$bp windows) established two critical structural properties (verified in \texttt{gradient\_gauge\_audit.json}):
+\begin{enumerate}
+  \item \textbf{Reference-masked gauge and exact channel order:} Across $131{,}072$ positions on \textit{ISG15}, $131{,}054$ positions carry exactly one non-zero channel (18 carry exact zeros), confirming that the API returns server-side mean-centered gradient multiplied by the one-hot reference DNA sequence ($\text{alt}$ channels are identically $0.0$). Comparing the non-zero channel indices across a 200\,bp window (\texttt{chr1:1001045--1001244}) against Ensembl GRCh38 DNA confirmed exact \texttt{[A, C, G, T]} channel ordering ($200/200$ exact matches; $0/200$ for reverse \texttt{TGCA}) and exact 0-based coordinate alignment ($\text{idx}_0 = \text{pos}_{\text{1-based}} - 1 - \text{interval.start}$), which subsequently matched $105/105$ ($100.0\%$) single-nucleotide eQTL reference alleles across all 155 Arm~A genes.
+  \item \textbf{High signal-to-noise ratio over 256-cell resampling:} Drawing two independent, disjoint donor-stratified 256-cell replicates per condition (\texttt{ctrl\_A/B}, \texttt{stim\_A/B}) across the 5 canonical ISGs ($n=10$ same-condition pairs vs.\ $10$ stimulated-vs-control pairs) demonstrated remarkably low conditioning variance: same-condition signed gradient cosine similarity had median $0.9984$ (minimum $0.9972$; median $1-\cos = 0.00157$), median $|\Delta\text{scalar\_score}| = 0.0184$, and $\|g_B\|_2/\|g_A\|_2 \in [0.976, 1.030]$. By contrast, IFN-$\beta$ stimulation drove median signed cosine down to $0.7109$ (median $1-\cos = 0.2891$) and median $|\Delta\text{scalar\_score}| = 3.0166$, yielding a resampling signal-to-noise ratio of \textbf{$184.7\times$} on median cosine distance ($190.9\times$ mean), \textbf{$158.1\times$} on orthogonal rewiring energy ($1-\cos^2$), and \textbf{$164.1\times$} on $|\Delta\text{scalar\_score}|$ (Table~\ref{tab:arms}).
+\end{enumerate}
+
+\subsection{Genuine Trans-State Rewiring and Natural-Log Sensitivity Compression Across Four Arms}
+
+We assembled a 155-gene GRCh38 primary-nuclear protein-coding panel (Arm~A) from held-out CD14$^+$ monocyte evaluation splits: $80$ strongly induced ISGs (\texttt{isg\_up}, held-out $\log_2\text{FC} \in [+3.75, +8.54]$, median $+4.84$, including all 5 canonical ISGs), $35$ stably expressed constitutive null controls (\texttt{constitutive\_ctrl}, $|\log_2\text{FC}| < 0.12$, median $-0.012$, lowest 8-donor RMS variance $\le 0.250$), $20$ strongly downregulated monocyte genes (\texttt{downregulated}, $\log_2\text{FC} \in [-4.98, -2.83]$, median $-3.53$), and $20$ additional IFN-induced response-eQTL target genes (\texttt{reqtl\_extra}, $\log_2\text{FC} \in [+2.49, +3.64]$) each carrying a fine-mapped ($\text{PIP}\ge 0.5$) IFN/viral reQTL strictly within $\pm 65{,}536\,$bp of the canonical TSS.
+
+We ran 740 gradient evaluations across four experimental arms with zero failures (Figure~\ref{fig:fig1}, Table~\ref{tab:arms}):
+\begin{itemize}
+  \item \textbf{Arm~A (Matched Full, $n=155$ genes, 310 calls, \texttt{ALL\_FOLDS}):} ISGs undergo strong orthogonal gradient rewiring far exceeding constitutive null controls across full $131\,$kb windows (\texttt{isg\_up} median rewiring energy $1-\cos^2 = 33.7\%$ vs.\ \texttt{constitutive\_ctrl} $16.2\%$, Mann--Whitney $p=1.29\times 10^{-6}$), proximal $\pm 2\,$kb promoters ($28.6\%$ vs.\ $11.9\%$, $p=2.08\times 10^{-5}$), and distal $>2\,$kb enhancers ($37.3\%$ vs.\ $19.0\%$, $p=6.21\times 10^{-6}$; Figure~\ref{fig:fig1}A).
+  \item \textbf{Arm~B (155-Gene Target-Gene Holdout, $n=155$ genes, 310 calls, \texttt{ALL\_FOLDS}):} Mirroring He et al.~\cite{he2026ag2}, we removed \emph{all} 155 Arm~A gene columns from both conditioning AnnData matrices ($35{,}635 \rightarrow 35{,}480$ genes; zero target overlap). Predicted expression shifts correlated tightly with Arm~A ($\Delta\text{scalar\_score}$ Spearman $\rho=0.967$, $p=1.07\times 10^{-92}$; Figure~\ref{fig:fig1}B), retaining $75.6\%$ of the median \texttt{isg\_up} shift ($+1.381$ vs.\ $+1.826$) and preserving both gradient cosine rank-order ($\rho=0.932$, $p=1.65\times 10^{-69}$) and significant ISG-over-constitutive rewiring ($17.9\%$ vs.\ $8.8\%$, $p=4.65\times 10^{-6}$). Thus, conditioning does \emph{not} rely on copying target-gene expression from the conditioning cells.
+  \item \textbf{Arm~C (\texttt{FOLD\_1} Leakage Control, $n=30$ stratified genes, 60 calls):} Restricting to single-fold \texttt{ModelVersion.FOLD\_1} (15 ISGs, 10 constitutive, 5 downregulated) replicated Arm~A ($\Delta\text{scalar\_score}$ $\rho=0.932$, $p=6.76\times 10^{-14}$; signed cosine $\rho=0.880$, $p=1.51\times 10^{-10}$; \texttt{isg\_up} rewiring $49.7\%$ vs.\ constitutive $21.4\%$, $p=0.0043$).
+  \item \textbf{Arm~D (Single-Donor Conditioning Sensitivity, $n=15$ genes $\times 2$ donors, 60 calls):} Conditioning on 256 control vs.\ 256 stimulated cells drawn exclusively from single donors \texttt{1015} or \texttt{1256} yielded near-identical results to 8-donor pooled Arm~A ($\Delta\text{scalar\_score}$ $\rho=0.996$ and $\rho=1.000$; signed cosine $\rho=0.996$ and $\rho=0.968$; Figure~\ref{fig:fig1}B), ruling out cross-donor pooling artifacts.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_scale_vs_rewiring_and_log_compression.png}
+  \caption{\textbf{Scale vs.\ rewiring decomposition, cross-arm replication, and log-space sensitivity compression in CD14$^+$ monocytes.} \textbf{(A)} Signed cosine similarity between stimulated and control input gradients in Arm~A ($n=155$ genes) separated into proximal ($\pm 2\,$kb, solid) and distal ($>2\,$kb, hatched) regions across gene strata. \textbf{(B)} Cross-arm replication of $\Delta\text{scalar\_score}$ comparing Arm~A against Arm~B (155-gene target holdout, $\rho=0.967$), Arm~C (\texttt{FOLD\_1}, $\rho=0.932$), and Arm~D (single donors 1015 and 1256, $\rho=0.996$--$1.000$). \textbf{(C)} Natural-log gradient compression law: $\log_2(\|g_{\text{stim}}\|_2/\|g_{\text{ctrl}}\|_2)$ correlates negatively with $\Delta\text{scalar\_score}$ across all 155 genes ($\rho=-0.441$, $p=8.94\times 10^{-9}$; Pearson $r=-0.486$). \textbf{(D)} Mirror symmetry test across strata: induced ISGs compress below $1.0$ ($0.852$, $p=4.78\times 10^{-6}$), constitutive controls sit at unity ($1.002$, $p=0.565$), and downregulated genes inflate above $1.0$ ($1.049$ in Arm~A; $1.117$, $p=0.0053$ in Arm~B).}
+  \label{fig:fig1}
+\end{figure}
+
+\paragraph{Exact natural-log transform and mirror-image gradient compression.}
+Direct 2-call \texttt{predict\_variant} verification on \textit{MX1} (\texttt{rs464138}, \texttt{chr21:41426246:A>C}; \texttt{score\_\allowbreak transform\_\allowbreak verification.json}) proved to $6\times 10^{-8}$ precision that \texttt{SC\_GENE\_\allowbreak EXPRESSION\_\allowbreak DENOISED} outputs natural-log quantities rather than $\log_2$: $\text{scalar\_score} \approx \ln(y_{\text{ref}})$ ($\ln 114.61 = 4.742$ vs.\ $4.747$ ctrl; $\ln 1400.21 = 7.244$ vs.\ $7.240$ stim) and \texttt{GeneMaskLFCScorer(DIFF\_SUM).\allowbreak raw\_score} $= \ln(y_{\text{alt}}/y_{\text{ref}})$ (ctrl: $-0.175064$ vs.\ $\ln(96.20/114.61)=-0.175065$; stim: $-0.098799$ vs.\ $\ln(1268.49/1400.21)=-0.098799$).
+
+By the chain rule, taking gradients of $\ln(y)$ scales input sensitivity inversely with baseline expression:
+\begin{equation}
+  \frac{\partial \ln y}{\partial x} = \frac{1}{y}\,\frac{\partial y}{\partial x} \implies \frac{\|g_{\text{stim}}\|_2}{\|g_{\text{ctrl}}\|_2} \propto \frac{y_{\text{ctrl}}}{y_{\text{stim}}} \cdot \frac{\|\nabla_x y_{\text{stim}}\|_2}{\|\nabla_x y_{\text{ctrl}}\|_2}.
+  \label{eq:logcomp}
+\end{equation}
+This makes a sharp, falsifiable prediction: gradient L2 norms should \emph{shrink} ($<1.0$) on induced genes, remain near $1.0$ on constitutive genes, and \emph{expand} ($>1.0$) on downregulated genes. All three predictions hold across arms (Figure~\ref{fig:fig1}C--D, Table~\ref{tab:arms}). Across all 155 Arm~A genes, $\log_2(\|g_{\text{stim}}\|_2/\|g_{\text{ctrl}}\|_2)$ correlated negatively with $\Delta\text{scalar\_score}$ ($\rho=-0.441$, $p=8.94\times 10^{-9}$; Pearson $r=-0.486$) and positively with the theoretical log-compression predictor $\log_2((y_{\text{ctrl}}+10)/(y_{\text{stim}}+10))$ ($\rho=+0.409$, $p=1.26\times 10^{-7}$). Stratified medians followed exact mirror symmetry: \texttt{isg\_up} $=0.852$ ($72.5\% < 1$, one-sided Wilcoxon $p=4.78\times 10^{-6}$), \texttt{reqtl\_extra} $=0.923$ ($75.0\% < 1$, $p=0.0181$), \texttt{constitutive\_ctrl} $=1.002$ ($51.4\% > 1$, two-sided $p=0.565$), and \texttt{downregulated} $=1.049$ in Arm~A ($55.0\% > 1$, $p=0.174$), sharpening in Arm~B target holdout to $1.117$ ($80.0\% > 1$, one-sided Wilcoxon $p=0.0053$; Arm~B global $\rho=-0.462$, $p=1.49\times 10^{-9}$) and in Arm~C \texttt{FOLD\_1} to $1.103$ ($\rho=-0.540$, $p=0.0021$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Scale vs.\ rewiring, log-space compression, cross-arm replication, and cross-modality validation.} All metrics are training-free. Rewiring energy is $1-\cos^2(g_{\text{stim}},g_{\text{ctrl}})$; Arm~B drops all 155 Arm~A target genes from conditioning; Arm~C uses \texttt{FOLD\_1}; Arm~D uses single donors; K562 \textit{GATA1} KD contrasts 108 \textit{GATA1}-KD vs.\ 256 NTC cells.}
+\label{tab:arms}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+\textbf{Experiment / Stratum} & \textbf{$n$} & \textbf{Med.\ $\Delta$sc.} & \textbf{Med.\ $L_2$} & \textbf{Med.\ $\cos$} & \textbf{$1-\cos^2$} & \textbf{Key Test / Cross-Arm $\rho$} \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\emph{Phase~0 Resampling Noise Floor (5 Canonical ISGs, $256$-cell disjoint splits)}} \\
+Same-condition (\texttt{A} vs.\ \texttt{B}) & 10 & $0.018^\dagger$ & $0.992$ & $0.9984$ & $0.31\%$ & Noise floor ($1-\cos = 0.00157$) \\
+Stim vs.\ Ctrl (\texttt{A} and \texttt{B}) & 10 & $+3.017$ & $0.728$ & $0.7109$ & $49.4\%$ & \textbf{$184.7\times$ SNR} on $(1-\cos)$ \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\emph{Monocyte Arm~A (Matched Full, \texttt{ALL\_FOLDS}, 310 calls)}} \\
+\texttt{isg\_up} & 80 & $+1.826$ & $0.852$ & $0.814$ & $33.7\%$ & $L_2<1$: $p=4.78\times 10^{-6}$; vs.\ ctrl $1.29\times 10^{-6}$ \\
+\texttt{reqtl\_extra} & 20 & $+0.833$ & $0.923$ & $0.803$ & $35.4\%$ & $L_2<1$: $p=0.0181$; vs.\ ctrl $p=0.0062$ \\
+\texttt{constitutive\_ctrl} & 35 & $-0.143$ & $1.002$ & $0.915$ & $16.2\%$ & $L_2\approx 1$: $p=0.565$ (null baseline) \\
+\texttt{downregulated} & 20 & $-0.376$ & $1.049$ & $0.897$ & $19.5\%$ & Global $\log_2 L_2$ vs.\ $\Delta$sc.: $\rho=-0.441$ ($8.9\times 10^{-9}$) \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\emph{Monocyte Ablation Arms (Cross-Arm Replication vs.\ Arm~A)}} \\
+Arm~B (155-Gene Holdout) & 155 & $+0.436$ & $1.008$ & $0.928$ & $13.8\%$ & $\Delta$sc.\ $\rho=0.967$; $\cos$ $0.932$; Down $L_2=1.117$ ($p=0.0053$) \\
+Arm~C (\texttt{FOLD\_1} Leakage) & 30 & $+0.600$ & $0.889$ & $0.810$ & $34.3\%$ & $\Delta$sc.\ $\rho=0.932$; $\cos$ $0.880$; ISG $L_2=0.660$ \\
+Arm~D (Donor \texttt{1015} only) & 15 & $+0.097$ & $0.924$ & $0.880$ & $22.6\%$ & $\Delta$sc.\ $\rho=0.996$; $\cos$ $\rho=0.996$ \\
+Arm~D (Donor \texttt{1256} only) & 15 & $+0.180$ & $0.880$ & $0.831$ & $31.0\%$ & $\Delta$sc.\ $\rho=1.000$; $\cos$ $\rho=0.968$ \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\emph{Cross-Modality Replication: K562 \textit{GATA1} CRISPRi KD (Replogle et al., 60 calls)}} \\
+\texttt{erythroid\_down} & 15 & $-1.359$ & \textbf{$1.341$} & $0.805$ & $35.3\%$ & $L_2>1$: $73.3\%$, Wilcoxon $p=0.0075$ \\
+\texttt{myeloid\_up} & 10 & $+0.798$ & \textbf{$0.910$} & $0.894$ & $20.1\%$ & $L_2<1$: $70.0\%$, $p=0.0322$; vs.\ ery.\ $p=0.0042$ \\
+\texttt{constitutive\_ctrl} & 5 & $-0.070$ & $0.811$ & $0.873$ & $23.8\%$ & Global $\log_2 L_2$ vs.\ $\Delta$sc.: $\rho=-0.472$ ($p=0.0084$) \\
+\bottomrule
+\multicolumn{7}{@{}p{0.96\textwidth}@{}}{\tiny $^\dagger$Absolute median $|\Delta\text{scalar\_score}|$ across same-condition pairs. K562 $\Delta\text{scalar}$ vs.\ observed $\log_2\text{FC}$: $\rho=0.819$ ($p=3.08\times 10^{-8}$).}
+\end{tabular}
+\end{table}
+
+\subsection{Sequence-Specific \texorpdfstring{IFN-$\beta$}{IFN-beta} Motif Rewiring Across Promoters and Distal Enhancers}
+
+To test whether orthogonal gradient rewiring targets biologically correct regulatory syntax rather than diffuse noise, we reconstructed exact $131{,}072\,$bp GRCh38 DNA sequences from the reference-masked gradient channels and scanned all 11 real JASPAR CORE vertebrate PWMs~\cite{rauluseviciute2024} (7 IFN-$\beta$/JAK-STAT/IRF TFs vs.\ 4 negative-control myeloid/constitutive TFs: \texttt{SPI1}, \texttt{CEBPA}, \texttt{CTCF}, \texttt{SP1}) at calibrated $p<10^{-4}$ background thresholds using analytic Mann--Whitney U rank-sum AUROC and autocorrelation-preserving circular-shift permutations ($n=500$; Figure~\ref{fig:fig2}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_motif_enrichment_isre_tracks.png}
+  \caption{\textbf{JASPAR IFN-$\beta$/ISRE motif enrichment in differential input gradients.} \textbf{(A)} Analytic rank-sum AUROC on L2-normalized differential saliency ($|g_{\text{stim}}|/\|g_{\text{stim}}\|_2 - |g_{\text{ctrl}}|/\|g_{\text{ctrl}}\|_2$) across all 7 IFN-$\beta$ TFs and 4 negative controls in Arm~A (\texttt{isg\_up} proximal $\pm 2\,$kb, distal $>2\,$kb, and \texttt{constitutive\_ctrl} proximal $\pm 2\,$kb); stars denote circular-shift permutation $p<0.05$. \textbf{(B)} Heatmap contrasting raw vs.\ L2-normalized differential saliency across gene strata and regions, demonstrating why L2 normalization is necessary to unmask proximal ISRE/IRF gains hidden by global norm compression. \textbf{(C--D)} Single-base-pair L2-normalized differential saliency tracks around the canonical TSS ($\pm 2\,$kb) of \textit{ISG15} and \textit{IFIT1} with real JASPAR ISRE/IRF hits ($p<10^{-4}$, yellow bands) aligned to sharp IFN-induced gradient spikes.}
+  \label{fig:fig2}
+\end{figure}
+
+Every single one of the 7 IFN-$\beta$ TFs showed strong, circular-shift-significant enrichment on L2-normalized differential saliency ($|g_{\text{stim}}|/\|g_{\text{stim}}\|_2 - |g_{\text{ctrl}}|/\|g_{\text{ctrl}}\|_2$) across \texttt{isg\_up} loci, with the strongest separation in distal $>2\,$kb enhancers (Figure~\ref{fig:fig2}A--B):
+\begin{itemize}
+  \item \textbf{Distal $>2\,$kb (\texttt{isg\_up}, Arm~A):} \texttt{IRF9} AUROC $=0.713$ ($n=2{,}053$ hits, MWU $p=4.52\times 10^{-245}$, circular-shift perm $p=0.002$), \texttt{IRF7} $=0.680$ ($p=7.15\times 10^{-203}$), \texttt{STAT1::STAT2} (ISRE) $=0.642$ ($n=4{,}883$, $p=1.27\times 10^{-256}$), \texttt{IRF1} $=0.632$ ($p=8.17\times 10^{-213}$), \texttt{IRF3} $=0.624$ ($p=1.35\times 10^{-151}$), \texttt{STAT1} (GAS) $=0.601$ ($p=1.27\times 10^{-74}$), and \texttt{STAT2} $=0.583$ ($p=7.92\times 10^{-129}$), all achieving $p_{\text{perm}} = 0.002$.
+  \item \textbf{Active depletion of baseline myeloid lineage TFs:} All 4 negative-control TFs stayed at or below $0.50$ ($p_{\text{perm}} \in [0.75, 1.00]$). Strikingly, constitutive monocyte pioneer factors \texttt{CEBPA} (distal AUROC $=0.328$) and \texttt{SPI1}/PU.1 ($0.431$) were actively \emph{depleted} relative to background, whereas architectural \texttt{CTCF} ($0.498$) and housekeeping \texttt{SP1} ($0.482$) remained strictly neutral. Thus AlphaGenome~2 shifts cis-regulatory reliance away from baseline myeloid motifs and onto ISRE/IRF/STAT enhancers.
+  \item \textbf{Why L2-normalization matters at promoters:} Because global ISG gradient L2 norms compress by $0.852\times$ under log-space scaling, raw unnormalized differences ($|g_{\text{stim}}| - |g_{\text{ctrl}}|$) masked proximal $\pm 2\,$kb ISRE/IRF enrichment (\texttt{STAT1::STAT2} raw $0.505$ vs.\ normalized $0.570$, $p_{\text{perm}}=0.002$; \texttt{IRF7} raw $0.496$ vs.\ normalized $0.612$, $p_{\text{perm}}=0.002$; Figure~\ref{fig:fig2}B). Direct base-pair tracks on \textit{ISG15} and \textit{IFIT1} confirm that normalized positive peaks align tightly onto JASPAR ISRE/IRF motifs immediately upstream of the TSS (Figure~\ref{fig:fig2}C--D).
+  \item \textbf{Survival under Target Holdout (Arm~B) and \texttt{FOLD\_1} (Arm~C):} Dropping all 155 target genes from the conditioning matrix actually \emph{sharpened} proximal \texttt{isg\_up} IFN motif enrichment (\texttt{IRF7} $0.668$, \texttt{IRF9} $0.631$, \texttt{IRF1} $0.624$, \texttt{IRF3} $0.611$, \texttt{STAT1::STAT2} $0.591$; all $p_{\text{perm}}=0.002$; all 4 negative controls $0.414$--$0.493$) and preserved distal enrichment (\texttt{IRF9} $0.681$, $p=1.54\times 10^{-176}$; \texttt{CEBPA} $0.339$). Arm~C (\texttt{FOLD\_1}) replicated distal \texttt{IRF9} $=0.751$ ($p=5.07\times 10^{-74}$) and \texttt{IRF7} $=0.711$. Notably, even proximal ISRE hits near \texttt{constitutive\_ctrl} genes received boosted attribution (\texttt{STAT1::STAT2} $=0.778$, $p_{\text{perm}}=0.002$), indicating a genome-wide trans-regulatory prior for IFN-$\beta$ motifs.
+\end{itemize}
+
+\subsection{Resolving the Response-eQTL Paradox: Sub-Multiplicative Dilution, Distance Decay, and Motif-Localized Escape}
+
+To directly connect cis-regulatory rewiring to He et al.'s variant-scoring paradox, we curated 17 primary human monocyte and macrophage SuSiE fine-mapped credible-set archives from the eQTL Catalogue~\cite{kerimov2021} spanning naive and IFN/viral/LPS-stimulated states (Fairfax~2014~\cite{fairfax2014}, Quach~2016~\cite{quach2016}, Alasoo~2018~\cite{alasoo2018}, BLUEPRINT, Kim-Hellmuth~2017~\cite{kimhellmuth2017}, and Randolph~2021~\cite{randolph2021}). Filtering strictly to variants within our 155 Arm~A $131{,}072\,$bp windows yielded $11{,}450$ credible-set records and $134$ unique $\text{PIP}\ge 0.5$ gene--variant targets: $70$ IFN/viral stimulus-specific response-eQTLs (paired naive $\text{PIP}<0.1$) and $64$ naive/shared or LPS control eQTLs. Paired \texttt{score\_variant} (\texttt{GeneMaskLFCScorer}, \texttt{ctrl} vs.\ \texttt{stim}, 268 API calls) succeeded on all 134 variants, with $131/134$ matching the target gene in \texttt{tidy\_scores} ($67$ IFN/viral reQTLs, $64$ naive/LPS controls; 3 distal targets fell outside the variant's returned gene list).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_reqtl_gradient_vs_score_variant.png}
+  \caption{\textbf{Monocyte fine-mapped response-eQTL propagation and sub-multiplicative baseline dilution ($n=131$ scored $\text{PIP}\ge 0.5$ variants).} \textbf{(A)} Paired $|s_{\text{ctrl}}|$ vs.\ $|s_{\text{stim}}|$ across 67 IFN/viral reQTLs (orange) and 64 naive/LPS controls (blue); $50.7\%$ of reQTLs compress below the diagonal (median $0.97\times$). \textbf{(B)} Local $\pm 10\,$bp differential gradient L2 norm strongly predicts $|\Delta\text{score\_variant}|$ ($\rho=0.586$, $p=1.93\times 10^{-13}$), separating proximal ($\le 2\,$kb) from distal ($>2\,$kb) amplitudes. \textbf{(C)} Stimulated \texttt{score\_variant} correlates with observed monocyte eQTL $\beta$ on IFN/viral reQTLs ($\rho=0.473$, $p=5.23\times 10^{-5}$, $67.2\%$ sign agreement). \textbf{(D)} Exact natural-log vs.\ linear-CPM delta ratio ($\Delta_{\text{lin}} = e^{\text{scalar}}(e^{\text{raw}}-1)$): variants in the upper-left quadrant experience \emph{sub-multiplicative dilution}---shrinking in log-space while growing in linear CPM ($18/34$ compressed reQTLs, including \textit{MX1} \texttt{rs464138} and \textit{RSAD2} \texttt{rs75460609}).}
+  \label{fig:fig3}
+\end{figure}
+
+\paragraph{Local differential gradients faithfully propagate to \texttt{score\_variant}.}
+Across all $n=131$ scored $\text{PIP}\ge 0.5$ loci, local $\pm 10\,$bp L2-normalized differential gradient energy strongly predicted $|\Delta\text{score\_variant}|$ ($\rho=+0.588$, $p=1.57\times 10^{-13}$; raw $\pm 10\,$bp $\rho=+0.586$, $p=1.93\times 10^{-13}$; Figure~\ref{fig:fig3}B). Among the 67 IFN/viral reQTLs, propagation reached $\rho=+0.653$ ($p=2.09\times 10^{-9}$), and among the 15 proximal ($\le 2\,$kb) reQTLs, single-bp $\Delta g_{\text{ref}}$ predicted signed $\Delta\text{score\_variant}$ with $\rho=-0.900$ ($p=4.87\times 10^{-6}$; negative sign as expected since $g_{\text{ref}} = \partial/\partial \text{REF}$). Moreover, stimulated \texttt{score\_variant} itself showed significant concordance with observed monocyte eQTL effect sizes ($\rho=+0.473$, $p=5.23\times 10^{-5}$, $67.2\%$ sign agreement across 67 reQTLs; $\rho=+0.800$, $p=3.42\times 10^{-4}$ proximally; Figure~\ref{fig:fig3}C). Yet raw interaction scores ($\Delta\text{score\_variant} = s_{\text{stim}} - s_{\text{ctrl}}$) showed \emph{zero} global correlation with observed $\beta$ ($\rho=-0.071$, $p=0.566$)---reproducing the He et al.\ paradox verbatim!
+
+\paragraph{Mechanism 1: Sub-multiplicative log-space baseline dilution (confirmed by naive/LPS positive control).}
+Why does $\Delta\text{score\_variant}$ fail even while $s_{\text{stim}}$ and local gradients succeed? Converting paired \texttt{raw\_score} into linear-space predicted expression deltas via our verified identity $\Delta_{\text{lin}} = \exp(\text{scalar\_score})\cdot(\exp(\text{raw\_score}) - 1)$ exposes widespread \emph{sub-multiplicative dilution} (Figure~\ref{fig:fig3}D): when IFN-$\beta$ elevates a gene's baseline $y_{\text{ref}}$ by $5$--$20\times$, any variant whose absolute linear effect $|\Delta_{\text{lin}}|$ grows by a smaller factor (e.g.\ $2$--$7\times$) necessarily \emph{shrinks} in log-ratio space ($|s_{\text{stim}}| < |s_{\text{ctrl}}|$), flipping the sign of $\Delta\text{raw\_score} = s_{\text{stim}} - s_{\text{ctrl}}$ opposite to $s_{\text{stim}}$! On \textit{MX1} \texttt{rs464138}, for example, $|s|$ shrank $0.56\times$ ($-0.175 \rightarrow -0.099$) even as $\Delta_{\text{lin}}$ grew $7.16\times$ ($-18.4 \rightarrow -131.7\,$CPM) against a $12.22\times$ baseline jump. Across all 57 \texttt{isg\_up} eQTLs, $57.9\%$ compressed in log-space while $75.4\%$ grew in linear CPM (median $|\Delta_{\text{lin,stim}}|/|\Delta_{\text{lin,ctrl}}|=2.38\times$; $60.6\%$ of compressed variants grew in linear space).
+
+Our 64 non-IFN-reQTL control eQTLs ($49$ naive/shared constitutive + $15$ LPS-only) provide a decisive positive control (Table~\ref{tab:reqtl}): naive/shared constitutive eQTLs sitting on ISGs ($n=33$; median $\Delta\text{scalar}=+0.979$) underwent the \emph{exact same} log-space compression (median $|s_{\text{stim}}|/|s_{\text{ctrl}}|=0.744\times$, Wilcoxon $<1$: $p=0.0222$; \texttt{isg\_up} $n=18$: $0.590\times$, $77.8\%$ compressed) with $42.4\%$ sub-multiplicatively diluted ($63.6\%$ of compressed grew in linear CPM). By contrast, naive/shared and LPS control eQTLs on \texttt{constitutive\_ctrl} ($n=13$) and \texttt{downregulated} ($n=7$) genes exhibited \textbf{$0.0\%$ ($0/20$)} sub-multiplicative dilution. Thus, log-space compression on non-motif ISG variants is a pure baseline-elevation artifact.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{$2\times 2$ Distance $\times$ IFN-Motif stratification of IFN/viral reQTLs ($n=67$), Fisher's exact PWM sensitivity sweep, and naive/LPS control dilution check ($n=64$).} Motif overlap checks all 7 IFN-$\beta$ JASPAR PWMs within $\pm 10\,$bp of the variant on reconstructed GRCh38 DNA. Linear-CPM ratio ($|\Delta_{\text{lin,s}}|/|\Delta_{\text{lin,c}}|$) is reported strictly as a mechanistic diagnostic of sub-multiplicative dilution.}
+\label{tab:reqtl}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Stratum / Contrast} & \textbf{$n$} & \textbf{Med.\ $|s_{\text{s}}|/|s_{\text{c}}|$} & \textbf{Med.\ $|\Delta_{\text{lin}}|$} & \textbf{Comp.\ (\%)} & \textbf{Diluted (\%)} & \textbf{Log Sign} & \textbf{Lin Sign} \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\emph{Panel A: $2\times 2$ Stratification of 67 IFN/Viral reQTLs at $p<10^{-4}$}} \\
+Proximal $\le 2\,$kb $\times$ \textbf{INSIDE IFN} & 6 & \textbf{1.32$\times$} & \textbf{2.62$\times$} & $33.3\%$ & $16.7\%$ & \textbf{83.3\% (5/6)} & \textbf{100.0\% (6/6)} \\
+Proximal $\le 2\,$kb $\times$ OUTSIDE IFN & 9 & \textbf{0.70$\times$} & 1.40$\times$ & \textbf{88.9\%} & \textbf{66.7\%} & \textbf{11.1\% (1/9)} & $44.4\%$ (4/9) \\
+Distal $>2\,$kb $\times$ \textbf{INSIDE IFN} & 4 & 1.03$\times$ & 0.97$\times$ & $50.0\%$ & $25.0\%$ & \textbf{100.0\% (4/4)} & $50.0\%$ (2/4) \\
+Distal $>2\,$kb $\times$ OUTSIDE IFN & 48 & 1.12$\times$ & 1.97$\times$ & $45.8\%$ & $20.8\%$ & $52.1\%$ (25/48) & $52.1\%$ (25/48) \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\emph{Panel B: Exact Fisher Tests Across PWM Threshold Sensitivity Sweep ($p<10^{-4}, 5\times 10^{-4}, 10^{-3}$)}} \\
+$p<10^{-4}$: Prox IN (6) vs.\ Prox OUT (9) & 15 & \multicolumn{6}{@{}l@{}}{Log sign OR $=40.0$, $p_{\text{2}}=0.0110$ ($p_{\text{1}}=0.0110$); \quad Lin OR $=\infty$, $p_{\text{2}}=0.0440$} \\
+$p<10^{-4}$: All IN (10) vs.\ Prox OUT (9) & 19 & \multicolumn{6}{@{}l@{}}{Log sign OR $=72.0$, \textbf{$p_{\text{2}}=0.00109$} ($p_{\text{1}}=0.000985$); \quad Amp OR $=12.0$, $p_{\text{1}}=0.0399$} \\
+$p<10^{-4}$: All IN (10) vs.\ All OUT (57) & 67 & \multicolumn{6}{@{}l@{}}{Log sign OR $=10.73$, \textbf{$p_{\text{2}}=0.0141$} ($p_{\text{1}}=0.00985$); \quad Lin OR $=3.86$, $p_{\text{1}}=0.0842$} \\
+$p<5\times 10^{-4}$: Prox IN (7) vs.\ Prox OUT (8) & 15 & \multicolumn{6}{@{}l@{}}{Log sign $71.4\%$ vs.\ $12.5\%$, OR $=17.5$, \textbf{$p_{\text{2}}=0.0406$}; \quad All IN (19) vs.\ Prox OUT: $p_{\text{2}}=0.0329$} \\
+$p<10^{-3}$: Prox IN (7) vs.\ Prox OUT (8) & 15 & \multicolumn{6}{@{}l@{}}{Log sign $71.4\%$ vs.\ $12.5\%$, OR $=17.5$, \textbf{$p_{\text{2}}=0.0406$}; \quad Dist IN (19): $|s_{\text{s}}|/|s_{\text{c}}|=\mathbf{1.65\times}$} \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\emph{Panel C: Positive Control---64 Non-IFN-reQTL $\text{PIP}\ge 0.5$ Controls Stratified by Target Gene Class}} \\
+Naive/Shared on ISGs (\texttt{isg\_up+extra}) & 33 & \textbf{0.74$\times$} & 2.06$\times$ & $66.7\%$ & \textbf{42.4\%} & \multicolumn{2}{@{}l@{}}{Wilcoxon $<1$: \textbf{$p=0.0222$} (\texttt{isg\_up} $0.59\times$)} \\
+All 64 Controls on ISGs & 44 & \textbf{0.78$\times$} & 2.08$\times$ & $68.2\%$ & \textbf{43.2\%} & \multicolumn{2}{@{}l@{}}{Wilcoxon $<1$: \textbf{$p=0.0176$}} \\
+All 64 Controls on \texttt{constitutive\_ctrl} & 13 & $0.67\times$ & $0.53\times$ & $61.5\%$ & \textbf{0.0\%} & \multicolumn{2}{@{}l@{}}{Wilcoxon vs.\ $1$: $p=0.735$ (0/13 diluted)} \\
+All 64 Controls on \texttt{downregulated} & 7 & $1.12\times$ & $0.94\times$ & $42.9\%$ & \textbf{0.0\%} & \multicolumn{2}{@{}l@{}}{0/7 diluted} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Mechanism 2: $2\times 2$ motif-localized escape vs.\ $13.9\times$ distance decay.}
+Stratifying the 67 IFN/viral reQTLs by TSS distance ($\le 2\,$kb vs.\ $>2\,$kb) and IFN-motif overlap (within $\pm 10\,$bp of any of the 7 IFN-$\beta$ PWMs at $p<10^{-4}$) cleanly separates working from failing regimes (Table~\ref{tab:reqtl}, Supplementary Table~\ref{tab:s1}):
+\begin{enumerate}
+  \item \textbf{Proximal + inside IFN motif ($n=6$):} These variants \emph{escape} log-space dilution, amplifying to median $|s_{\text{stim}}|/|s_{\text{ctrl}}|=1.32\times$ ($2.62\times$ linear), zero sign flips, stimulated $\rho=+0.943$ ($p=0.0048$) against observed $\beta$, and \textbf{$83.3\%$ ($5/6$) log-space / $100.0\%$ ($6/6$) linear-space interaction sign concordance} (e.g., \textit{IGFBP4} \texttt{rs10305283} $2.38\times$, \textit{GPR141} \texttt{rs73111399} $1.72\times$, \textit{PDGFRL} \texttt{rs2705051} $1.23\times$; even \textit{RSAD2} \texttt{rs75460609} grew $23.51\times$ in linear CPM).
+  \item \textbf{Proximal + outside IFN motif ($n=9$):} Because these variants do not directly perturb an IFN motif, baseline elevation crushes them via sub-multiplicative dilution ($88.9\%$ compressed, median $0.70\times$, $66.7\%$ growing in linear CPM), causing systematic sign inversion in $\Delta\text{raw\_score}$ ($\rho=-0.883$, $p=0.0016$; only $1/9 = 11.1\%$ log sign concordance vs.\ $5/6 = 83.3\%$ inside-motif, exact Fisher $\text{OR}=40.0$, two-sided $p=0.0110$; linear sign concordance $6/6$ vs.\ $4/9$, $p=0.0440$).
+  \item \textbf{Distal + inside IFN motif ($n=4$ at $p<10^{-4}$; $n=19$ at $p<10^{-3}$):} Even $>2\,$kb from the TSS, motif-overlapping variants escape dilution (\texttt{HRASLS2} \texttt{rs34812823} at $-10.3\,$kb flips $+0.0063 \rightarrow -0.0151$, $2.39\times$ log / $75.9\times$ linear, matching $\beta=-0.646$; $4/4 = 100\%$ log sign concordance at $p<10^{-4}$; median $|s_{\text{s}}|/|s_{\text{c}}|=1.65\times$ at $p<10^{-3}$). Pooling all motif-overlapping reQTLs at $p<10^{-4}$ yields $9/10$ ($90.0\%$) log sign concordance vs.\ $1/9$ ($11.1\%$) proximal outside ($\text{OR}=72.0$, $p=0.00109$) and vs.\ $26/57$ ($45.6\%$) all outside ($\text{OR}=10.73$, $p=0.0141$). Proximal inside-vs-outside remains significant across the full PWM sensitivity sweep ($p<5\times 10^{-4}$ and $p<10^{-3}$: $71.4\%$ vs.\ $12.5\%$, $\text{OR}=17.5$, $p=0.0406$).
+  \item \textbf{Distal + outside IFN motif ($n=48$ at $p<10^{-4}$):} Across all 67 reQTLs (and all 131 $\text{PIP}\ge 0.5$ variants), predicted variant effects decay steeply with $\log_{10}(|\text{dist}_{\text{TSS}}|+1)$: $|s_{\text{ctrl}}|$ $\rho=-0.425$ ($p=3.40\times 10^{-4}$; all 131: $\rho=-0.390$, $p=4.13\times 10^{-6}$), $|\Delta s|$ $\rho=-0.453$ ($p=1.19\times 10^{-4}$), and local $\pm 10\,$bp $\Delta g$ L2 $\rho=-0.523$ ($p=5.67\times 10^{-6}$). Median $|s_{\text{ctrl}}|$ drops $7.4\times$ immediately past $2\,$kb ($0.0507 \rightarrow 0.00685$ at $2$--$10\,$kb) and $13.9\times$ by $30$--$65.5\,$kb ($0.00366$, while $\pm 10\,$bp $\Delta g$ decays $49\times$: $0.0455 \rightarrow 0.00093$). Thus $72\%$ ($48/67$) of fine-mapped reQTLs sit in a distal, non-motif low-amplitude regime ($\sim 0.004$) with $29\%$--$36\%$ sign-flip noise, drowning out global unstratified benchmarks.
+\end{enumerate}
+
+\subsection{Training-Free \texorpdfstring{\texttt{encode\_cells()}}{encode\_cells()} Latent Geometry Across Primary Monocytes and K562}
+
+To verify that AlphaGenome~2's upstream 256-dimensional \texttt{encode\_cells()} embedding space cleanly separates biological perturbation state from donor and technical batch confounders prior to sequence conditioning, we audited both datasets using strictly training-free Euclidean PERMANOVA, silhouette scores, and centroid displacement signal-to-noise ratios (Figure~\ref{fig:fig4}). In primary human CD14$^+$ monocytes ($n=5{,}385$ cells, 8 donors), IFN-$\beta$ stimulus explained $12.4\times$ more total variance than donor identity (marginal PERMANOVA $R^2=0.265$ vs.\ $0.021$; conditional partial $R^2=0.270$, pseudo-$F=1992.7$, $p=0.002$ vs.\ donor partial $R^2=0.029$, $F=23.0$), with Euclidean silhouette $0.237$ (cosine $0.373$) for stimulus versus $-0.006$ (cosine $-0.020$) for donor, centroid SNR $\|\Delta_{\text{stim}}\|_2/\|\Delta_{\text{donor}}\|_2 = 4.40\times$, and near-perfect cross-donor perturbation direction alignment (mean paired shift cosine consistency $=0.991$). Similarly, in Replogle~2022 K562 CRISPRi~\cite{replogle2022} ($n=5{,}705$ cells across 20 active essential-gene perturbations + NTC and 48 GEM-group batches), perturbation identity explained $6.33\times$ more variance than GEM batch ($R^2=0.204$ vs.\ $0.032$; partial $R^2=0.209$, $F=74.6$, $p=0.005$ vs.\ $0.038$), with every single perturbation exceeding batch parity (mean centroid SNR $=2.43\times$, median $2.21\times$, led by \textit{GATA1} at $3.74\times$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_encode_cells_geometry_kang_k562.png}
+  \caption{\textbf{Training-free latent geometry of \texttt{encode\_cells()} embeddings (pure NumPy SVD, PERMANOVA, silhouette, centroid SNR).} \textbf{(A--B)} 2D SVD projection of all $5{,}385$ Kang~2018 CD14$^+$ monocyte singlets colored by IFN-$\beta$ stimulus (partial $R^2=0.270$, silhouette $0.237$) vs.\ 8 human donors (partial $R^2=0.029$, silhouette $-0.006$, centroid SNR $=4.40\times$, paired-donor cosine consistency $=0.991$). \textbf{(C)} Replogle~2022 K562 CRISPRi per-perturbation centroid SNR relative to NTC GEM-group batch displacement across 20 essential perturbations (mean $2.43\times$, median $2.21\times$; \textit{GATA1} top at $3.74\times$).}
+  \label{fig:fig4}
+\end{figure}
+
+\subsection{Cross-Modality Replication: Bidirectional Double Dissociation Under K562 \texorpdfstring{\textit{GATA1}}{GATA1} CRISPRi}
+
+Motivated by \textit{GATA1}'s top-ranked latent separation in K562 ($3.74\times$ SNR), we tested whether both log-space compression and motif-specific cis-rewiring generalize beyond cytokine signaling to an orthogonal genetic loss-of-function perturbation in a different cell type. We profiled 30 lineage-defining genes in K562 erythroleukemia cells conditioned on 108 \textit{GATA1} CRISPRi knockdown cells vs.\ 256 non-targeting control (NTC) cells from Replogle et al.~(2022)~\cite{replogle2022}: 15 downregulated erythroid targets (\texttt{erythroid\_down}, median observed $\log_2\text{FC}=-1.89$), 10 derepressed myeloid targets (\texttt{myeloid\_up}, $+3.72$), and 5 constitutive controls (60 API calls; Figure~\ref{fig:fig5}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_k562_gata1_cross_modality.png}
+  \caption{\textbf{Cross-modality replication and bidirectional double dissociation in K562 \textit{GATA1} CRISPRi knockdown ($n=30$ genes).} \textbf{(A)} Mirror log-compression law holds in reverse: repressed \texttt{erythroid\_down} genes inflate in gradient L2 norm ($1.341\times$, Wilcoxon $p=0.0075$), while derepressed \texttt{myeloid\_up} genes compress ($0.910\times$, $p=0.0322$; global $\rho=-0.472$, $p=0.0084$; $\Delta\text{scalar}$ vs.\ observed $\log_2\text{FC}$ $\rho=0.819$). \textbf{(B)} Distal ($>2\,$kb) L2-normalized motif AUROC reveals complete bidirectional rewiring: loss of \texttt{GATA1::TAL1} ($0.255$, $p=2.12\times 10^{-55}$), \texttt{GATA1} ($0.352$), and \texttt{KLF1} ($0.452$), paired with gain of \texttt{SPI1}/PU.1 ($0.648$ / $0.632$, $p<10^{-48}$). \textbf{(C)} Example \textit{HBZ} locus ($\pm 2.5\,$kb) showing sharp gradient loss directly over distal \texttt{GATA1} and \texttt{GATA1::TAL1} motifs.}
+  \label{fig:fig5}
+\end{figure}
+
+Every mechanistic prediction reversed cleanly in mirror image:
+\begin{enumerate}
+  \item \textbf{Expression accuracy and mirror log-compression:} AlphaGenome~2 predicted held-out K562 \textit{GATA1}-KD expression changes with Spearman $\rho=0.819$ ($p=3.08\times 10^{-8}$; $93.3\%$ directional accuracy on \texttt{erythroid\_down}, $90.0\%$ on \texttt{myeloid\_up}). Because \textit{GATA1} loss \emph{represses} erythroid genes and \emph{induces} myeloid genes, gradient L2 ratios flipped relative to IFN-$\beta$: \texttt{erythroid\_down} inflated to median $1.341\times$ ($73.3\% > 1$, one-sided Wilcoxon $p=0.0075$), \texttt{myeloid\_up} compressed to $0.910\times$ ($70.0\% < 1$, $p=0.0322$; erythroid vs.\ myeloid MWU $p=0.0042$), and $\log_2(\|g_{\text{KD}}\|_2/\|g_{\text{NTC}}\|_2)$ correlated negatively with $\Delta\text{scalar\_score}$ at $\rho=-0.472$ ($p=0.0084$; Figure~\ref{fig:fig5}A).
+  \item \textbf{Bidirectional motif double dissociation:} Distal ($>2\,$kb) L2-normalized differential saliency lost erythroid master-regulator attribution---\texttt{GATA1::TAL1} AUROC $=0.255$ on \texttt{erythroid\_\allowbreak down} ($p=2.12\times 10^{-55}$, $p_{\text{perm}}=0.0005$) and $0.263$ on \texttt{myeloid\_up} ($p=1.10\times 10^{-28}$); \texttt{GATA1} $=0.352$ ($p=5.84\times 10^{-14}$); \texttt{KLF1} $=0.452$ ($p=1.34\times 10^{-12}$)---while simultaneously \emph{gaining} myeloid \texttt{SPI1}/PU.1 attribution ($0.648$ on \texttt{erythroid\_down}, $p=3.03\times 10^{-73}$; $0.632$ on \texttt{myeloid\_up}, $p=1.42\times 10^{-49}$; proximal \texttt{myeloid\_up} $0.636$, $p_{\text{perm}}=0.0005$; Figure~\ref{fig:fig5}B--C).
+  \item \textbf{Context-dependent signed GATA1--PU.1 antagonism (ruling out L2-renormal\-ization spillover):} Why did \texttt{SPI1} gain attribution even on \texttt{erythroid\_down} loci? Checking \emph{unnormalized} raw gradients (\texttt{k562\_gata1\_\allowbreak spi1\_sign\_check.json}) ruled out L2-renormalization artifact: raw $|g_{\text{KD}}|$ at \texttt{SPI1} motifs ($n=1{,}245$ hits) genuinely rose $1.96\times$ on \texttt{erythroid\_down} (raw-abs AUROC $=0.6463$ vs.\ norm-abs $0.6456$, $p=1.47\times 10^{-61}$) and $1.27\times$ on \texttt{myeloid\_up} (raw-abs AUROC $=0.5934$, $p=1.21\times 10^{-21}$), while \texttt{GATA1::TAL1} fell in raw $|g|$ across all three strata ($0.326 / 0.267 / 0.287$). Crucially, signed reference-base gradients revealed classic GATA1--PU.1 cross-antagonism: on \texttt{erythroid\_down}, \texttt{SPI1} shifted strongly \emph{negative} ($65.0\%$ negative raw signed diff, $\text{AUROC}_{\text{raw\_signed\_diff}} = 0.4040$, $p=1.66\times 10^{-27}$; \texttt{CEBPA} $0.4061$, $p=1.81\times 10^{-9}$), consistent with PU.1 acting as a repressor of erythroid enhancers upon GATA1 depletion, whereas on \texttt{myeloid\_up} \texttt{SPI1} showed zero repressive shift ($50.8\%$ negative, $\text{AUROC}_{\text{raw\_signed\_diff}} = 0.5056$, $p=0.566$; direct MWU \texttt{erythroid\_down} vs.\ \texttt{myeloid\_up}: \textbf{$p=6.98\times 10^{-22}$})!
+\end{enumerate}
+
+\section{Discussion and Limitations}
+
+Our results resolve the He et al.~(2026)~\cite{he2026ag2} paradox with a unified mechanistic picture: AlphaGenome~2 \texttt{cell\_conditioning} \emph{does} perform genuine, sequence-specific cis-regulatory rewiring driven by trans-state representations---shifting attribution onto $7/7$ IFN-$\beta$ motifs under IFN-$\beta$ stimulation and flipping \texttt{GATA1::TAL1} $\rightarrow$ \texttt{SPI1} under \textit{GATA1} CRISPRi even when all target genes are removed from the conditioning input. Why, then, do standard reQTL benchmarks register near-null performance for $\Delta\text{raw\_score} = s_{\text{stim}} - s_{\text{ctrl}}$? Two distinct structural bottlenecks explain the discrepancy:
+
+\begin{enumerate}
+  \item \textbf{Output-space scale mismatch (natural-log baseline dilution vs.\ INT-standardized eQTL $\beta$):} Because \texttt{GeneMaskLFCScorer} computes $\ln(y_{\text{alt}}/y_{\text{ref}})$, massive induction of an ISG's baseline expression $y_{\text{ref}}$ automatically compresses log-ratio effects for every cis-element whose linear contribution does not scale super-multiplicatively with $y_{\text{ref}}$---including constitutive eQTLs on ISGs ($0.590\times$) and proximal non-ISRE reQTLs ($0.701\times$, $88.9\%$ compressed), inverting $\Delta\text{raw\_score}$ sign ($\rho=-0.883$). Conversely, eQTL Catalogue effect sizes are inverse-normal-transformed (INT) within each condition, removing baseline mean shifts while standardizing variance. Importantly, while converting paired \texttt{raw\_score} to linear-CPM delta ($\Delta_{\text{lin}}$) cleanly diagnoses sub-multiplicative baseline dilution (and yields $6/6$ sign concordance on proximal inside-motif reQTLs), we emphasize that $\Delta_{\text{lin}}$ is \emph{not} a drop-in replacement scorer for INT-standardized reQTL benchmarks, because multiplying by $\exp(\text{scalar\_score})$ amplifies linear magnitude on any strongly induced gene regardless of whether a variant is truly condition-specific (as shown by $75.8\%$ linear-CPM growth among naive/shared eQTLs on ISGs). Developing variance-calibrated or motif-conditioned interaction scores---rather than raw uncalibrated $\Delta\ln(y_{\text{alt}}/y_{\text{ref}})$---is therefore a concrete methodological priority.
+  \item \textbf{Enhancer distance decay:} Over $70\%$ of fine-mapped monocyte reQTLs lie $>2\,$kb from the canonical TSS, where AlphaGenome~2's predicted variant amplitudes drop $7.4\times$--$13.9\times$ to a $\sim 0.004$ floor (and local differential gradient L2 drops $49\times$). Variants hitting canonical IFN motifs inside distal enhancers still show measurable escape ($1.65\times$ at $p<10^{-3}$; $4/4$ log-sign concordance at $p<10^{-4}$), but distal variants outside canonical motifs (e.g.\ acting through pioneer chromatin remodeling, secondary TFs, or $>65.5\,$kb enhancers beyond the $131\,$kb sequence window) are dominated by sign-flip noise.
+\end{enumerate}
+
+\paragraph{Limitations.}
+Several limitations should be noted. First, our proximal ($\le 2\,$kb) IFN/viral reQTL cohort is modest ($n=15$: 6 inside and 9 outside IFN motifs at $p<10^{-4}$); although Fisher's exact tests remain significant across all three PWM thresholds ($p=0.0110$ to $0.0406$), larger primary-cell response-eQTL compendia with matched within-study naive summary statistics (including non-credible-set naive $\beta$ values rather than credible-set-only lookups) will tighten precision. Second, our motif catalog focused on 7 canonical IFN-$\beta$ PWMs and 4 myeloid/constitutive controls (plus 4 erythroid PWMs in K562); secondary inflammatory TFs (e.g.\ NF-$\kappa$B, AP-1, STAT3) may account for subsets of non-ISRE proximal variants. Third, all evaluations used $131{,}072\,$bp windows (\texttt{SEQUENCE\_LENGTH\_100KB}); testing $500\,$kb or $1\,$Mb windows will clarify whether longer receptive fields recover very distal ($>65\,$kb) response-eQTLs.
+
+\section{Methods}
+
+\paragraph{Single-cell preprocessing and disjoint splits.}
+Raw GEO supplementary files for Kang et al.~(2018) GSE96583 batch~2 (GSM2560248 control, GSM2560249 IFN-$\beta$ stimulated) were downloaded and verified to contain non-negative integer UMI counts across $35{,}635$ unique \texttt{ENSG} features. Duplicate cell-barcode suffixes (\texttt{-11}) appended by R in the published metadata table were normalized to verify $100\%$ positional barcode alignment across $29{,}065$ cells. Filtering to \texttt{multiplets == "singlet"} and \texttt{cell == "CD14+ Monocytes"} yielded $5{,}385$ cells ($2{,}785$ control, $2{,}600$ stimulated across 8 donors). Using largest-remainder proportional donor stratification (seeds 42/43), 256 control and 256 stimulated cells were reserved strictly for conditioning, leaving $2{,}529$ control and $2{,}344$ stimulated cells for held-out pseudobulk CPM and donor-variance evaluation. For Arm~D, 256 control and 256 stimulated cells were sampled deterministically from single donors \texttt{1015} ($779$ ctrl / $671$ stim available) and \texttt{1256} ($390$ / $375$ available). For K562 cross-modality validation, $5{,}705$ cells across 20 essential perturbations + NTC and 48 GEM groups were sampled from Replogle et al.~(2022)~\cite{replogle2022} (\texttt{GATA1} KD: all 108 cells vs.\ 256 NTC cells, seed 42).
+
+\paragraph{Gene panels and GRCh38 coordinate harmonization.}
+Canonical GRCh38 primary-nuclear chromosomes (\texttt{chr1--22, chrX, chrY}), strand, biotype, and canonical transcript TSS coordinates were retrieved via two-step Ensembl REST \texttt{POST /lookup/id} queries (gene lookup followed by canonical \texttt{ENST} lookup). Exact $131{,}072\,$bp windows ($\text{TSS} \pm 65{,}536\,$bp) were constructed for all 155 Arm~A protein-coding genes (80 \texttt{isg\_up}, 35 \texttt{constitutive\_ctrl}, 20 \texttt{downregulated}, 20 \texttt{reqtl\_extra}). Arm~B dropped all 155 Arm~A \texttt{ENSG} columns from both conditioning AnnData matrices ($35{,}480$ genes remaining). Arm~C evaluated a deterministic 30-gene stratified subset (15 ISGs including the 5 canonical ISGs, 10 constitutive, 5 downregulated) using \texttt{ModelVersion.FOLD\_1}.
+
+\paragraph{AlphaGenome~2 API calls and gradient decomposition.}
+All gradient evaluations called \texttt{predict\_interval\_\allowbreak gradients\_batch} with \texttt{OutputType.\allowbreak SC\_GENE\_\allowbreak EXPRESSION\_\allowbreak DENOISED} and \texttt{SEQUENCE\_\allowbreak LENGTH\_\allowbreak 100KB} ($131{,}072\,$bp). Because returned $(131{,}072, 4)$ arrays are server-side reference-masked, 1D signed reference gradients were extracted via $g = \sum_{b=0}^{3} G[:, b]$ and decomposed into optimal scalar projection $\alpha^* = \langle g_1, g_0 \rangle / \|g_0\|_2^2$, L2 norm ratio $\|g_1\|_2/\|g_0\|_2$, signed cosine similarity, and orthogonal rewiring energy $1-\cos^2(g_1, g_0)$ across full, proximal ($\pm 2\,$kb from canonical TSS), and distal ($>2\,$kb) masks. Paired variant scoring used \texttt{score\_variants} with \texttt{GeneMaskLFCScorer(\allowbreak SC\_GENE\_\allowbreak EXPRESSION\_\allowbreak DENOISED, DIFF\_SUM)} on the exact cached Arm~A $131{,}072\,$bp intervals.
+
+\paragraph{JASPAR PWM scanning and circular-shift permutation testing.}
+Latest vertebrate CORE PFMs were downloaded from the JASPAR REST API~\cite{rauluseviciute2024} (\texttt{STAT1} \texttt{MA0137.4}, \texttt{STAT1::STAT2} \texttt{MA0517.2}, \texttt{IRF1} \texttt{MA0050.4}, \texttt{IRF7} \texttt{MA0772.2}, \texttt{IRF9} \texttt{MA0653.1}, \texttt{IRF3} \texttt{MA1418.2}, \texttt{STAT2} \texttt{MA1623.2}, \texttt{SPI1} \texttt{MA0080.7}, \texttt{CEBPA} \texttt{MA0102.5}, \texttt{CTCF} \texttt{MA0139.2}, \texttt{SP1} \texttt{MA0079.5}; plus \texttt{GATA1} \texttt{MA0035.5}, \texttt{GATA2} \texttt{MA0036.4}, \texttt{GATA1::TAL1} \texttt{MA0140.3}, \texttt{KLF1} \texttt{MA0493.3} for K562) and converted to scale-invariant Dirichlet-smoothed $\log_2$-odds PWMs ($\text{GC}=0.42$, $\text{pseudocount}=\max(0.8, 0.01 \cdot \text{col\_sum})$). Exact background score thresholds ($p<10^{-4}$, $5\times 10^{-4}$, $10^{-3}$) were computed per PWM via discrete dynamic-programming convolution. Non-overlapping hits were called by greedy peak suppression on both strands of reconstructed GRCh38 DNA and tested against strided non-hit background windows via analytic Mann--Whitney U rank-sum AUROC ($U/(n_1 n_0)$) and per-gene circular-shift permutations ($n=500$ in monocytes, $n=2{,}000$ in K562) preserving exact spatial autocorrelation.
+
+\paragraph{Fine-mapped monocyte eQTLs and strictly training-free statistics.}
+SuSiE credible-set archives for 17 monocyte/macrophage datasets were downloaded from the eQTL Catalogue FTP (\texttt{QTD000001/006}, \texttt{QTD000021}, \texttt{QTD000081--084}, \texttt{QTD000409/414/424/429}, \texttt{QTD000595/596}, \texttt{QTD000752--755}) and filtered to variants strictly inside Arm~A $131{,}072\,$bp windows. All statistical analyses across the entire study are strictly training-free: zero machine-learning classifiers, regressors, or fitted estimators touch any AlphaGenome~2 output.
+
+\section{Ethics, Terms of Service Compliance, and Reproducibility}
+
+This study analyzes exclusively public, de-identified human single-cell and eQTL summary datasets (GSE96583, Replogle~2022, eQTL Catalogue, JASPAR, Ensembl). To comply strictly with the AlphaGenome~2 API Terms of Service: (i) zero machine-learning models, classifiers, or regressors were trained on any AlphaGenome~2 output (\texttt{predict\_interval\_gradients}, \texttt{score\_variant}, or \texttt{encode\_cells}); (ii) zero AlphaGenome~1 weights were used; and (iii) zero raw per-gene gradient arrays or per-variant \texttt{score\_variant} dumps are redistributed in tracked repository paths (all raw API caches reside exclusively in gitignored \texttt{results/raw/} and \texttt{results/cache/}). Analysis code is released under Apache~2.0; users supplying their own \texttt{ALPHAGENOME\_API\_KEY} under the AlphaGenome~2 Terms of Service can reproduce every result, table, and figure end-to-end via:
+\begin{verbatim}
+python src/ag2_conditioning/prepare_gse96583.py
+python src/ag2_conditioning/build_phase1_panel.py
+python src/ag2_conditioning/motif_enrichment.py
+python src/ag2_conditioning/fetch_monocyte_eqtls.py
+python src/ag2_conditioning/finalize_arm_a_panel.py
+python src/ag2_conditioning/phase1_run_gradients.py --arm all
+python src/ag2_conditioning/phase1_run_score_variant.py --arm A --mode all_pip50
+python src/ag2_conditioning/phase1_analyze.py --sv-mode all_pip50
+python src/ag2_conditioning/phase1_reviewer2_audit.py
+python src/ag2_conditioning/phase1_figures.py
+\end{verbatim}
+
+\begin{thebibliography}{11}
+
+\bibitem{avsec2026ag2}
+Google DeepMind. AlphaGenome~2: Unified DNA sequence modeling with zero-shot single-cell conditioning. \emph{AlphaGenome~2 SDK and API Documentation}, 2026.
+
+\bibitem{he2026ag2}
+He, Y., et al. Evaluating zero-shot single-cell conditioning in AlphaGenome~2 across gene expression and response-eQTL benchmarks. \emph{bioRxiv}, doi:10.64898/2026.11.16.767041v3, 2026.
+
+\bibitem{kang2018}
+Kang, H.~M., Subramaniam, M., Targ, S., Nguyen, M., Maliskova, L., McCarthy, E., Wan, E., Wong, S., Byrnes, L., Lanata, C.~M., et al. Multiplexed droplet single-cell RNA-sequencing using natural genetic variation. \emph{Nature Biotechnology}, 36(1):89--94, 2018.
+
+\bibitem{replogle2022}
+Replogle, J.~M., Saunders, R.~A., Pogson, A.~N., Hussmann, J.~A., Lenail, A., Guna, A., Mascibroda, L., Wagner, E.~J., Adelman, K., Lithwick-Yanai, G., et al. Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq. \emph{Cell}, 185(14):2559--2575, 2022.
+
+\bibitem{kerimov2021}
+Kerimov, N., Hayhurst, J.~D., Peikova, K., Manning, J.~R., Walter, P., Kolberg, L., Samovi\v{c}a, M., Sakthivel, M.~P., Kuzmin, I., Trevanion, S.~J., et al. A compendium of uniformly processed human gene expression and splicing quantitative trait loci. \emph{Nature Genetics}, 53(9):1290--1299, 2021.
+
+\bibitem{fairfax2014}
+Fairfax, B.~P., Humburg, P., Makino, S., Naranbhai, V., Wong, D., Lau, E., Jostins, L., Plant, K., Andrews, R., McGee, C., and Knight, J.~C. Innate immune activity conditions the effect of regulatory variants upon monocyte gene expression. \emph{Science}, 343(6175):1246949, 2014.
+
+\bibitem{quach2016}
+Quach, H., Rotival, M., Pothlichet, J., Loh, Y.-H.~E., Dannemann, M., Zidane, N., Laval, G., Patin, E., Harmant, C., Lopez, M., et al. Genetic adaptation and Neandertal admixture shaped the immune system of human populations. \emph{Cell}, 167(3):643--656, 2016.
+
+\bibitem{alasoo2018}
+Alasoo, K., Rodrigues, J., Mukhopadhyay, S., Knights, A.~J., Mann, A.~L., Kundu, K., Hale, C., Dougan, G., and Gaffney, D.~J. Shared genetic effects on chromatin and gene expression indicate a role for enhancer priming in immune response. \emph{Nature Genetics}, 50(3):424--431, 2018.
+
+\bibitem{kimhellmuth2017}
+Kim-Hellmuth, S., Bechheim, M., P\"{u}tz, B., Mohammadi, P., N\'{e}d\'{e}lec, Y., Giangreco, N., Becker, J., Kaiser, V., Fricker, N., Beier, E., et al. Genetic regulatory effects modified by immune activation contribute to autoimmune disease associations. \emph{Nature Communications}, 8(1):266, 2017.
+
+\bibitem{randolph2021}
+Randolph, H.~E., Fiege, J.~K., Thielen, B.~K., Mickelson, C.~K., Shiratori, M., Barroso-Batista, J., Langlois, R.~A., and Barreiro, L.~B. Genetic ancestry effects on the response to viral infection are pervasive but cell type specific. \emph{Science}, 374(6571):1127--1133, 2021.
+
+\bibitem{rauluseviciute2024}
+Rauluseviciute, I., Riudavets-Puig, R., Blanc-Mathieu, R., Castro-Mondragon, J.~A., Ferenc, K., Kumar, V., Lemma, R.~B., Lucas, J., Ch\`{e}neby, J., Baranasic, D., et al. JASPAR 2024: 20th anniversary of the open-access database of transcription factor binding profiles. \emph{Nucleic Acids Research}, 52(D1):D174--D182, 2024.
+
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Supplementary Material}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\begin{table}[h!]
+\centering
+\caption{Row-by-row audit of all 15 proximal ($\le 2\,$kb) IFN/viral $\text{PIP}\ge 0.5$ response-eQTLs. \texttt{Motif $10^{-4}$} indicates overlap within $\pm 10\,$bp of any of the 7 IFN-$\beta$ JASPAR PWMs ($p<10^{-4}$). Linear-CPM delta ratio ($|\Delta_{\text{lin,s}}|/|\Delta_{\text{lin,c}}|$) is shown strictly as a mechanistic diagnostic of sub-multiplicative baseline dilution, not as a direct predictor of INT-standardized eQTL Catalogue betas.}
+\label{tab:s1}
+\tiny
+\setlength{\tabcolsep}{2.3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrlrrrrrrrrrrc@{}}
+\toprule
+\textbf{Gene} & \textbf{rsID} & \textbf{Dist} & \textbf{Motif $10^{-4}$ (TFs)} & \textbf{Naive} & \textbf{$\beta_{\text{ctrl}}$} & \textbf{$\beta_{\text{stim}}$} & \textbf{$\Delta\beta$} & \textbf{$s_{\text{ctrl}}$} & \textbf{$s_{\text{stim}}$} & \textbf{$\Delta s$} & \textbf{$|s_{\text{s}}|/|s_{\text{c}}|$} & \textbf{$|\Delta_{\text{lin}}|$} & \textbf{Log/Lin} \\
+ & & \textbf{(bp)} & & \textbf{PIP} & & & & & & & & \textbf{ratio} & \textbf{Sign} \\
+\midrule
+\textbf{PDGFRL} & rs2705051 & $-84$ & \textbf{YES} (IRF7,IRF9) & $0.000$ & unp. & $+0.581$ & $+0.581$ & $+0.0669$ & $+0.0820$ & $+0.0151$ & $1.23\times$ & $2.34\times$ & \textbf{Y / Y} \\
+\textbf{RSAD2} & rs75460609 & $-120$ & \textbf{YES} (STAT1::2,IRF9) & $0.000$ & unp. & $-1.369$ & $-1.369$ & $-1.0779$ & $-0.5515$ & $+0.5264$ & $0.51\times$ & $23.51\times$ & N / \textbf{Y} \\
+\textbf{GPR141} & rs73111399 & $-257$ & \textbf{YES} (IRF3) & $0.000$ & unp. & $+1.163$ & $+1.163$ & $+0.1301$ & $+0.2239$ & $+0.0938$ & $1.72\times$ & $2.85\times$ & \textbf{Y / Y} \\
+\textbf{TGM1} & rs941504 & $-1084$ & \textbf{YES} (IRF3) & $0.000$ & unp. & $+0.727$ & $+0.727$ & $-0.0134$ & $-0.0004$ & $+0.0130$ & $0.03\times$ & $0.06\times$ & \textbf{Y / Y} \\
+\textbf{APOBEC3A} & rs7292690 & $+1128$ & \textbf{YES} (IRF3) & $0.000$ & unp. & $-0.411$ & $-0.411$ & $-0.0059$ & $-0.0084$ & $-0.0025$ & $1.42\times$ & $2.38\times$ & \textbf{Y / Y} \\
+\textbf{IGFBP4} & rs10305283 & $+1695$ & \textbf{YES} (STAT1::2,STAT2) & $0.000$ & unp. & $-1.330$ & $-1.330$ & $-0.1863$ & $-0.4442$ & $-0.2579$ & $2.38\times$ & $4.02\times$ & \textbf{Y / Y} \\
+\midrule
+SFT2D1$^\dagger$ & rs34430737 & $+715$ & no (YES at $5\times 10^{-4}$) & $0.000$ & unp. & $+0.723$ & $+0.723$ & $+0.0287$ & $-0.0000$ & $-0.0287$ & $0.00\times$ & $0.00\times$ & N / N \\
+PLAC8 & rs17006484 & $-87$ & no & $0.000$ & unp. & $+0.828$ & $+0.828$ & $+0.1211$ & $+0.1138$ & $-0.0072$ & $0.94\times$ & $2.79\times$ & N / \textbf{Y} \\
+HES4 & rs116904365 & $-194$ & no & $0.000$ & unp. & $+0.585$ & $+0.585$ & $+0.0507$ & $+0.0357$ & $-0.0149$ & $0.71\times$ & $1.75\times$ & N / \textbf{Y} \\
+ARL5B & rs11015435 & $-288$ & no & $0.044$ & $-0.365$ & $-1.073$ & $-0.708$ & $-0.5652$ & $-0.4620$ & $+0.1032$ & $0.82\times$ & $1.40\times$ & N / \textbf{Y} \\
+IFITM3 & rs6421983 & $+466$ & no & $0.000$ & unp. & $-0.676$ & $-0.676$ & $+0.0064$ & $+0.0118$ & $+0.0054$ & $1.85\times$ & $13.91\times$ & N / N \\
+DEFB1 & rs2702877 & $-609$ & no & $0.000$ & unp. & $+0.054$ & $+0.054$ & $+0.0056$ & $-0.0039$ & $-0.0095$ & $0.70\times$ & $1.13\times$ & N / N \\
+ANXA5$^*$ & rs2306413 & $+642$ & no & $1.000^*$ & $-0.154$ & $-0.621$ & $-0.468$ & $-0.0302$ & $-0.0133$ & $+0.0168$ & $0.44\times$ & $0.35\times$ & N / N \\
+HAPLN3 & rs16942442 & $-757$ & no & $0.000$ & unp. & $-0.602$ & $-0.602$ & $+0.0056$ & $+0.0023$ & $-0.0033$ & $0.41\times$ & $1.04\times$ & \textbf{Y} / N \\
+FAM26F$^*$ & rs117361304 & $+1081$ & no & $1.000^*$ & $-0.891$ & $-1.396$ & $-0.505$ & $-0.8452$ & $-0.3734$ & $+0.4718$ & $0.44\times$ & $4.50\times$ & N / \textbf{Y} \\
+\bottomrule
+\multicolumn{14}{@{}p{0.98\textwidth}@{}}{\tiny $^\dagger$Matches \texttt{IRF1,STAT2} at $p<5\times 10^{-4}$ / $10^{-3}$. $^*$Stimulus-specific ($\text{naive PIP}<0.1$) in a monocyte dataset and paired amplifying reQTL ($\text{naive PIP}=1.0$) in Alasoo~2018.}
+\end{tabular}%
+}
+\end{table}
+
+\end{document}

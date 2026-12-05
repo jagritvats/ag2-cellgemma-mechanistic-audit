@@ -1,0 +1,537 @@
+{
+  "task": "Stage A Task #3: CellGemma parse + IFNB1 Cross-Model Check on Kang CD14+ Monocytes",
+  "strictly_training_free": true,
+  "load_report": {
+    "model_id": "google/cellgemma-e4b",
+    "precision_mode": "nf4_4bit_auto_offload",
+    "offload_strategy": "ple_cpu_resident",
+    "skip_ple_projections": true,
+    "quantization_config": {
+      "quant_method": "bitsandbytes",
+      "_load_in_8bit": false,
+      "_load_in_4bit": true,
+      "llm_int8_threshold": 6.0,
+      "llm_int8_skip_modules": [
+        "lm_head",
+        "embed_tokens",
+        "embed_tokens_per_layer",
+        "per_layer_model_projection",
+        "per_layer_input_gate",
+        "per_layer_projection"
+      ],
+      "llm_int8_enable_fp32_cpu_offload": true,
+      "llm_int8_has_fp16_weight": false,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16",
+      "bnb_4bit_quant_storage": "uint8",
+      "load_in_4bit": true,
+      "load_in_8bit": false
+    },
+    "max_memory": {
+      "0": "2.50GiB",
+      "cpu": "16.00GiB"
+    },
+    "device_map_counts": {
+      "cpu": 3,
+      "0": 45
+    },
+    "device_map_full": {
+      "model.embed_tokens": "cpu",
+      "model.embed_tokens_per_layer": "cpu",
+      "model.per_layer_model_projection": "0",
+      "model.per_layer_projection_norm": "0",
+      "model.norm": "0",
+      "lm_head": "cpu",
+      "model.layers.0": "0",
+      "model.layers.1": "0",
+      "model.layers.2": "0",
+      "model.layers.3": "0",
+      "model.layers.4": "0",
+      "model.layers.5": "0",
+      "model.layers.6": "0",
+      "model.layers.7": "0",
+      "model.layers.8": "0",
+      "model.layers.9": "0",
+      "model.layers.10": "0",
+      "model.layers.11": "0",
+      "model.layers.12": "0",
+      "model.layers.13": "0",
+      "model.layers.14": "0",
+      "model.layers.15": "0",
+      "model.layers.16": "0",
+      "model.layers.17": "0",
+      "model.layers.18": "0",
+      "model.layers.19": "0",
+      "model.layers.20": "0",
+      "model.layers.21": "0",
+      "model.layers.22": "0",
+      "model.layers.23": "0",
+      "model.layers.24": "0",
+      "model.layers.25": "0",
+      "model.layers.26": "0",
+      "model.layers.27": "0",
+      "model.layers.28": "0",
+      "model.layers.29": "0",
+      "model.layers.30": "0",
+      "model.layers.31": "0",
+      "model.layers.32": "0",
+      "model.layers.33": "0",
+      "model.layers.34": "0",
+      "model.layers.35": "0",
+      "model.layers.36": "0",
+      "model.layers.37": "0",
+      "model.layers.38": "0",
+      "model.layers.39": "0",
+      "model.layers.40": "0",
+      "model.layers.41": "0"
+    },
+    "linear4bit_count": 258,
+    "linear_unquantized_count": 86,
+    "load_time_s": 16.71,
+    "mem_before": {
+      "proc_rss_gib": 0.708,
+      "sys_ram_total_gib": 31.435,
+      "sys_ram_avail_gib": 18.094,
+      "sys_ram_used_pct": 42.4,
+      "cuda_alloc_gib": 0.0,
+      "cuda_reserved_gib": 0.0,
+      "cuda_peak_alloc_gib": 0.0,
+      "cuda_mem_get_info_free_gib": 10.783,
+      "cuda_total_gib": 11.914
+    },
+    "mem_after_load": {
+      "proc_rss_gib": 8.271,
+      "sys_ram_total_gib": 31.435,
+      "sys_ram_avail_gib": 10.694,
+      "sys_ram_used_pct": 66.0,
+      "cuda_alloc_gib": 2.026,
+      "cuda_reserved_gib": 2.105,
+      "cuda_peak_alloc_gib": 2.027,
+      "cuda_mem_get_info_free_gib": 8.643,
+      "cuda_total_gib": 11.914
+    },
+    "environment": {
+      "torch_version": "2.11.0+cu128",
+      "cuda_version": "12.8",
+      "cuda_available": true,
+      "transformers_version": "5.26.0",
+      "accelerate_version": "1.16.0",
+      "bitsandbytes_version": "0.50.2",
+      "gpu_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "gpu_compute_capability": [
+        12,
+        0
+      ]
+    },
+    "notes": [
+      "CPU-resident PLE/embed_tokens/lm_head (7.0 GiB CPU RAM, zero PCIe weight copy); all 42 NF4 decoder layers resident on cuda:0."
+    ]
+  },
+  "normalization": {
+    "n_ctrl_cells": 2529,
+    "n_parse_vocab_genes": 18330,
+    "n_genes_present_in_kang": 16673,
+    "n_genes_nonzero_in_ctrl": 10958,
+    "total_aligned_umi": 5228852.0,
+    "target_sum": 250000.0,
+    "control_expm1_sum": 249999.971,
+    "control_mean_all": 0.80196,
+    "control_mean_nonzero": 1.34148,
+    "parse_bn0_control_expr_running_mean": 1.43017,
+    "parse_bn0_control_expr_running_std": 1.43935,
+    "calibration_note": "Source top-1000 gene ordering is strictly invariant to target_sum; target_sum=250000 calibrates CD14+ ctrl mean_nonzero (1.3415) directly to parse ExpressionDecoder bn0.running_mean[12] (1.4302)."
+  },
+  "generation_summary": {
+    "prompt_n_tokens": 4845,
+    "generated_n_tokens": 512,
+    "elapsed_s": 57.111,
+    "tok_per_s": 8.9651,
+    "stopped_by_eos": false,
+    "temperature": 0.0,
+    "max_new_tokens": 512,
+    "seed": 42
+  },
+  "token_diagnostics": {
+    "len_up": 128,
+    "len_down": 128,
+    "n_raw_tokens": 256,
+    "n_valid_vocab_tokens": 256,
+    "n_unique_signed_tokens": 255,
+    "valid_vocab_frac": 1.0,
+    "duplicate_token_frac": 0.003906,
+    "sign_conflict_count": 0,
+    "string_copy_stats": {
+      "n_pred_unique": 255,
+      "n_kg_partners": 20,
+      "n_copied": 2,
+      "copy_precision": 0.00784313725490196,
+      "copy_recall": 0.1,
+      "self_predicted": 0,
+      "deg_top_k": 100,
+      "n_pred_true_degs": 36,
+      "n_copied_among_true_degs": 1,
+      "copy_rate_among_true_degs": 0.027777777777777776,
+      "n_pred_false_positives": 209,
+      "n_copied_among_false_positives": 1,
+      "copy_rate_among_false_positives": 0.004784688995215311
+    }
+  },
+  "top25_up_genes": [
+    "IFITM3",
+    "CD74",
+    "IFI30",
+    "TNFSF10",
+    "SERPING1",
+    "CCL8",
+    "IFI27",
+    "LY6E",
+    "IFIT2",
+    "HLA-DPA1",
+    "IFIT1",
+    "HLA-DRB1",
+    "IFI6",
+    "HLA-DRB5",
+    "MARCKS",
+    "IFITM2",
+    "IFITM1",
+    "FUCA1",
+    "IFIT3",
+    "CTSC",
+    "ITM2B",
+    "MX1",
+    "TMEM176A",
+    "HLA-A",
+    "HLA-DQA1"
+  ],
+  "top25_down_genes": [
+    "TIMP1",
+    "C15ORF48",
+    "MARCKSL1",
+    "SOD2",
+    "RPL7",
+    "EIF1",
+    "HBA2",
+    "FTH1",
+    "S100A10",
+    "CXCL3",
+    "TMSB4X",
+    "HBA1",
+    "RPL23",
+    "PLAUR",
+    "RPL3",
+    "CCL7",
+    "MYL6",
+    "CLEC5A",
+    "KYNU",
+    "VCAN",
+    "CD9",
+    "RPS2",
+    "BID",
+    "RPS3A",
+    "PABPC1"
+  ],
+  "decoder_free_vs_obs_cd14_lfc": {
+    "n_up_measured_unique": 120,
+    "n_down_measured_unique": 125,
+    "hits_at_50_signed": 12,
+    "precision_at_50": 0.24,
+    "precision_at_50_unsigned": 0.24,
+    "precision_at_50_up": 0.26,
+    "precision_at_50_down": 0.14,
+    "recall_at_50": 0.4,
+    "recall_at_50_in_top50": 0.24,
+    "recall_at_50_up": 0.36,
+    "recall_at_50_down": 0.2,
+    "ndcg_at_100": 0.392828,
+    "ndcg_up_50": 0.472857,
+    "ndcg_down_50": 0.328984,
+    "signed_rank_spearman": 0.135508,
+    "signed_rank_spearman_pred_only": 0.669313
+  },
+  "correlations_all_overlapping_kang_genes": {
+    "pred_lfc_vs_obs_log2fc": {
+      "n": 16673,
+      "spearman_r": 0.082232,
+      "spearman_p": 2.0403e-26,
+      "pearson_r": 0.250889,
+      "pearson_p": 1.0908e-237
+    },
+    "pred_resid_vs_obs_log2fc": {
+      "n": 16673,
+      "spearman_r": 0.050902,
+      "spearman_p": 4.8174e-11,
+      "pearson_r": 0.142216,
+      "pearson_p": 4.6635e-76
+    },
+    "rr_score_vs_obs_log2fc": {
+      "n": 16673,
+      "spearman_r": 0.122808,
+      "spearman_p": 4.8619e-57,
+      "pearson_r": 0.107485,
+      "pearson_p": 4.9125e-44
+    }
+  },
+  "correlations_expressed_overlapping_kang_genes": {
+    "pred_lfc_vs_obs_log2fc": {
+      "n": 11512,
+      "spearman_r": 0.198716,
+      "spearman_p": 7.5062e-103,
+      "pearson_r": 0.271364,
+      "pearson_p": 1.8153e-193
+    },
+    "pred_resid_vs_obs_log2fc": {
+      "n": 11512,
+      "spearman_r": 0.053614,
+      "spearman_p": 8.6137e-09,
+      "pearson_r": 0.140999,
+      "pearson_p": 3.3913e-52
+    },
+    "rr_score_vs_obs_log2fc": {
+      "n": 11512,
+      "spearman_r": 0.135508,
+      "spearman_p": 2.6075e-48,
+      "pearson_r": 0.109296,
+      "pearson_p": 6.213e-32
+    }
+  },
+  "arm_a_matched_count": "147/155",
+  "arm_a_missing_genes": [
+    "C19ORF59",
+    "CBWD2",
+    "DDX58",
+    "FAM26F",
+    "HRASLS2",
+    "IL8",
+    "IRG1",
+    "VIMP"
+  ],
+  "arm_a_panel_group_summary": {
+    "constitutive_ctrl": {
+      "n_genes": 34,
+      "n_pred_up": 1,
+      "n_pred_down": 4,
+      "mean_cg_pred_lfc": -0.01522,
+      "mean_cg_pred_resid": -0.02355,
+      "mean_obs_log2fc": -0.00669,
+      "mean_ag2_delta_scalar": -0.03549
+    },
+    "downregulated": {
+      "n_genes": 18,
+      "n_pred_up": 0,
+      "n_pred_down": 9,
+      "mean_cg_pred_lfc": -0.21849,
+      "mean_cg_pred_resid": -0.21575,
+      "mean_obs_log2fc": -3.6661,
+      "mean_ag2_delta_scalar": -0.45085
+    },
+    "isg_up": {
+      "n_genes": 76,
+      "n_pred_up": 28,
+      "n_pred_down": 0,
+      "mean_cg_pred_lfc": 0.19728,
+      "mean_cg_pred_resid": 0.11685,
+      "mean_obs_log2fc": 5.09531,
+      "mean_ag2_delta_scalar": 1.77097
+    },
+    "reqtl_extra": {
+      "n_genes": 19,
+      "n_pred_up": 3,
+      "n_pred_down": 0,
+      "mean_cg_pred_lfc": 0.06991,
+      "mean_cg_pred_resid": 0.00297,
+      "mean_obs_log2fc": 3.03131,
+      "mean_ag2_delta_scalar": 1.0284
+    }
+  },
+  "correlations_arm_a_all_155": {
+    "n_genes": 147,
+    "n_predicted_up": 32,
+    "n_predicted_down": 13,
+    "cg_pred_lfc": {
+      "obs_eval_log2fc_cpm1": {
+        "n": 147,
+        "spearman_r": 0.55824,
+        "spearman_p": 2.0389e-13,
+        "pearson_r": 0.5179,
+        "pearson_p": 1.8454e-11
+      },
+      "ag2_delta_scalar_score": {
+        "n": 147,
+        "spearman_r": 0.607855,
+        "spearman_p": 3.2329e-16,
+        "pearson_r": 0.475468,
+        "pearson_p": 1.1606e-09
+      },
+      "ag2_dist_rewire_energy_frac": {
+        "n": 147,
+        "spearman_r": 0.320426,
+        "spearman_p": 7.6015e-05,
+        "pearson_r": 0.303694,
+        "pearson_p": 0.00018448
+      },
+      "ag2_full_rewire_energy_frac": {
+        "n": 147,
+        "spearman_r": 0.366712,
+        "spearman_p": 4.9153e-06,
+        "pearson_r": 0.25966,
+        "pearson_p": 0.0014933
+      }
+    },
+    "cg_pred_resid": {
+      "obs_eval_log2fc_cpm1": {
+        "n": 147,
+        "spearman_r": 0.374064,
+        "spearman_p": 3.0541e-06,
+        "pearson_r": 0.441546,
+        "pearson_p": 2.1664e-08
+      },
+      "ag2_delta_scalar_score": {
+        "n": 147,
+        "spearman_r": 0.335135,
+        "spearman_p": 3.3357e-05,
+        "pearson_r": 0.365963,
+        "pearson_p": 5.156e-06
+      },
+      "ag2_dist_rewire_energy_frac": {
+        "n": 147,
+        "spearman_r": 0.224463,
+        "spearman_p": 0.0062722,
+        "pearson_r": 0.238767,
+        "pearson_p": 0.0035863
+      },
+      "ag2_full_rewire_energy_frac": {
+        "n": 147,
+        "spearman_r": 0.17358,
+        "spearman_p": 0.035503,
+        "pearson_r": 0.181095,
+        "pearson_p": 0.028157
+      }
+    },
+    "cg_rr_score": {
+      "obs_eval_log2fc_cpm1": {
+        "n": 147,
+        "spearman_r": 0.524263,
+        "spearman_p": 9.4278e-12,
+        "pearson_r": 0.224847,
+        "pearson_p": 0.0061814
+      },
+      "ag2_delta_scalar_score": {
+        "n": 147,
+        "spearman_r": 0.556596,
+        "spearman_p": 2.4795e-13,
+        "pearson_r": 0.232841,
+        "pearson_p": 0.0045389
+      },
+      "ag2_dist_rewire_energy_frac": {
+        "n": 147,
+        "spearman_r": 0.344177,
+        "spearman_p": 1.9684e-05,
+        "pearson_r": 0.070427,
+        "pearson_p": 0.39663
+      },
+      "ag2_full_rewire_energy_frac": {
+        "n": 147,
+        "spearman_r": 0.406545,
+        "spearman_p": 3.2309e-07,
+        "pearson_r": 0.076786,
+        "pearson_p": 0.35528
+      }
+    }
+  },
+  "correlations_arm_a_isg_up_80": {
+    "n_genes": 76,
+    "n_predicted_up": 28,
+    "n_predicted_down": 0,
+    "cg_pred_lfc": {
+      "obs_eval_log2fc_cpm1": {
+        "n": 76,
+        "spearman_r": -0.012495,
+        "spearman_p": 0.91469,
+        "pearson_r": 0.177554,
+        "pearson_p": 0.12492
+      },
+      "ag2_delta_scalar_score": {
+        "n": 76,
+        "spearman_r": 0.359125,
+        "spearman_p": 0.0014431,
+        "pearson_r": 0.282258,
+        "pearson_p": 0.013498
+      },
+      "ag2_dist_rewire_energy_frac": {
+        "n": 76,
+        "spearman_r": 0.183349,
+        "spearman_p": 0.11288,
+        "pearson_r": 0.167532,
+        "pearson_p": 0.14802
+      },
+      "ag2_full_rewire_energy_frac": {
+        "n": 76,
+        "spearman_r": 0.223568,
+        "spearman_p": 0.052214,
+        "pearson_r": 0.124799,
+        "pearson_p": 0.28276
+      }
+    },
+    "cg_pred_resid": {
+      "obs_eval_log2fc_cpm1": {
+        "n": 76,
+        "spearman_r": 0.083071,
+        "spearman_p": 0.47558,
+        "pearson_r": 0.172238,
+        "pearson_p": 0.13681
+      },
+      "ag2_delta_scalar_score": {
+        "n": 76,
+        "spearman_r": 0.208627,
+        "spearman_p": 0.070516,
+        "pearson_r": 0.186017,
+        "pearson_p": 0.10765
+      },
+      "ag2_dist_rewire_energy_frac": {
+        "n": 76,
+        "spearman_r": 0.168308,
+        "spearman_p": 0.14613,
+        "pearson_r": 0.116382,
+        "pearson_p": 0.31673
+      },
+      "ag2_full_rewire_energy_frac": {
+        "n": 76,
+        "spearman_r": 0.109181,
+        "spearman_p": 0.3478,
+        "pearson_r": 0.062266,
+        "pearson_p": 0.5931
+      }
+    },
+    "cg_rr_score": {
+      "obs_eval_log2fc_cpm1": {
+        "n": 76,
+        "spearman_r": 0.115567,
+        "spearman_p": 0.32016,
+        "pearson_r": 0.080618,
+        "pearson_p": 0.48875
+      },
+      "ag2_delta_scalar_score": {
+        "n": 76,
+        "spearman_r": 0.349039,
+        "spearman_p": 0.002,
+        "pearson_r": 0.124874,
+        "pearson_p": 0.28246
+      },
+      "ag2_dist_rewire_energy_frac": {
+        "n": 76,
+        "spearman_r": 0.238135,
+        "spearman_p": 0.038311,
+        "pearson_r": -0.027127,
+        "pearson_p": 0.81606
+      },
+      "ag2_full_rewire_energy_frac": {
+        "n": 76,
+        "spearman_r": 0.299853,
+        "spearman_p": 0.0084986,
+        "pearson_r": -0.014667,
+        "pearson_p": 0.89993
+      }
+    }
+  }
+}

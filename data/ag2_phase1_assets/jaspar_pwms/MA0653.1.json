@@ -1,0 +1,120 @@
+{
+  "matrix_id": "MA0653.1",
+  "name": "IRF9",
+  "base_id": "MA0653",
+  "version": 1,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0653.1.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA0653/versions",
+  "sites_url": null,
+  "pfm": {
+    "A": [
+      3467.0,
+      2392.0,
+      49.0,
+      43.0,
+      3467.0,
+      3467.0,
+      3467.0,
+      43.0,
+      16.0,
+      2.0,
+      3467.0,
+      3467.0,
+      3467.0,
+      4.0,
+      99.0
+    ],
+    "C": [
+      52.0,
+      498.0,
+      3467.0,
+      3.0,
+      5.0,
+      0.0,
+      2.0,
+      3467.0,
+      3467.0,
+      0.0,
+      2.0,
+      1.0,
+      0.0,
+      3467.0,
+      1129.0
+    ],
+    "G": [
+      43.0,
+      204.0,
+      33.0,
+      3467.0,
+      1.0,
+      0.0,
+      0.0,
+      197.0,
+      0.0,
+      3467.0,
+      0.0,
+      0.0,
+      0.0,
+      239.0,
+      7.0
+    ],
+    "T": [
+      110.0,
+      1076.0,
+      118.0,
+      5.0,
+      0.0,
+      3.0,
+      1.0,
+      9.0,
+      831.0,
+      1.0,
+      0.0,
+      21.0,
+      3.0,
+      2.0,
+      2338.0
+    ]
+  },
+  "class": [
+    "Tryptophan cluster factors"
+  ],
+  "family": [
+    "Interferon-regulatory factors"
+  ],
+  "tfe_id": [],
+  "medline": [
+    "21731497"
+  ],
+  "pazar_tf_id": [],
+  "comment": "Data is from Taipale HTSELEX DBD (2013)",
+  "remap_tf_name": "IRF9",
+  "source": "23332764",
+  "tax_group": "vertebrates",
+  "type": "HT-SELEX",
+  "unibind": "1",
+  "tfe_ids": [],
+  "pubmed_ids": [
+    "21731497"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+    "Q00978"
+  ],
+  "species": [
+    {
+      "tax_id": 9606,
+      "name": "Homo sapiens"
+    }
+  ],
+  "tffm": {
+    "tffm_id": "TFFM0757.1",
+    "base_id": "TFFM0757",
+    "version": 1,
+    "log_p_1st_order": 6599.47,
+    "log_p_detailed": 6504.27,
+    "experiment_name": "REMAP_2020_Mmusculus",
+    "tffm_url": "https://jaspar.elixir.no/api/v1/tffm/TFFM0757.1/"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "n_total_arm_a_genes": 155,
+  "group_counts": {
+    "isg_up": 80,
+    "constitutive_ctrl": 35,
+    "downregulated": 20,
+    "reqtl_extra": 20
+  },
+  "n_arm_c_30": 30,
+  "arm_c_group_counts": {
+    "isg_up": 15,
+    "constitutive_ctrl": 10,
+    "downregulated": 5
+  },
+  "n_arm_d_15": 15,
+  "arm_d_group_counts": {
+    "isg_up": 5,
+    "constitutive_ctrl": 5,
+    "downregulated": 5
+  },
+  "reqtl_extra_genes": [
+    {
+      "ensembl_id": "ENSG00000140511",
+      "gene_symbol": "HAPLN3",
+      "chromosome": "chr15",
+      "strand": "-",
+      "canonical_tss": 88895544,
+      "eval_ctrl_cpm": 3.903440936414189,
+      "eval_stim_cpm": 59.95653923983698,
+      "eval_log2fc_cpm1": 3.6359145919666234
+    },
+    {
+      "ensembl_id": "ENSG00000141753",
+      "gene_symbol": "IGFBP4",
+      "chromosome": "chr17",
+      "strand": "+",
+      "canonical_tss": 40443450,
+      "eval_ctrl_cpm": 1.0645748008402334,
+      "eval_stim_cpm": 21.646200413236276,
+      "eval_log2fc_cpm1": 3.4553524204189485
+    },
+    {
+      "ensembl_id": "ENSG00000146192",
+      "gene_symbol": "FGD2",
+      "chromosome": "chr6",
+      "strand": "+",
+      "canonical_tss": 37005655,
+      "eval_ctrl_cpm": 2.8388661355739555,
+      "eval_stim_cpm": 40.543676964474294,
+      "eval_log2fc_cpm1": 3.4358767542573228
+    },
+    {
+      "ensembl_id": "ENSG00000120539",
+      "gene_symbol": "MASTL",
+      "chromosome": "chr10",
+      "strand": "+",
+      "canonical_tss": 27155352,
+      "eval_ctrl_cpm": 1.7742913347337224,
+      "eval_stim_cpm": 27.31544337860768,
+      "eval_log2fc_cpm1": 3.351397919041549
+    },
+    {
+      "ensembl_id": "ENSG00000140464",
+      "gene_symbol": "PML",
+      "chromosome": "chr15",
+      "strand": "+",
+      "canonical_tss": 73994716,
+      "eval_ctrl_cpm": 8.871456673668611,
+      "eval_stim_cpm": 99.64123999743681,
+      "eval_log2fc_cpm1": 3.3498148020733582
+    },
+    {
+      "ensembl_id": "ENSG00000123240",
+      "gene_symbol": "OPTN",
+      "chromosome": "chr10",
+      "strand": "+",
+      "canonical_tss": 13100163,
+      "eval_ctrl_cpm": 22.356070817644902,
+      "eval_stim_cpm": 232.43896158022758,
+      "eval_log2fc_cpm1": 3.321175875020978
+    },
+    {
+      "ensembl_id": "ENSG00000100596",
+      "gene_symbol": "SPTLC2",
+      "chromosome": "chr14",
+      "strand": "-",
+      "canonical_tss": 77616637,
+      "eval_ctrl_cpm": 16.323480279550246,
+      "eval_stim_cpm": 157.8798268235249,
+      "eval_log2fc_cpm1": 3.1971352543723675
+    },
+    {
+      "ensembl_id": "ENSG00000132530",
+      "gene_symbol": "XAF1",
+      "chromosome": "chr17",
+      "strand": "+",
+      "canonical_tss": 6756046,
+      "eval_ctrl_cpm": 46.30900383655015,
+      "eval_stim_cpm": 399.7675266793715,
+      "eval_log2fc_cpm1": 3.0825789266980794
+    },
+    {
+      "ensembl_id": "ENSG00000187037",
+      "gene_symbol": "GPR141",
+      "chromosome": "chr7",
+      "strand": "+",
+      "canonical_tss": 37683766,
+      "eval_ctrl_cpm": 5.145444870727795,
+      "eval_stim_cpm": 51.02318668834264,
+      "eval_log2fc_cpm1": 3.0815654178471936
+    },
+    {
+      "ensembl_id": "ENSG00000135899",
+      "gene_symbol": "SP110",
+      "chromosome": "chr2",
+      "strand": "-",
+      "canonical_tss": 230219984,
+      "eval_ctrl_cpm": 34.95353929425433,
+      "eval_stim_cpm": 296.8621770958118,
+      "eval_log2fc_cpm1": 3.050439237248602
+    },
+    {
+      "ensembl_id": "ENSG00000136682",
+      "gene_symbol": "CBWD2",
+      "chromosome": "chr2",
+      "strand": "+",
+      "canonical_tss": 113437691,
+      "eval_ctrl_cpm": 13.48461414397629,
+      "eval_stim_cpm": 118.19512606592505,
+      "eval_log2fc_cpm1": 3.0407320864157388
+    },
+    {
+      "ensembl_id": "ENSG00000100220",
+      "gene_symbol": "RTCB",
+      "chromosome": "chr22",
+      "strand": "-",
+      "canonical_tss": 32412247,
+      "eval_ctrl_cpm": 39.389267631088636,
+      "eval_stim_cpm": 329.67506819841594,
+      "eval_log2fc_cpm1": 3.033370383868877
+    },
+    {
+      "ensembl_id": "ENSG00000133106",
+      "gene_symbol": "EPSTI1",
+      "chromosome": "chr13",
+      "strand": "-",
+      "canonical_tss": 42992241,
+      "eval_ctrl_cpm": 100.42488954592868,
+      "eval_stim_cpm": 810.3581535653611,
+      "eval_log2fc_cpm1": 2.999927164915527
+    },
+    {
+      "ensembl_id": "ENSG00000174600",
+      "gene_symbol": "CMKLR1",
+      "chromosome": "chr12",
+      "strand": "-",
+      "canonical_tss": 108339311,
+      "eval_ctrl_cpm": 5.322874004201167,
+      "eval_stim_cpm": 45.18214848159635,
+      "eval_log2fc_cpm1": 2.8686829152448374
+    },
+    {
+      "ensembl_id": "ENSG00000038210",
+      "gene_symbol": "PI4K2B",
+      "chromosome": "chr4",
+      "strand": "+",
+      "canonical_tss": 25234033,
+      "eval_ctrl_cpm": 2.8388661355739555,
+      "eval_stim_cpm": 25.425695723483877,
+      "eval_log2fc_cpm1": 2.7831892965056264
+    },
+    {
+      "ensembl_id": "ENSG00000168961",
+      "gene_symbol": "LGALS9",
+      "chromosome": "chr17",
+      "strand": "+",
+      "canonical_tss": 27631188,
+      "eval_ctrl_cpm": 47.19614950391701,
+      "eval_stim_cpm": 327.95711578466705,
+      "eval_log2fc_cpm1": 2.7709097244024785
+    },
+    {
+      "ensembl_id": "ENSG00000106211",
+      "gene_symbol": "HSPB1",
+      "chromosome": "chr7",
+      "strand": "+",
+      "canonical_tss": 76302673,
+      "eval_ctrl_cpm": 247.69107032882764,
+      "eval_stim_cpm": 1517.123776581663,
+      "eval_log2fc_cpm1": 2.60986281102398
+    },
+    {
+      "ensembl_id": "ENSG00000145287",
+      "gene_symbol": "PLAC8",
+      "chromosome": "chr4",
+      "strand": "-",
+      "canonical_tss": 83114729,
+      "eval_ctrl_cpm": 33.17924795952061,
+      "eval_stim_cpm": 200.65684192587275,
+      "eval_log2fc_cpm1": 2.560709796047022
+    },
+    {
+      "ensembl_id": "ENSG00000188313",
+      "gene_symbol": "PLSCR1",
+      "chromosome": "chr3",
+      "strand": "-",
+      "canonical_tss": 146544607,
+      "eval_ctrl_cpm": 292.7580702310642,
+      "eval_stim_cpm": 1678.6113034740606,
+      "eval_log2fc_cpm1": 2.5154270107996286
+    },
+    {
+      "ensembl_id": "ENSG00000168404",
+      "gene_symbol": "MLKL",
+      "chromosome": "chr16",
+      "strand": "-",
+      "canonical_tss": 74700862,
+      "eval_ctrl_cpm": 6.387448805041401,
+      "eval_stim_cpm": 40.543676964474294,
+      "eval_log2fc_cpm1": 2.4914807798939833
+    }
+  ]
+}

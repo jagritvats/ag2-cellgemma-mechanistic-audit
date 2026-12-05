@@ -1,0 +1,266 @@
+[
+  {
+    "tf_label": "STAT1",
+    "matrix_id": "MA0137.4",
+    "jaspar_name": "STAT1",
+    "group": "ifn_beta",
+    "element": "GAS",
+    "width": 9,
+    "total_ic_bits": 13.625,
+    "min_score": -58.984,
+    "max_score": 15.933,
+    "consensus": "TTCCAGGAA",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Homo sapiens"
+    ],
+    "family": [
+      "STAT factors"
+    ],
+    "class": [
+      "STAT domain factors"
+    ],
+    "json_file": "MA0137.4.json"
+  },
+  {
+    "tf_label": "STAT1::STAT2",
+    "matrix_id": "MA0517.2",
+    "jaspar_name": "STAT1::STAT2",
+    "group": "ifn_beta",
+    "element": "ISRE",
+    "width": 13,
+    "total_ic_bits": 15.306,
+    "min_score": -59.248,
+    "max_score": 19.584,
+    "consensus": "AGTTTCATTTTCC",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Homo sapiens"
+    ],
+    "family": [
+      "STAT factors"
+    ],
+    "class": [
+      "STAT domain factors"
+    ],
+    "json_file": "MA0517.2.json"
+  },
+  {
+    "tf_label": "IRF1",
+    "matrix_id": "MA0050.4",
+    "jaspar_name": "Irf1",
+    "group": "ifn_beta",
+    "element": "ISRE_IRF",
+    "width": 11,
+    "total_ic_bits": 12.911,
+    "min_score": -34.705,
+    "max_score": 17.88,
+    "consensus": "TGAAACTGAAA",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Mus musculus"
+    ],
+    "family": [
+      "Interferon-regulatory factors"
+    ],
+    "class": [
+      "Tryptophan cluster factors"
+    ],
+    "json_file": "MA0050.4.json"
+  },
+  {
+    "tf_label": "IRF7",
+    "matrix_id": "MA0772.2",
+    "jaspar_name": "IRF7",
+    "group": "ifn_beta",
+    "element": "ISRE_IRF",
+    "width": 13,
+    "total_ic_bits": 16.934,
+    "min_score": -60.898,
+    "max_score": 21.407,
+    "consensus": "CGAAAGCGAAAGT",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Homo sapiens"
+    ],
+    "family": [
+      "Interferon-regulatory factors"
+    ],
+    "class": [
+      "Tryptophan cluster factors"
+    ],
+    "json_file": "MA0772.2.json"
+  },
+  {
+    "tf_label": "IRF9",
+    "matrix_id": "MA0653.1",
+    "jaspar_name": "IRF9",
+    "group": "ifn_beta",
+    "element": "ISRE_IRF",
+    "width": 15,
+    "total_ic_bits": 24.039,
+    "min_score": -87.587,
+    "max_score": 27.3,
+    "consensus": "AACGAAACCGAAACT",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Homo sapiens"
+    ],
+    "family": [
+      "Interferon-regulatory factors"
+    ],
+    "class": [
+      "Tryptophan cluster factors"
+    ],
+    "json_file": "MA0653.1.json"
+  },
+  {
+    "tf_label": "IRF3",
+    "matrix_id": "MA1418.2",
+    "jaspar_name": "IRF3",
+    "group": "ifn_beta",
+    "element": "ISRE_IRF",
+    "width": 17,
+    "total_ic_bits": 22.533,
+    "min_score": -83.329,
+    "max_score": 28.727,
+    "consensus": "GAAACGGAAACCGAAAC",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Homo sapiens"
+    ],
+    "family": [
+      "Interferon-regulatory factors"
+    ],
+    "class": [
+      "Tryptophan cluster factors"
+    ],
+    "json_file": "MA1418.2.json"
+  },
+  {
+    "tf_label": "STAT2",
+    "matrix_id": "MA1623.2",
+    "jaspar_name": "Stat2",
+    "group": "ifn_beta",
+    "element": "ISRE_STAT2",
+    "width": 10,
+    "total_ic_bits": 12.585,
+    "min_score": -33.396,
+    "max_score": 16.822,
+    "consensus": "GAAACAGAAA",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Mus musculus"
+    ],
+    "family": [
+      "STAT factors"
+    ],
+    "class": [
+      "STAT domain factors"
+    ],
+    "json_file": "MA1623.2.json"
+  },
+  {
+    "tf_label": "SPI1",
+    "matrix_id": "MA0080.7",
+    "jaspar_name": "Spi1",
+    "group": "negative_control",
+    "element": "PU1_ETS",
+    "width": 13,
+    "total_ic_bits": 14.165,
+    "min_score": -41.479,
+    "max_score": 21.77,
+    "consensus": "AAAGAGGAAGTGG",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Mus musculus"
+    ],
+    "family": [
+      "Ets-related"
+    ],
+    "class": [
+      "Tryptophan cluster factors"
+    ],
+    "json_file": "MA0080.7.json"
+  },
+  {
+    "tf_label": "CEBPA",
+    "matrix_id": "MA0102.5",
+    "jaspar_name": "CEBPA",
+    "group": "negative_control",
+    "element": "CEBP",
+    "width": 10,
+    "total_ic_bits": 11.863,
+    "min_score": -36.726,
+    "max_score": 16.446,
+    "consensus": "ATTGCACAAT",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Homo sapiens"
+    ],
+    "family": [
+      "CEBP-related"
+    ],
+    "class": [
+      "Basic leucine zipper factors (bZIP)"
+    ],
+    "json_file": "MA0102.5.json"
+  },
+  {
+    "tf_label": "CTCF",
+    "matrix_id": "MA0139.2",
+    "jaspar_name": "CTCF",
+    "group": "negative_control",
+    "element": "CTCF",
+    "width": 15,
+    "total_ic_bits": 15.748,
+    "min_score": -63.517,
+    "max_score": 25.321,
+    "consensus": "GCCACCAGGGGGCGC",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Homo sapiens"
+    ],
+    "family": [
+      "More than 3 adjacent zinc fingers"
+    ],
+    "class": [
+      "C2H2 zinc finger factors"
+    ],
+    "json_file": "MA0139.2.json"
+  },
+  {
+    "tf_label": "SP1",
+    "matrix_id": "MA0079.5",
+    "jaspar_name": "SP1",
+    "group": "negative_control",
+    "element": "GC_BOX",
+    "width": 9,
+    "total_ic_bits": 13.819,
+    "min_score": -52.643,
+    "max_score": 18.631,
+    "consensus": "GGGGCGGGG",
+    "collection": "CORE",
+    "tax_group": "vertebrates",
+    "species": [
+      "Homo sapiens"
+    ],
+    "family": [
+      "Three-zinc finger Kruppel-related"
+    ],
+    "class": [
+      "C2H2 zinc finger factors"
+    ],
+    "json_file": "MA0079.5.json"
+  }
+]

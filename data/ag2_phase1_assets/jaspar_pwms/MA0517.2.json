@@ -1,0 +1,104 @@
+{
+  "matrix_id": "MA0517.2",
+  "name": "STAT1::STAT2",
+  "base_id": "MA0517",
+  "version": 2,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0517.2.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA0517/versions",
+  "sites_url": null,
+  "pfm": {
+    "A": [
+      430.0,
+      3.0,
+      0.0,
+      3.0,
+      3.0,
+      0.0,
+      255.0,
+      107.0,
+      4.0,
+      10.0,
+      4.0,
+      15.0,
+      28.0
+    ],
+    "C": [
+      7.0,
+      148.0,
+      2.0,
+      2.0,
+      13.0,
+      581.0,
+      75.0,
+      111.0,
+      13.0,
+      2.0,
+      170.0,
+      489.0,
+      365.0
+    ],
+    "G": [
+      151.0,
+      467.0,
+      0.0,
+      0.0,
+      4.0,
+      0.0,
+      191.0,
+      161.0,
+      10.0,
+      0.0,
+      4.0,
+      9.0,
+      36.0
+    ],
+    "T": [
+      32.0,
+      2.0,
+      618.0,
+      615.0,
+      600.0,
+      39.0,
+      99.0,
+      241.0,
+      593.0,
+      608.0,
+      442.0,
+      107.0,
+      191.0
+    ]
+  },
+  "class": [
+    "STAT domain factors"
+  ],
+  "family": [
+    "STAT factors"
+  ],
+  "tfe_id": [],
+  "medline": [
+    "16319195"
+  ],
+  "pazar_tf_id": [],
+  "centrality_logp": "665.0",
+  "remap_tf_name": "STAT2",
+  "source": "ENCODE",
+  "tax_group": "vertebrates",
+  "type": "ChIP-seq",
+  "tfe_ids": [],
+  "pubmed_ids": [
+    "16319195"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+    "P42224",
+    "P52630"
+  ],
+  "species": [
+    {
+      "tax_id": 9606,
+      "name": "Homo sapiens"
+    }
+  ],
+  "tffm": null
+}

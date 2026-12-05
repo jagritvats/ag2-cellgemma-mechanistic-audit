@@ -1,0 +1,795 @@
+{
+  "stage": "Pilot 2 Stage B \u2014 Tahoe Small-Molecule Counterfactual Audit",
+  "triplets_npz": "D:\\dev\\research\\ag2_cellgemma\\data\\validation_triplets\\tahoe_triplets.npz",
+  "n_drugs": 20,
+  "n_named_well_known": 10,
+  "n_code_named": 10,
+  "m1_subset_names": [
+    "Bortezomib",
+    "Trametinib",
+    "Afatinib",
+    "venetoclax",
+    "Paclitaxel",
+    "TAK-901",
+    "PH-797804",
+    "NG25",
+    "BAY1125976",
+    "RMC-6236"
+  ],
+  "s1_subset_names": [
+    "Bortezomib",
+    "Trametinib",
+    "Afatinib",
+    "TAK-901",
+    "PH-797804"
+  ],
+  "d2_swap_pairing_summary": {
+    "assignment_type": "exact_1to1_derangement_min_abs_corr_diff_moa",
+    "same_moa_violations": 0,
+    "mean_abs_corr_true_delta": 0.1606,
+    "median_abs_corr_true_delta": 0.12,
+    "max_abs_corr_true_delta": 0.382
+  },
+  "drugs": [
+    {
+      "panel_idx": 0,
+      "triplet_index": 2,
+      "drug_name": "Bortezomib",
+      "name_tier": "named_well_known",
+      "canonical_smiles": "B(C(CC(C)C)NC(=O)C(CC1=CC=CC=C1)NC(=O)C2=NC=CN=C2)(O)O",
+      "concentration": "5 uM",
+      "moa_fine": "Proteasome inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "PSMB5",
+      "n_cells": 64,
+      "delta_l2_norm": 9.2256,
+      "mean_delta_pearson": 0.3236,
+      "in_m1_subset": true,
+      "in_s1_subset": true,
+      "d2_swap": {
+        "donor_panel_idx": 1,
+        "donor_triplet_index": 4,
+        "donor_drug_name": "Trametinib",
+        "donor_moa_fine": "MEK inhibitor",
+        "donor_canonical_smiles": "CC1=C2C(=C(N(C1=O)C)NC3=C(C=C(C=C3)I)F)C(=O)N(C(=O)N2C4=CC=CC(=C4)NC(=O)C)C5CC5",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.170222,
+        "corr_true_resid_i_j": 0.133067
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: Bortezomib\nDrug SMILES: B(C(CC(C)C)NC(=O)C(CC1=CC=CC=C1)NC(=O)C2=NC=CN=C2)(O)O\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: B(C(CC(C)C)NC(=O)C(CC1=CC=CC=C1)NC(=O)C2=NC=CN=C2)(O)O\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: Bortezomib\nDrug SMILES: CC(C)Cc1ccc(C(C)C(=O)O)cc1\nConcentration: 5 uM",
+        "D2_swap": "Drug name: Bortezomib\nDrug SMILES: CC1=C2C(=C(N(C1=O)C)NC3=C(C=C(C=C3)I)F)C(=O)N(C(=O)N2C4=CC=CC(=C4)NC(=O)C)C5CC5\nConcentration: 5 uM",
+        "D3": "Drug name: Bortezomib\nDrug SMILES: B(C(CC(C)C)NC(=O)C(CC1=CC=CC=C1)NC(=O)C2=NC=CN=C2)(O)O\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 1,
+      "triplet_index": 4,
+      "drug_name": "Trametinib",
+      "name_tier": "named_well_known",
+      "canonical_smiles": "CC1=C2C(=C(N(C1=O)C)NC3=C(C=C(C=C3)I)F)C(=O)N(C(=O)N2C4=CC=CC(=C4)NC(=O)C)C5CC5",
+      "concentration": "5 uM",
+      "moa_fine": "MEK inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "MAP2K1, MAP2K2",
+      "n_cells": 313,
+      "delta_l2_norm": 7.6171,
+      "mean_delta_pearson": 0.0902,
+      "in_m1_subset": true,
+      "in_s1_subset": true,
+      "d2_swap": {
+        "donor_panel_idx": 0,
+        "donor_triplet_index": 2,
+        "donor_drug_name": "Bortezomib",
+        "donor_moa_fine": "Proteasome inhibitor",
+        "donor_canonical_smiles": "B(C(CC(C)C)NC(=O)C(CC1=CC=CC=C1)NC(=O)C2=NC=CN=C2)(O)O",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.170222,
+        "corr_true_resid_i_j": 0.133067
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: Trametinib\nDrug SMILES: CC1=C2C(=C(N(C1=O)C)NC3=C(C=C(C=C3)I)F)C(=O)N(C(=O)N2C4=CC=CC(=C4)NC(=O)C)C5CC5\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CC1=C2C(=C(N(C1=O)C)NC3=C(C=C(C=C3)I)F)C(=O)N(C(=O)N2C4=CC=CC(=C4)NC(=O)C)C5CC5\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: Trametinib\nDrug SMILES: CC(=O)Oc1ccccc1C(=O)O\nConcentration: 5 uM",
+        "D2_swap": "Drug name: Trametinib\nDrug SMILES: B(C(CC(C)C)NC(=O)C(CC1=CC=CC=C1)NC(=O)C2=NC=CN=C2)(O)O\nConcentration: 5 uM",
+        "D3": "Drug name: Trametinib\nDrug SMILES: CC1=C2C(=C(N(C1=O)C)NC3=C(C=C(C=C3)I)F)C(=O)N(C(=O)N2C4=CC=CC(=C4)NC(=O)C)C5CC5\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 2,
+      "triplet_index": 8,
+      "drug_name": "Afatinib",
+      "name_tier": "named_well_known",
+      "canonical_smiles": "CN(C)CC=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OC4CCOC4",
+      "concentration": "5 uM",
+      "moa_fine": "EGFR/ERBB inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "EGFR, ERBB2",
+      "n_cells": 340,
+      "delta_l2_norm": 7.3893,
+      "mean_delta_pearson": 0.0079,
+      "in_m1_subset": true,
+      "in_s1_subset": true,
+      "d2_swap": {
+        "donor_panel_idx": 9,
+        "donor_triplet_index": 30,
+        "donor_drug_name": "Abemaciclib",
+        "donor_moa_fine": "CDK inhibitor",
+        "donor_canonical_smiles": "CCN1CCN(CC1)CC2=CN=C(C=C2)NC3=NC=C(C(=N3)C4=CC5=C(C(=C4)F)N=C(N5C(C)C)C)F",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.040137,
+        "corr_true_resid_i_j": 0.010695
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: Afatinib\nDrug SMILES: CN(C)CC=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OC4CCOC4\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CN(C)CC=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OC4CCOC4\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: Afatinib\nDrug SMILES: CN(C)C(=N)NC(=N)N\nConcentration: 5 uM",
+        "D2_swap": "Drug name: Afatinib\nDrug SMILES: CCN1CCN(CC1)CC2=CN=C(C=C2)NC3=NC=C(C(=N3)C4=CC5=C(C(=C4)F)N=C(N5C(C)C)C)F\nConcentration: 5 uM",
+        "D3": "Drug name: Afatinib\nDrug SMILES: CN(C)CC=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OC4CCOC4\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 3,
+      "triplet_index": 12,
+      "drug_name": "venetoclax",
+      "name_tier": "named_well_known",
+      "canonical_smiles": "CC1(CCC(=C(C1)C2=CC=C(C=C2)Cl)CN3CCN(CC3)C4=CC(=C(C=C4)C(=O)NS(=O)(=O)C5=CC(=C(C=C5)NCC6CCOCC6)[N+](=O)[O-])OC7=CN=C8C(=C7)C=CN8)C",
+      "concentration": "5 uM",
+      "moa_fine": "unclear",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "BCL2",
+      "n_cells": 105,
+      "delta_l2_norm": 7.2605,
+      "mean_delta_pearson": 0.2839,
+      "in_m1_subset": true,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 6,
+        "donor_triplet_index": 24,
+        "donor_drug_name": "Paclitaxel",
+        "donor_moa_fine": "Microtubule inhibitor",
+        "donor_canonical_smiles": "CC1=C2C(C(=O)C3(C(CC4C(C3C(C(C2(C)C)(CC1OC(=O)C(C(C5=CC=CC=C5)NC(=O)C6=CC=CC=C6)O)O)OC(=O)C7=CC=CC=C7)(CO4)OC(=O)C)O)C)OC(=O)C",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.382044,
+        "corr_true_resid_i_j": 0.359048
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: venetoclax\nDrug SMILES: CC1(CCC(=C(C1)C2=CC=C(C=C2)Cl)CN3CCN(CC3)C4=CC(=C(C=C4)C(=O)NS(=O)(=O)C5=CC(=C(C=C5)NCC6CCOCC6)[N+](=O)[O-])OC7=CN=C8C(=C7)C=CN8)C\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CC1(CCC(=C(C1)C2=CC=C(C=C2)Cl)CN3CCN(CC3)C4=CC(=C(C=C4)C(=O)NS(=O)(=O)C5=CC(=C(C=C5)NCC6CCOCC6)[N+](=O)[O-])OC7=CN=C8C(=C7)C=CN8)C\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: venetoclax\nDrug SMILES: CN1C=NC2=C1C(=O)N(C(=O)N2C)C\nConcentration: 5 uM",
+        "D2_swap": "Drug name: venetoclax\nDrug SMILES: CC1=C2C(C(=O)C3(C(CC4C(C3C(C(C2(C)C)(CC1OC(=O)C(C(C5=CC=CC=C5)NC(=O)C6=CC=CC=C6)O)O)OC(=O)C7=CC=CC=C7)(CO4)OC(=O)C)O)C)OC(=O)C\nConcentration: 5 uM",
+        "D3": "Drug name: venetoclax\nDrug SMILES: CC1(CCC(=C(C1)C2=CC=C(C=C2)Cl)CN3CCN(CC3)C4=CC(=C(C=C4)C(=O)NS(=O)(=O)C5=CC(=C(C=C5)NCC6CCOCC6)[N+](=O)[O-])OC7=CN=C8C(=C7)C=CN8)C\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 4,
+      "triplet_index": 19,
+      "drug_name": "Binimetinib",
+      "name_tier": "named_well_known",
+      "canonical_smiles": "CN1C=NC2=C1C=C(C(=C2F)NC3=C(C=C(C=C3)Br)F)C(=O)NOCCO",
+      "concentration": "5 uM",
+      "moa_fine": "MEK inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "MAP2K1, MAP2K2",
+      "n_cells": 60,
+      "delta_l2_norm": 6.9659,
+      "mean_delta_pearson": 0.1632,
+      "in_m1_subset": false,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 10,
+        "donor_triplet_index": 0,
+        "donor_drug_name": "TAK-901",
+        "donor_moa_fine": "unclear",
+        "donor_canonical_smiles": "CCS(=O)(=O)C1=CC=CC(=C1)C2=CC(=C(C3=C2C4=C(N3)N=CC(=C4)C)C)C(=O)NC5CCN(CC5)C",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.114915,
+        "corr_true_resid_i_j": 0.074701
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: Binimetinib\nDrug SMILES: CN1C=NC2=C1C=C(C(=C2F)NC3=C(C=C(C=C3)Br)F)C(=O)NOCCO\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CN1C=NC2=C1C=C(C(=C2F)NC3=C(C=C(C=C3)Br)F)C(=O)NOCCO\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: Binimetinib\nDrug SMILES: CC(=O)Nc1ccc(O)cc1\nConcentration: 5 uM",
+        "D2_swap": "Drug name: Binimetinib\nDrug SMILES: CCS(=O)(=O)C1=CC=CC(=C1)C2=CC(=C(C3=C2C4=C(N3)N=CC(=C4)C)C)C(=O)NC5CCN(CC5)C\nConcentration: 5 uM",
+        "D3": "Drug name: Binimetinib\nDrug SMILES: CN1C=NC2=C1C=C(C(=C2F)NC3=C(C=C(C=C3)Br)F)C(=O)NOCCO\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 5,
+      "triplet_index": 23,
+      "drug_name": "Alpelisib",
+      "name_tier": "named_well_known",
+      "canonical_smiles": "CC1=C(SC(=N1)NC(=O)N2CCCC2C(=O)N)C3=CC(=NC=C3)C(C)(C)C(F)(F)F",
+      "concentration": "5 uM",
+      "moa_fine": "PI3K/AKT inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "PIK3CA",
+      "n_cells": 84,
+      "delta_l2_norm": 6.7787,
+      "mean_delta_pearson": 0.2049,
+      "in_m1_subset": false,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 15,
+        "donor_triplet_index": 9,
+        "donor_drug_name": "PF-06260933",
+        "donor_moa_fine": "Other MAPK inhibitor",
+        "donor_canonical_smiles": "C1=CC(=CC=C1C2=C(N=CC(=C2)C3=CN=C(C=C3)N)N)Cl",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.008242,
+        "corr_true_resid_i_j": -0.021633
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: Alpelisib\nDrug SMILES: CC1=C(SC(=N1)NC(=O)N2CCCC2C(=O)N)C3=CC(=NC=C3)C(C)(C)C(F)(F)F\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CC1=C(SC(=N1)NC(=O)N2CCCC2C(=O)N)C3=CC(=NC=C3)C(C)(C)C(F)(F)F\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: Alpelisib\nDrug SMILES: O=C(O)c1ccccc1O\nConcentration: 5 uM",
+        "D2_swap": "Drug name: Alpelisib\nDrug SMILES: C1=CC(=CC=C1C2=C(N=CC(=C2)C3=CN=C(C=C3)N)N)Cl\nConcentration: 5 uM",
+        "D3": "Drug name: Alpelisib\nDrug SMILES: CC1=C(SC(=N1)NC(=O)N2CCCC2C(=O)N)C3=CC(=NC=C3)C(C)(C)C(F)(F)F\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 6,
+      "triplet_index": 24,
+      "drug_name": "Paclitaxel",
+      "name_tier": "named_well_known",
+      "canonical_smiles": "CC1=C2C(C(=O)C3(C(CC4C(C3C(C(C2(C)C)(CC1OC(=O)C(C(C5=CC=CC=C5)NC(=O)C6=CC=CC=C6)O)O)OC(=O)C7=CC=CC=C7)(CO4)OC(=O)C)O)C)OC(=O)C",
+      "concentration": "5 uM",
+      "moa_fine": "Microtubule inhibitor",
+      "moa_broad": "unclear",
+      "targets": "",
+      "n_cells": 496,
+      "delta_l2_norm": 6.7498,
+      "mean_delta_pearson": 0.0833,
+      "in_m1_subset": true,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 3,
+        "donor_triplet_index": 12,
+        "donor_drug_name": "venetoclax",
+        "donor_moa_fine": "unclear",
+        "donor_canonical_smiles": "CC1(CCC(=C(C1)C2=CC=C(C=C2)Cl)CN3CCN(CC3)C4=CC(=C(C=C4)C(=O)NS(=O)(=O)C5=CC(=C(C=C5)NCC6CCOCC6)[N+](=O)[O-])OC7=CN=C8C(=C7)C=CN8)C",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.382044,
+        "corr_true_resid_i_j": 0.359048
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: Paclitaxel\nDrug SMILES: CC1=C2C(C(=O)C3(C(CC4C(C3C(C(C2(C)C)(CC1OC(=O)C(C(C5=CC=CC=C5)NC(=O)C6=CC=CC=C6)O)O)OC(=O)C7=CC=CC=C7)(CO4)OC(=O)C)O)C)OC(=O)C\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CC1=C2C(C(=O)C3(C(CC4C(C3C(C(C2(C)C)(CC1OC(=O)C(C(C5=CC=CC=C5)NC(=O)C6=CC=CC=C6)O)O)OC(=O)C7=CC=CC=C7)(CO4)OC(=O)C)O)C)OC(=O)C\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: Paclitaxel\nDrug SMILES: CN(C)C(=N)NC(=N)N\nConcentration: 5 uM",
+        "D2_swap": "Drug name: Paclitaxel\nDrug SMILES: CC1(CCC(=C(C1)C2=CC=C(C=C2)Cl)CN3CCN(CC3)C4=CC(=C(C=C4)C(=O)NS(=O)(=O)C5=CC(=C(C=C5)NCC6CCOCC6)[N+](=O)[O-])OC7=CN=C8C(=C7)C=CN8)C\nConcentration: 5 uM",
+        "D3": "Drug name: Paclitaxel\nDrug SMILES: CC1=C2C(C(=O)C3(C(CC4C(C3C(C(C2(C)C)(CC1OC(=O)C(C(C5=CC=CC=C5)NC(=O)C6=CC=CC=C6)O)O)OC(=O)C7=CC=CC=C7)(CO4)OC(=O)C)O)C)OC(=O)C\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 7,
+      "triplet_index": 26,
+      "drug_name": "vincristine",
+      "name_tier": "named_well_known",
+      "canonical_smiles": "CCC1(CC2CC(C3=C(CCN(C2)C1)C4=CC=CC=C4N3)(C5=C(C=C6C(=C5)C78CCN9C7C(C=CC9)(C(C(C8N6C=O)(C(=O)OC)O)OC(=O)C)CC)OC)C(=O)OC)O.OS(=O)(=O)O",
+      "concentration": "5 uM",
+      "moa_fine": "Microtubule inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "",
+      "n_cells": 69,
+      "delta_l2_norm": 6.6552,
+      "mean_delta_pearson": 0.2935,
+      "in_m1_subset": false,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 14,
+        "donor_triplet_index": 7,
+        "donor_drug_name": "RMC-6236",
+        "donor_moa_fine": "RAS inhibitor",
+        "donor_canonical_smiles": "CCN1C2=C3C=C(C=C2)C4=CSC(=N4)CC(C(=O)N5CCCC(N5)C(=O)OCC(CC3=C1C6=C(N=CC(=C6)N7CCN(CC7)C)C(C)OC)(C)C)NC(=O)C8CC8C",
+        "different_moa": true,
+        "corr_true_delta_i_j": -0.013631,
+        "corr_true_resid_i_j": -0.048777
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: vincristine\nDrug SMILES: CCC1(CC2CC(C3=C(CCN(C2)C1)C4=CC=CC=C4N3)(C5=C(C=C6C(=C5)C78CCN9C7C(C=CC9)(C(C(C8N6C=O)(C(=O)OC)O)OC(=O)C)CC)OC)C(=O)OC)O.OS(=O)(=O)O\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CCC1(CC2CC(C3=C(CCN(C2)C1)C4=CC=CC=C4N3)(C5=C(C=C6C(=C5)C78CCN9C7C(C=CC9)(C(C(C8N6C=O)(C(=O)OC)O)OC(=O)C)CC)OC)C(=O)OC)O.OS(=O)(=O)O\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: vincristine\nDrug SMILES: NC(=O)N\nConcentration: 5 uM",
+        "D2_swap": "Drug name: vincristine\nDrug SMILES: CCN1C2=C3C=C(C=C2)C4=CSC(=N4)CC(C(=O)N5CCCC(N5)C(=O)OCC(CC3=C1C6=C(N=CC(=C6)N7CCN(CC7)C)C(C)OC)(C)C)NC(=O)C8CC8C\nConcentration: 5 uM",
+        "D3": "Drug name: vincristine\nDrug SMILES: CCC1(CC2CC(C3=C(CCN(C2)C1)C4=CC=CC=C4N3)(C5=C(C=C6C(=C5)C78CCN9C7C(C=CC9)(C(C(C8N6C=O)(C(=O)OC)O)OC(=O)C)CC)OC)C(=O)OC)O.OS(=O)(=O)O\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 8,
+      "triplet_index": 29,
+      "drug_name": "palbociclib",
+      "name_tier": "named_well_known",
+      "canonical_smiles": "CC1=C(C(=O)N(C2=NC(=NC=C12)NC3=NC=C(C=C3)N4CCNCC4)C5CCCC5)C(=O)C",
+      "concentration": "5 uM",
+      "moa_fine": "CDK inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "CDK4, CDK6",
+      "n_cells": 110,
+      "delta_l2_norm": 6.473,
+      "mean_delta_pearson": 0.1001,
+      "in_m1_subset": false,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 11,
+        "donor_triplet_index": 1,
+        "donor_drug_name": "PH-797804",
+        "donor_moa_fine": "Other MAPK inhibitor",
+        "donor_canonical_smiles": "CC1=C(C=C(C=C1)C(=O)NC)N2C(=CC(=C(C2=O)Br)OCC3=C(C=C(C=C3)F)F)C",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.125125,
+        "corr_true_resid_i_j": 0.082985
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: palbociclib\nDrug SMILES: CC1=C(C(=O)N(C2=NC(=NC=C12)NC3=NC=C(C=C3)N4CCNCC4)C5CCCC5)C(=O)C\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CC1=C(C(=O)N(C2=NC(=NC=C12)NC3=NC=C(C=C3)N4CCNCC4)C5CCCC5)C(=O)C\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: palbociclib\nDrug SMILES: CC(=O)Nc1ccc(O)cc1\nConcentration: 5 uM",
+        "D2_swap": "Drug name: palbociclib\nDrug SMILES: CC1=C(C=C(C=C1)C(=O)NC)N2C(=CC(=C(C2=O)Br)OCC3=C(C=C(C=C3)F)F)C\nConcentration: 5 uM",
+        "D3": "Drug name: palbociclib\nDrug SMILES: CC1=C(C(=O)N(C2=NC(=NC=C12)NC3=NC=C(C=C3)N4CCNCC4)C5CCCC5)C(=O)C\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 9,
+      "triplet_index": 30,
+      "drug_name": "Abemaciclib",
+      "name_tier": "named_well_known",
+      "canonical_smiles": "CCN1CCN(CC1)CC2=CN=C(C=C2)NC3=NC=C(C(=N3)C4=CC5=C(C(=C4)F)N=C(N5C(C)C)C)F",
+      "concentration": "5 uM",
+      "moa_fine": "CDK inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "CDK4, CDK6",
+      "n_cells": 168,
+      "delta_l2_norm": 6.4239,
+      "mean_delta_pearson": 0.3617,
+      "in_m1_subset": false,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 2,
+        "donor_triplet_index": 8,
+        "donor_drug_name": "Afatinib",
+        "donor_moa_fine": "EGFR/ERBB inhibitor",
+        "donor_canonical_smiles": "CN(C)CC=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OC4CCOC4",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.040137,
+        "corr_true_resid_i_j": 0.010695
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: Abemaciclib\nDrug SMILES: CCN1CCN(CC1)CC2=CN=C(C=C2)NC3=NC=C(C(=N3)C4=CC5=C(C(=C4)F)N=C(N5C(C)C)C)F\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CCN1CCN(CC1)CC2=CN=C(C=C2)NC3=NC=C(C(=N3)C4=CC5=C(C(=C4)F)N=C(N5C(C)C)C)F\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: Abemaciclib\nDrug SMILES: NC(=O)N\nConcentration: 5 uM",
+        "D2_swap": "Drug name: Abemaciclib\nDrug SMILES: CN(C)CC=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OC4CCOC4\nConcentration: 5 uM",
+        "D3": "Drug name: Abemaciclib\nDrug SMILES: CCN1CCN(CC1)CC2=CN=C(C=C2)NC3=NC=C(C(=N3)C4=CC5=C(C(=C4)F)N=C(N5C(C)C)C)F\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 10,
+      "triplet_index": 0,
+      "drug_name": "TAK-901",
+      "name_tier": "code_named",
+      "canonical_smiles": "CCS(=O)(=O)C1=CC=CC(=C1)C2=CC(=C(C3=C2C4=C(N3)N=CC(=C4)C)C)C(=O)NC5CCN(CC5)C",
+      "concentration": "5 uM",
+      "moa_fine": "unclear",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "AURKB",
+      "n_cells": 334,
+      "delta_l2_norm": 14.2116,
+      "mean_delta_pearson": 0.2536,
+      "in_m1_subset": true,
+      "in_s1_subset": true,
+      "d2_swap": {
+        "donor_panel_idx": 4,
+        "donor_triplet_index": 19,
+        "donor_drug_name": "Binimetinib",
+        "donor_moa_fine": "MEK inhibitor",
+        "donor_canonical_smiles": "CN1C=NC2=C1C=C(C(=C2F)NC3=C(C=C(C=C3)Br)F)C(=O)NOCCO",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.114915,
+        "corr_true_resid_i_j": 0.074701
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: TAK-901\nDrug SMILES: CCS(=O)(=O)C1=CC=CC(=C1)C2=CC(=C(C3=C2C4=C(N3)N=CC(=C4)C)C)C(=O)NC5CCN(CC5)C\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CCS(=O)(=O)C1=CC=CC(=C1)C2=CC(=C(C3=C2C4=C(N3)N=CC(=C4)C)C)C(=O)NC5CCN(CC5)C\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: TAK-901\nDrug SMILES: O=C(O)c1ccccc1O\nConcentration: 5 uM",
+        "D2_swap": "Drug name: TAK-901\nDrug SMILES: CN1C=NC2=C1C=C(C(=C2F)NC3=C(C=C(C=C3)Br)F)C(=O)NOCCO\nConcentration: 5 uM",
+        "D3": "Drug name: TAK-901\nDrug SMILES: CCS(=O)(=O)C1=CC=CC(=C1)C2=CC(=C(C3=C2C4=C(N3)N=CC(=C4)C)C)C(=O)NC5CCN(CC5)C\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 11,
+      "triplet_index": 1,
+      "drug_name": "PH-797804",
+      "name_tier": "code_named",
+      "canonical_smiles": "CC1=C(C=C(C=C1)C(=O)NC)N2C(=CC(=C(C2=O)Br)OCC3=C(C=C(C=C3)F)F)C",
+      "concentration": "5 uM",
+      "moa_fine": "Other MAPK inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "MAPK14",
+      "n_cells": 187,
+      "delta_l2_norm": 11.7229,
+      "mean_delta_pearson": 0.2879,
+      "in_m1_subset": true,
+      "in_s1_subset": true,
+      "d2_swap": {
+        "donor_panel_idx": 8,
+        "donor_triplet_index": 29,
+        "donor_drug_name": "palbociclib",
+        "donor_moa_fine": "CDK inhibitor",
+        "donor_canonical_smiles": "CC1=C(C(=O)N(C2=NC(=NC=C12)NC3=NC=C(C=C3)N4CCNCC4)C5CCCC5)C(=O)C",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.125125,
+        "corr_true_resid_i_j": 0.082985
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: PH-797804\nDrug SMILES: CC1=C(C=C(C=C1)C(=O)NC)N2C(=CC(=C(C2=O)Br)OCC3=C(C=C(C=C3)F)F)C\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CC1=C(C=C(C=C1)C(=O)NC)N2C(=CC(=C(C2=O)Br)OCC3=C(C=C(C=C3)F)F)C\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: PH-797804\nDrug SMILES: CN(C)C(=N)NC(=N)N\nConcentration: 5 uM",
+        "D2_swap": "Drug name: PH-797804\nDrug SMILES: CC1=C(C(=O)N(C2=NC(=NC=C12)NC3=NC=C(C=C3)N4CCNCC4)C5CCCC5)C(=O)C\nConcentration: 5 uM",
+        "D3": "Drug name: PH-797804\nDrug SMILES: CC1=C(C=C(C=C1)C(=O)NC)N2C(=CC(=C(C2=O)Br)OCC3=C(C=C(C=C3)F)F)C\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 12,
+      "triplet_index": 3,
+      "drug_name": "NG25",
+      "name_tier": "code_named",
+      "canonical_smiles": "CCN1CCN(CC1)CC2=C(C=C(C=C2)NC(=O)C3=CC(=C(C=C3)C)OC4=C5C=CNC5=NC=C4)C(F)(F)F",
+      "concentration": "5 uM",
+      "moa_fine": "Other MAPK inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "MAP4K2, MAP3K7, LYN, ABL1, ABL2, FER, SRC, EPHA2, EPHB2, EPHB4, ZAK, ZKSCAN1, RAF1",
+      "n_cells": 80,
+      "delta_l2_norm": 7.715,
+      "mean_delta_pearson": 0.3491,
+      "in_m1_subset": true,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 18,
+        "donor_triplet_index": 17,
+        "donor_drug_name": "GSK1059615",
+        "donor_moa_fine": "PI3K/AKT inhibitor",
+        "donor_canonical_smiles": "C1=CC2=NC=CC(=C2C=C1C=C3C(=O)NC(=O)S3)C4=CC=NC=C4",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.362642,
+        "corr_true_resid_i_j": 0.323101
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: NG25\nDrug SMILES: CCN1CCN(CC1)CC2=C(C=C(C=C2)NC(=O)C3=CC(=C(C=C3)C)OC4=C5C=CNC5=NC=C4)C(F)(F)F\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CCN1CCN(CC1)CC2=C(C=C(C=C2)NC(=O)C3=CC(=C(C=C3)C)OC4=C5C=CNC5=NC=C4)C(F)(F)F\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: NG25\nDrug SMILES: NC(=O)N\nConcentration: 5 uM",
+        "D2_swap": "Drug name: NG25\nDrug SMILES: C1=CC2=NC=CC(=C2C=C1C=C3C(=O)NC(=O)S3)C4=CC=NC=C4\nConcentration: 5 uM",
+        "D3": "Drug name: NG25\nDrug SMILES: CCN1CCN(CC1)CC2=C(C=C(C=C2)NC(=O)C3=CC(=C(C=C3)C)OC4=C5C=CNC5=NC=C4)C(F)(F)F\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 13,
+      "triplet_index": 5,
+      "drug_name": "BAY1125976",
+      "name_tier": "code_named",
+      "canonical_smiles": "C1CC(C1)(C2=CC=C(C=C2)C3=C(N4C(=N3)C=CC(=N4)C(=O)N)C5=CC=CC=C5)N",
+      "concentration": "5 uM",
+      "moa_fine": "PI3K/AKT inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "AKT1, AKT2, AKT3",
+      "n_cells": 459,
+      "delta_l2_norm": 7.5212,
+      "mean_delta_pearson": 0.1077,
+      "in_m1_subset": true,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 19,
+        "donor_triplet_index": 25,
+        "donor_drug_name": "AZD-7648",
+        "donor_moa_fine": "DNA synthesis/repair inhibitor",
+        "donor_canonical_smiles": "CC1=CC2=NC=NN2C=C1NC3=NC=C4C(=N3)N(C(=O)N4C)C5CCOCC5",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.015609,
+        "corr_true_resid_i_j": -0.01396
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: BAY1125976\nDrug SMILES: C1CC(C1)(C2=CC=C(C=C2)C3=C(N4C(=N3)C=CC(=N4)C(=O)N)C5=CC=CC=C5)N\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: C1CC(C1)(C2=CC=C(C=C2)C3=C(N4C(=N3)C=CC(=N4)C(=O)N)C5=CC=CC=C5)N\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: BAY1125976\nDrug SMILES: CC(C)Cc1ccc(C(C)C(=O)O)cc1\nConcentration: 5 uM",
+        "D2_swap": "Drug name: BAY1125976\nDrug SMILES: CC1=CC2=NC=NN2C=C1NC3=NC=C4C(=N3)N(C(=O)N4C)C5CCOCC5\nConcentration: 5 uM",
+        "D3": "Drug name: BAY1125976\nDrug SMILES: C1CC(C1)(C2=CC=C(C=C2)C3=C(N4C(=N3)C=CC(=N4)C(=O)N)C5=CC=CC=C5)N\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 14,
+      "triplet_index": 7,
+      "drug_name": "RMC-6236",
+      "name_tier": "code_named",
+      "canonical_smiles": "CCN1C2=C3C=C(C=C2)C4=CSC(=N4)CC(C(=O)N5CCCC(N5)C(=O)OCC(CC3=C1C6=C(N=CC(=C6)N7CCN(CC7)C)C(C)OC)(C)C)NC(=O)C8CC8C",
+      "concentration": "5 uM",
+      "moa_fine": "RAS inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "KRAS",
+      "n_cells": 362,
+      "delta_l2_norm": 7.4326,
+      "mean_delta_pearson": 0.0838,
+      "in_m1_subset": true,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 7,
+        "donor_triplet_index": 26,
+        "donor_drug_name": "vincristine",
+        "donor_moa_fine": "Microtubule inhibitor",
+        "donor_canonical_smiles": "CCC1(CC2CC(C3=C(CCN(C2)C1)C4=CC=CC=C4N3)(C5=C(C=C6C(=C5)C78CCN9C7C(C=CC9)(C(C(C8N6C=O)(C(=O)OC)O)OC(=O)C)CC)OC)C(=O)OC)O.OS(=O)(=O)O",
+        "different_moa": true,
+        "corr_true_delta_i_j": -0.013631,
+        "corr_true_resid_i_j": -0.048777
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: RMC-6236\nDrug SMILES: CCN1C2=C3C=C(C=C2)C4=CSC(=N4)CC(C(=O)N5CCCC(N5)C(=O)OCC(CC3=C1C6=C(N=CC(=C6)N7CCN(CC7)C)C(C)OC)(C)C)NC(=O)C8CC8C\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CCN1C2=C3C=C(C=C2)C4=CSC(=N4)CC(C(=O)N5CCCC(N5)C(=O)OCC(CC3=C1C6=C(N=CC(=C6)N7CCN(CC7)C)C(C)OC)(C)C)NC(=O)C8CC8C\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: RMC-6236\nDrug SMILES: NC(=O)N\nConcentration: 5 uM",
+        "D2_swap": "Drug name: RMC-6236\nDrug SMILES: CCC1(CC2CC(C3=C(CCN(C2)C1)C4=CC=CC=C4N3)(C5=C(C=C6C(=C5)C78CCN9C7C(C=CC9)(C(C(C8N6C=O)(C(=O)OC)O)OC(=O)C)CC)OC)C(=O)OC)O.OS(=O)(=O)O\nConcentration: 5 uM",
+        "D3": "Drug name: RMC-6236\nDrug SMILES: CCN1C2=C3C=C(C=C2)C4=CSC(=N4)CC(C(=O)N5CCCC(N5)C(=O)OCC(CC3=C1C6=C(N=CC(=C6)N7CCN(CC7)C)C(C)OC)(C)C)NC(=O)C8CC8C\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 15,
+      "triplet_index": 9,
+      "drug_name": "PF-06260933",
+      "name_tier": "code_named",
+      "canonical_smiles": "C1=CC(=CC=C1C2=C(N=CC(=C2)C3=CN=C(C=C3)N)N)Cl",
+      "concentration": "5 uM",
+      "moa_fine": "Other MAPK inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "MAP4K4",
+      "n_cells": 86,
+      "delta_l2_norm": 7.3707,
+      "mean_delta_pearson": 0.1395,
+      "in_m1_subset": false,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 5,
+        "donor_triplet_index": 23,
+        "donor_drug_name": "Alpelisib",
+        "donor_moa_fine": "PI3K/AKT inhibitor",
+        "donor_canonical_smiles": "CC1=C(SC(=N1)NC(=O)N2CCCC2C(=O)N)C3=CC(=NC=C3)C(C)(C)C(F)(F)F",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.008242,
+        "corr_true_resid_i_j": -0.021633
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: PF-06260933\nDrug SMILES: C1=CC(=CC=C1C2=C(N=CC(=C2)C3=CN=C(C=C3)N)N)Cl\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: C1=CC(=CC=C1C2=C(N=CC(=C2)C3=CN=C(C=C3)N)N)Cl\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: PF-06260933\nDrug SMILES: O=C(O)c1ccccc1O\nConcentration: 5 uM",
+        "D2_swap": "Drug name: PF-06260933\nDrug SMILES: CC1=C(SC(=N1)NC(=O)N2CCCC2C(=O)N)C3=CC(=NC=C3)C(C)(C)C(F)(F)F\nConcentration: 5 uM",
+        "D3": "Drug name: PF-06260933\nDrug SMILES: C1=CC(=CC=C1C2=C(N=CC(=C2)C3=CN=C(C=C3)N)N)Cl\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 16,
+      "triplet_index": 13,
+      "drug_name": "MK-3903",
+      "name_tier": "code_named",
+      "canonical_smiles": "CC1=C(C=C(C=C1)OC2=NC3=C(N2)C=C(C(=C3)C4=CC=C(C=C4)C5=CC=CC=C5)Cl)C(=O)O",
+      "concentration": "5 uM",
+      "moa_fine": "unclear",
+      "moa_broad": "activator/agonist",
+      "targets": "PRKAA1",
+      "n_cells": 70,
+      "delta_l2_norm": 7.1689,
+      "mean_delta_pearson": 0.1003,
+      "in_m1_subset": false,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 17,
+        "donor_triplet_index": 14,
+        "donor_drug_name": "TAK-733",
+        "donor_moa_fine": "MEK inhibitor",
+        "donor_canonical_smiles": "CN1C2=C(C(=C(C1=O)F)NC3=C(C=C(C=C3)I)F)C(=O)N(C=N2)CC(CO)O",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.3734,
+        "corr_true_resid_i_j": 0.353799
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: MK-3903\nDrug SMILES: CC1=C(C=C(C=C1)OC2=NC3=C(N2)C=C(C(=C3)C4=CC=C(C=C4)C5=CC=CC=C5)Cl)C(=O)O\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CC1=C(C=C(C=C1)OC2=NC3=C(N2)C=C(C(=C3)C4=CC=C(C=C4)C5=CC=CC=C5)Cl)C(=O)O\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: MK-3903\nDrug SMILES: NC(=O)N\nConcentration: 5 uM",
+        "D2_swap": "Drug name: MK-3903\nDrug SMILES: CN1C2=C(C(=C(C1=O)F)NC3=C(C=C(C=C3)I)F)C(=O)N(C=N2)CC(CO)O\nConcentration: 5 uM",
+        "D3": "Drug name: MK-3903\nDrug SMILES: CC1=C(C=C(C=C1)OC2=NC3=C(N2)C=C(C(=C3)C4=CC=C(C=C4)C5=CC=CC=C5)Cl)C(=O)O\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 17,
+      "triplet_index": 14,
+      "drug_name": "TAK-733",
+      "name_tier": "code_named",
+      "canonical_smiles": "CN1C2=C(C(=C(C1=O)F)NC3=C(C=C(C=C3)I)F)C(=O)N(C=N2)CC(CO)O",
+      "concentration": "5 uM",
+      "moa_fine": "MEK inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "MAP2K1",
+      "n_cells": 139,
+      "delta_l2_norm": 7.1303,
+      "mean_delta_pearson": 0.2504,
+      "in_m1_subset": false,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 16,
+        "donor_triplet_index": 13,
+        "donor_drug_name": "MK-3903",
+        "donor_moa_fine": "unclear",
+        "donor_canonical_smiles": "CC1=C(C=C(C=C1)OC2=NC3=C(N2)C=C(C(=C3)C4=CC=C(C=C4)C5=CC=CC=C5)Cl)C(=O)O",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.3734,
+        "corr_true_resid_i_j": 0.353799
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: TAK-733\nDrug SMILES: CN1C2=C(C(=C(C1=O)F)NC3=C(C=C(C=C3)I)F)C(=O)N(C=N2)CC(CO)O\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CN1C2=C(C(=C(C1=O)F)NC3=C(C=C(C=C3)I)F)C(=O)N(C=N2)CC(CO)O\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: TAK-733\nDrug SMILES: NC(=O)N\nConcentration: 5 uM",
+        "D2_swap": "Drug name: TAK-733\nDrug SMILES: CC1=C(C=C(C=C1)OC2=NC3=C(N2)C=C(C(=C3)C4=CC=C(C=C4)C5=CC=CC=C5)Cl)C(=O)O\nConcentration: 5 uM",
+        "D3": "Drug name: TAK-733\nDrug SMILES: CN1C2=C(C(=C(C1=O)F)NC3=C(C=C(C=C3)I)F)C(=O)N(C=N2)CC(CO)O\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 18,
+      "triplet_index": 17,
+      "drug_name": "GSK1059615",
+      "name_tier": "code_named",
+      "canonical_smiles": "C1=CC2=NC=CC(=C2C=C1C=C3C(=O)NC(=O)S3)C4=CC=NC=C4",
+      "concentration": "5 uM",
+      "moa_fine": "PI3K/AKT inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "PIK3CA, PIK3CB, PIK3CD, PIK3CG, MTOR",
+      "n_cells": 350,
+      "delta_l2_norm": 7.047,
+      "mean_delta_pearson": 0.1591,
+      "in_m1_subset": false,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 12,
+        "donor_triplet_index": 3,
+        "donor_drug_name": "NG25",
+        "donor_moa_fine": "Other MAPK inhibitor",
+        "donor_canonical_smiles": "CCN1CCN(CC1)CC2=C(C=C(C=C2)NC(=O)C3=CC(=C(C=C3)C)OC4=C5C=CNC5=NC=C4)C(F)(F)F",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.362642,
+        "corr_true_resid_i_j": 0.323101
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: GSK1059615\nDrug SMILES: C1=CC2=NC=CC(=C2C=C1C=C3C(=O)NC(=O)S3)C4=CC=NC=C4\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: C1=CC2=NC=CC(=C2C=C1C=C3C(=O)NC(=O)S3)C4=CC=NC=C4\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: GSK1059615\nDrug SMILES: O=C(O)c1ccccc1O\nConcentration: 5 uM",
+        "D2_swap": "Drug name: GSK1059615\nDrug SMILES: CCN1CCN(CC1)CC2=C(C=C(C=C2)NC(=O)C3=CC(=C(C=C3)C)OC4=C5C=CNC5=NC=C4)C(F)(F)F\nConcentration: 5 uM",
+        "D3": "Drug name: GSK1059615\nDrug SMILES: C1=CC2=NC=CC(=C2C=C1C=C3C(=O)NC(=O)S3)C4=CC=NC=C4\nConcentration: 0.05 uM"
+      }
+    },
+    {
+      "panel_idx": 19,
+      "triplet_index": 25,
+      "drug_name": "AZD-7648",
+      "name_tier": "code_named",
+      "canonical_smiles": "CC1=CC2=NC=NN2C=C1NC3=NC=C4C(=N3)N(C(=O)N4C)C5CCOCC5",
+      "concentration": "5 uM",
+      "moa_fine": "DNA synthesis/repair inhibitor",
+      "moa_broad": "inhibitor/antagonist",
+      "targets": "PRKDC",
+      "n_cells": 72,
+      "delta_l2_norm": 6.7078,
+      "mean_delta_pearson": 0.2408,
+      "in_m1_subset": false,
+      "in_s1_subset": false,
+      "d2_swap": {
+        "donor_panel_idx": 13,
+        "donor_triplet_index": 5,
+        "donor_drug_name": "BAY1125976",
+        "donor_moa_fine": "PI3K/AKT inhibitor",
+        "donor_canonical_smiles": "C1CC(C1)(C2=CC=C(C=C2)C3=C(N4C(=N3)C=CC(=N4)C(=O)N)C5=CC=CC=C5)N",
+        "different_moa": true,
+        "corr_true_delta_i_j": 0.015609,
+        "corr_true_resid_i_j": -0.01396
+      },
+      "d3_conc_shift": {
+        "primary_100x_conc": "0.05 uM",
+        "primary_factor": 0.01,
+        "alt_100x_up_conc": "500 uM"
+      },
+      "perturbation_texts": {
+        "D0": "Drug name: AZD-7648\nDrug SMILES: CC1=CC2=NC=NN2C=C1NC3=NC=C4C(=N3)N(C(=O)N4C)C5CCOCC5\nConcentration: 5 uM",
+        "D1": "Drug name: Compound_X\nDrug SMILES: CC1=CC2=NC=NN2C=C1NC3=NC=C4C(=N3)N(C(=O)N4C)C5CCOCC5\nConcentration: 5 uM",
+        "D2_decoy": "Drug name: AZD-7648\nDrug SMILES: O=C(O)c1ccccc1O\nConcentration: 5 uM",
+        "D2_swap": "Drug name: AZD-7648\nDrug SMILES: C1CC(C1)(C2=CC=C(C=C2)C3=C(N4C(=N3)C=CC(=N4)C(=O)N)C5=CC=CC=C5)N\nConcentration: 5 uM",
+        "D3": "Drug name: AZD-7648\nDrug SMILES: CC1=CC2=NC=NN2C=C1NC3=NC=C4C(=N3)N(C(=O)N4C)C5CCOCC5\nConcentration: 0.05 uM"
+      }
+    }
+  ]
+}

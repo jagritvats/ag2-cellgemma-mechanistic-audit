@@ -1,0 +1,49 @@
+{
+  "variance_permanova": {
+    "n_samples": 5385,
+    "n_dims": 256,
+    "n_conditions": 2,
+    "n_batches": 8,
+    "ss_total": 118.84339782456695,
+    "r2_condition_marginal": 0.2645899630192675,
+    "r2_batch_marginal": 0.021281226751614826,
+    "r2_joint_additive": 0.28595527873981175,
+    "r2_residual": 0.7140447212601883,
+    "semipartial_r2_condition_given_batch": 0.2646740519881969,
+    "semipartial_r2_batch_given_condition": 0.021365315720544217,
+    "partial_r2_condition_given_batch": 0.2704291153113769,
+    "partial_r2_batch_given_condition": 0.029052249284305026,
+    "r2_ratio_condition_to_batch_marginal": 12.433022123557343,
+    "partial_r2_ratio_condition_to_batch": 9.308371020259404,
+    "permanova_condition_oneway_F": 1936.7260430388071,
+    "permanova_condition_oneway_p": 0.001996007984031936,
+    "permanova_batch_oneway_F": 16.70247140170241,
+    "permanova_batch_oneway_p": 0.001996007984031936,
+    "permanova_condition_given_batch_F": 1992.7151075038419,
+    "permanova_condition_given_batch_p": 0.001996007984031936,
+    "permanova_batch_given_condition_F": 22.979740602828297,
+    "permanova_batch_given_condition_p": 0.001996007984031936,
+    "n_permutations": 500,
+    "conditional_perm_stratified_cond_within_batch": true,
+    "conditional_perm_stratified_batch_within_cond": true
+  },
+  "silhouette": {
+    "silhouette_condition_euclidean": 0.23745861686305025,
+    "silhouette_batch_euclidean": -0.005620229724001888,
+    "silhouette_condition_cosine": 0.37297442798533903,
+    "silhouette_batch_cosine": -0.019633155933792914
+  },
+  "centroid_displacement": {
+    "delta_perturbation_l2": 0.1529212336585235,
+    "delta_batch_l2": 0.03477367060159534,
+    "centroid_displacement_snr": 4.397615523841415,
+    "delta_perturbation_rms": 0.07646061682926175,
+    "delta_batch_rms": 0.023292954556472678,
+    "centroid_rms_snr": 3.2825641179991387,
+    "delta_batch_within_cond_l2": 0.03926771525176644,
+    "paired_mean_shift_l2": 0.15386062531892772,
+    "paired_per_donor_shift_l2_mean": 0.15524539566640094,
+    "paired_shift_cosine_consistency": 0.9910344686487286,
+    "paired_centroid_displacement_snr": 3.9182474542367562
+  }
+}

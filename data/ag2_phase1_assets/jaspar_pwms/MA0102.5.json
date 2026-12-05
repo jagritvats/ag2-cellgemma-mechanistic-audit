@@ -1,0 +1,90 @@
+{
+  "matrix_id": "MA0102.5",
+  "name": "CEBPA",
+  "base_id": "MA0102",
+  "version": 5,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0102.5.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA0102/versions",
+  "sites_url": null,
+  "pfm": {
+    "A": [
+      54374.0,
+      869.0,
+      1002.0,
+      9252.0,
+      1148.0,
+      62409.0,
+      6095.0,
+      71916.0,
+      75177.0,
+      4506.0
+    ],
+    "C": [
+      7284.0,
+      826.0,
+      282.0,
+      936.0,
+      75124.0,
+      3535.0,
+      61538.0,
+      5655.0,
+      1034.0,
+      16193.0
+    ],
+    "G": [
+      12772.0,
+      722.0,
+      2365.0,
+      57887.0,
+      678.0,
+      6751.0,
+      1583.0,
+      340.0,
+      1381.0,
+      7312.0
+    ],
+    "T": [
+      4573.0,
+      76586.0,
+      75354.0,
+      10928.0,
+      2053.0,
+      6308.0,
+      9787.0,
+      1092.0,
+      1411.0,
+      50992.0
+    ]
+  },
+  "class": [
+    "Basic leucine zipper factors (bZIP)"
+  ],
+  "family": [
+    "CEBP-related"
+  ],
+  "tfe_id": [],
+  "medline": [
+    "8632009"
+  ],
+  "pazar_tf_id": [],
+  "remap_tf_name": "CEBPA",
+  "source": "ReMap",
+  "tax_group": "vertebrates",
+  "type": "ChIP-seq",
+  "tfe_ids": [],
+  "pubmed_ids": [
+    "8632009"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+    "P49715"
+  ],
+  "species": [
+    {
+      "tax_id": 9606,
+      "name": "Homo sapiens"
+    }
+  ],
+  "tffm": null
+}

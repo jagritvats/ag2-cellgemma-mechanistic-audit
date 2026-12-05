@@ -1,0 +1,46 @@
+{
+  "api_tensor_shape": [
+    131072,
+    4
+  ],
+  "nnz_channels_per_bp_counts": {
+    "0": 18,
+    "1": 131054
+  },
+  "already_masked_to_reference_base": true,
+  "doc_gauge_note": "AlphaGenome 2 InputGradientsOutput.gradients is returned server-side as (mean-centered input gradient) * (one-hot reference sequence): only the 1 reference base channel is non-zero per bp (alt base channels are 0.0). Exact non-linear alt-vs-ref variant effects therefore come from paired score_variant(ctrl vs stim).",
+  "channel_order_verification": {
+    "region": "chr1:1001045-1001244",
+    "n_single_nnz_in_200bp": 200,
+    "mapping_matches": {
+      "ACGT": "200/200",
+      "ACGT_test_TGCA": "0/200"
+    },
+    "channel_to_base_counts": {
+      "0": {
+        "A": 25,
+        "C": 0,
+        "G": 0,
+        "T": 0
+      },
+      "1": {
+        "A": 0,
+        "C": 59,
+        "G": 0,
+        "T": 0
+      },
+      "2": {
+        "A": 0,
+        "C": 0,
+        "G": 68,
+        "T": 0
+      },
+      "3": {
+        "A": 0,
+        "C": 0,
+        "G": 0,
+        "T": 48
+      }
+    }
+  }
+}

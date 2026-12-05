@@ -1,0 +1,103 @@
+{
+  "matrix_id": "MA0772.2",
+  "name": "IRF7",
+  "base_id": "MA0772",
+  "version": 2,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0772.2.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA0772/versions",
+  "sites_url": null,
+  "pfm": {
+    "A": [
+      97.0,
+      36.0,
+      957.0,
+      957.0,
+      957.0,
+      279.0,
+      8.0,
+      30.0,
+      957.0,
+      957.0,
+      957.0,
+      1184.0,
+      160.0
+    ],
+    "C": [
+      957.0,
+      67.0,
+      3.0,
+      0.0,
+      2.0,
+      156.0,
+      582.0,
+      3.0,
+      16.0,
+      3.0,
+      10.0,
+      957.0,
+      153.0
+    ],
+    "G": [
+      50.0,
+      957.0,
+      1.0,
+      0.0,
+      1.0,
+      505.0,
+      2.0,
+      957.0,
+      4.0,
+      3.0,
+      7.0,
+      1235.0,
+      31.0
+    ],
+    "T": [
+      46.0,
+      90.0,
+      0.0,
+      1.0,
+      1.0,
+      17.0,
+      375.0,
+      7.0,
+      5.0,
+      1.0,
+      41.0,
+      301.0,
+      804.0
+    ]
+  },
+  "class": [
+    "Tryptophan cluster factors"
+  ],
+  "family": [
+    "Interferon-regulatory factors"
+  ],
+  "tfe_id": [],
+  "medline": [
+    "10938111"
+  ],
+  "pazar_tf_id": [],
+  "comment": "Data is from Taipale HTSELEX DBD (2013)",
+  "remap_tf_name": "IRF7",
+  "source": "23332764",
+  "tax_group": "vertebrates",
+  "type": "HT-SELEX",
+  "tfe_ids": [],
+  "pubmed_ids": [
+    "10938111"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+    "Q92985"
+  ],
+  "species": [
+    {
+      "tax_id": 9606,
+      "name": "Homo sapiens"
+    }
+  ],
+  "tffm": null
+}

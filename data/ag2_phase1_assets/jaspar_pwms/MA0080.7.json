@@ -1,0 +1,102 @@
+{
+  "matrix_id": "MA0080.7",
+  "name": "Spi1",
+  "base_id": "MA0080",
+  "version": 7,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0080.7.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA0080/versions",
+  "sites_url": null,
+  "pfm": {
+    "A": [
+      66531.0,
+      82280.0,
+      81461.0,
+      8636.0,
+      89952.0,
+      4077.0,
+      2028.0,
+      102012.0,
+      99529.0,
+      7616.0,
+      16997.0,
+      9972.0,
+      23194.0
+    ],
+    "C": [
+      6863.0,
+      5758.0,
+      2330.0,
+      12201.0,
+      2594.0,
+      550.0,
+      831.0,
+      1095.0,
+      958.0,
+      7067.0,
+      3716.0,
+      6075.0,
+      11577.0
+    ],
+    "G": [
+      22807.0,
+      10614.0,
+      10220.0,
+      79986.0,
+      9636.0,
+      99360.0,
+      101383.0,
+      1063.0,
+      1822.0,
+      89140.0,
+      5128.0,
+      83385.0,
+      57669.0
+    ],
+    "T": [
+      8997.0,
+      6546.0,
+      11187.0,
+      4375.0,
+      3016.0,
+      1211.0,
+      956.0,
+      1028.0,
+      2889.0,
+      1375.0,
+      79357.0,
+      5766.0,
+      12758.0
+    ]
+  },
+  "class": [
+    "Tryptophan cluster factors"
+  ],
+  "family": [
+    "Ets-related"
+  ],
+  "tfe_id": [],
+  "medline": [
+    "7624145"
+  ],
+  "pazar_tf_id": [],
+  "centrality_logp": "2576.09",
+  "remap_tf_name": "Spi1",
+  "source": "ReMap",
+  "tax_group": "vertebrates",
+  "tfe_ids": [],
+  "pubmed_ids": [
+    "7624145"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+    "P17433"
+  ],
+  "species": [
+    {
+      "tax_id": 10090,
+      "name": "Mus musculus"
+    }
+  ],
+  "tffm": null
+}

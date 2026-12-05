@@ -1,0 +1,90 @@
+{
+  "gene": "MX1",
+  "ensembl_id": "ENSG00000157601",
+  "interval": "chr21:41360664-41491736:.",
+  "variant": "chr21:41426246:A>C",
+  "phase0_scalar_score": {
+    "ctrl": 4.7471923828125,
+    "stim": 7.24013090133667
+  },
+  "conditions": {
+    "ctrl": {
+      "values_shape": [
+        4,
+        2
+      ],
+      "track_metadata": [
+        {
+          "name": "scRNA-seq_cd14_ctrl",
+          "strand": "+",
+          "biosample_curie": "",
+          "imputation_mode": "",
+          "biosample_type": "unspecified",
+          "biosample_name": "cd14_ctrl",
+          "Assay title": "scRNA-seq"
+        },
+        {
+          "name": "scRNA-seq_cd14_ctrl",
+          "strand": "-",
+          "biosample_curie": "",
+          "imputation_mode": "",
+          "biosample_type": "unspecified",
+          "biosample_name": "cd14_ctrl",
+          "Assay title": "scRNA-seq"
+        }
+      ],
+      "score_variant_raw_score": -0.1750640869140625,
+      "y_ref_cpm": 114.6100845336914,
+      "y_alt_cpm": 96.2039566040039,
+      "linear_delta_cpm": -18.4061279296875,
+      "ln_y_ref": 4.741535798085261,
+      "ln_y_ref_plus1": 4.750223188884017,
+      "log2_y_ref": 6.8405901820951,
+      "log2_y_ref_plus1": 6.853123437718729,
+      "ln_ratio": -0.1750653123196224,
+      "ln_ratio_plus1": -0.17341177244357286,
+      "log2_ratio": -0.2525658579151968,
+      "log2_ratio_plus1": -0.250180304136108,
+      "log2_ratio_plus_1e3": -0.25256344957931226
+    },
+    "stim": {
+      "values_shape": [
+        4,
+        2
+      ],
+      "track_metadata": [
+        {
+          "name": "scRNA-seq_cd14_stim",
+          "strand": "+",
+          "biosample_curie": "",
+          "imputation_mode": "",
+          "biosample_type": "unspecified",
+          "biosample_name": "cd14_stim",
+          "Assay title": "scRNA-seq"
+        },
+        {
+          "name": "scRNA-seq_cd14_stim",
+          "strand": "-",
+          "biosample_curie": "",
+          "imputation_mode": "",
+          "biosample_type": "unspecified",
+          "biosample_name": "cd14_stim",
+          "Assay title": "scRNA-seq"
+        }
+      ],
+      "score_variant_raw_score": -0.09879922866821289,
+      "y_ref_cpm": 1400.2130126953125,
+      "y_alt_cpm": 1268.4873046875,
+      "linear_delta_cpm": -131.7257080078125,
+      "ln_y_ref": 7.244379655954643,
+      "ln_y_ref_plus1": 7.245093578102442,
+      "log2_y_ref": 10.451430603962658,
+      "log2_y_ref_plus1": 10.452460575904869,
+      "ln_ratio": -0.09879928509506887,
+      "ln_ratio_plus1": -0.09872517725387174,
+      "log2_ratio": -0.14253723865003073,
+      "log2_ratio_plus1": -0.14243032363504465,
+      "log2_ratio_plus_1e3": -0.14253713165477527
+    }
+  }
+}

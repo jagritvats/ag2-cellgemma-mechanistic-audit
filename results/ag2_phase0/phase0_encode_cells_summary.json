@@ -1,0 +1,7 @@
+{
+  "n_cells": 5385,
+  "latent_dim": 256,
+  "delta_ifn_centroid_l2": 0.15292125940322876,
+  "mean_within_cond_donor_centroid_l2": 0.03926771619756307,
+  "snr_ifn_over_donor": 3.8943252679594074
+}

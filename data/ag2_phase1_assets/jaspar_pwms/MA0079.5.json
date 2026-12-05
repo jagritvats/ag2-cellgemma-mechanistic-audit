@@ -1,0 +1,94 @@
+{
+  "matrix_id": "MA0079.5",
+  "name": "SP1",
+  "base_id": "MA0079",
+  "version": 5,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0079.5.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA0079/versions",
+  "sites_url": null,
+  "pfm": {
+    "A": [
+      1.05485,
+      1.05485,
+      1.05485,
+      1.05485,
+      266.878,
+      1.05485,
+      1.05485,
+      254.219,
+      161.392
+    ],
+    "C": [
+      1.05485,
+      1.05485,
+      1.05485,
+      1.05485,
+      731.013,
+      1.05485,
+      85.443,
+      51.6878,
+      1.05485
+    ],
+    "G": [
+      950.422,
+      996.835,
+      996.835,
+      996.835,
+      1.05485,
+      996.835,
+      912.447,
+      659.283,
+      836.498
+    ],
+    "T": [
+      47.4684,
+      1.05485,
+      1.05485,
+      1.05485,
+      1.05485,
+      1.05485,
+      1.05485,
+      34.8101,
+      1.05485
+    ]
+  },
+  "class": [
+    "C2H2 zinc finger factors"
+  ],
+  "family": [
+    "Three-zinc finger Kruppel-related"
+  ],
+  "tfe_id": [],
+  "medline": [
+    "22021377"
+  ],
+  "pazar_tf_id": [],
+  "remap_tf_name": "SP1",
+  "source": "27852650",
+  "tax_group": "vertebrates",
+  "type": "ChIP-seq",
+  "tfe_ids": [],
+  "pubmed_ids": [
+    "22021377"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+    "P08047"
+  ],
+  "species": [
+    {
+      "tax_id": 9606,
+      "name": "Homo sapiens"
+    }
+  ],
+  "tffm": {
+    "tffm_id": "TFFM0712.1",
+    "base_id": "TFFM0712",
+    "version": 1,
+    "log_p_1st_order": 1914.66,
+    "log_p_detailed": 2422.74,
+    "experiment_name": "REMAP_2020_Mmusculus",
+    "tffm_url": "https://jaspar.elixir.no/api/v1/tffm/TFFM0712.1/"
+  }
+}

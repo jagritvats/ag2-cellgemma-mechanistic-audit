@@ -1,0 +1,123 @@
+{
+  "n_total_aligned_cells": 29065,
+  "n_total_singlets": 24679,
+  "n_cd14_singlets_total": 5385,
+  "n_cd14_ctrl_total": 2785,
+  "n_cd14_stim_total": 2600,
+  "n_cond_ctrl": 256,
+  "n_cond_stim": 256,
+  "n_eval_ctrl": 2529,
+  "n_eval_stim": 2344,
+  "donors_cond_ctrl": {
+    "101": 18,
+    "107": 19,
+    "1015": 72,
+    "1016": 34,
+    "1039": 12,
+    "1244": 38,
+    "1256": 36,
+    "1488": 27
+  },
+  "donors_cond_stim": {
+    "101": 25,
+    "107": 17,
+    "1015": 66,
+    "1016": 32,
+    "1039": 16,
+    "1244": 29,
+    "1256": 37,
+    "1488": 34
+  },
+  "donors_eval_ctrl": {
+    "101": 184,
+    "107": 190,
+    "1015": 707,
+    "1016": 335,
+    "1039": 114,
+    "1244": 377,
+    "1256": 354,
+    "1488": 268
+  },
+  "donors_eval_stim": {
+    "101": 228,
+    "107": 152,
+    "1015": 605,
+    "1016": 297,
+    "1039": 149,
+    "1244": 261,
+    "1256": 338,
+    "1488": 314
+  },
+  "raw_umi_integer_verified": true,
+  "gene_mapping_audit": {
+    "n_raw_genes": 35635,
+    "n_valid_ensg_prefix": 35635,
+    "n_duplicate_ensg_rows": 0,
+    "n_duplicate_symbol_rows": 4324,
+    "n_kept_unique_ensg": 35635,
+    "canonical_5_isgs": {
+      "ISG15": [
+        "ENSG00000187608"
+      ],
+      "IFIT1": [
+        "ENSG00000185745"
+      ],
+      "MX1": [
+        "ENSG00000157601"
+      ],
+      "OAS1": [
+        "ENSG00000089127"
+      ],
+      "CXCL10": [
+        "ENSG00000169245"
+      ]
+    }
+  },
+  "canonical_5_eval_lfc": [
+    {
+      "ensembl_id": "ENSG00000187608",
+      "gene_symbol": "ISG15",
+      "eval_ctrl_umi": 2780.0,
+      "eval_stim_umi": 271385.0,
+      "eval_ctrl_cpm": 493.2529910559748,
+      "eval_stim_cpm": 46622.65158052481,
+      "eval_log2fc_cpm1": 6.559668494346219
+    },
+    {
+      "ensembl_id": "ENSG00000169245",
+      "gene_symbol": "CXCL10",
+      "eval_ctrl_umi": 494.0,
+      "eval_stim_umi": 150481.0,
+      "eval_ctrl_cpm": 87.64999193584588,
+      "eval_stim_cpm": 25851.919717334982,
+      "eval_log2fc_cpm1": 8.18799100627629
+    },
+    {
+      "ensembl_id": "ENSG00000185745",
+      "gene_symbol": "IFIT1",
+      "eval_ctrl_umi": 140.0,
+      "eval_stim_umi": 22121.0,
+      "eval_ctrl_cpm": 24.840078686272115,
+      "eval_stim_cpm": 3800.282534453965,
+      "eval_log2fc_cpm1": 7.200731985610598
+    },
+    {
+      "ensembl_id": "ENSG00000089127",
+      "gene_symbol": "OAS1",
+      "eval_ctrl_umi": 525.0,
+      "eval_stim_umi": 9179.0,
+      "eval_ctrl_cpm": 93.15029507352043,
+      "eval_stim_cpm": 1576.9085205801252,
+      "eval_log2fc_cpm1": 4.06690414079462
+    },
+    {
+      "ensembl_id": "ENSG00000157601",
+      "gene_symbol": "MX1",
+      "eval_ctrl_umi": 309.0,
+      "eval_stim_umi": 10825.0,
+      "eval_ctrl_cpm": 54.82560224327202,
+      "eval_stim_cpm": 1859.6834878831955,
+      "eval_log2fc_cpm1": 5.058761946134321
+    }
+  ]
+}
