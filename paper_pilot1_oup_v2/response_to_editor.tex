@@ -1,0 +1,112 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[top=0.8in,bottom=0.8in,left=0.8in,right=0.8in,headheight=18pt,headsep=10pt]{geometry}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=oupnavy,citecolor=oupnavy,urlcolor=oupnavy]{hyperref}
+
+\definecolor{oupnavy}{HTML}{002147}
+\definecolor{oupblue}{HTML}{1B4F72}
+\definecolor{ouprule}{HTML}{B8C4D0}
+\definecolor{oupbg}{HTML}{F4F7FA}
+\definecolor{oupmuted}{HTML}{4A5568}
+
+\titleformat{\section}
+  {\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{oupnavy}}
+  {}{0pt}{}
+  [\vspace{-4pt}\textcolor{ouprule}{\rule{\linewidth}{0.5pt}}]
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt plus 1pt minus 1pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ouprule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\scriptsize\textcolor{oupmuted}{Response to the Associate Editor --- Resubmission Linked to BIOADV-2026-804}}
+\fancyhead[R]{\sffamily\scriptsize\textcolor{oupmuted}{Vats}}
+\fancyfoot[C]{\sffamily\scriptsize\textcolor{oupmuted}{\thepage}}
+
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+
+\begin{document}
+
+\vspace*{-14pt}
+{\sffamily\footnotesize\bfseries\textcolor{oupblue}{POINT-BY-POINT RESPONSE TO THE ASSOCIATE EDITOR}\hfill\textcolor{oupmuted}{\textit{Bioinformatics Advances} --- Linked to BIOADV-2026-804}}\par
+\vspace{2pt}
+\textcolor{oupnavy}{\rule{\textwidth}{1.4pt}}\par
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{12.5}{15.5}\selectfont\textcolor{oupnavy}{Why Single-Cell-Conditioned DNA Models Rewire Regulatory Motifs Yet Struggle on Response-eQTLs: A Mechanistic Audit of AlphaGenome~2}\par}
+\vspace{4pt}
+{\sffamily\fontsize{9.5}{11}\selectfont\textbf{Author:} Jagrit Vats (Independent Researcher, Bengaluru, India; ORCID: \href{https://orcid.org/0009-0007-6256-031X}{0009-0007-6256-031X})}\par
+\vspace{2pt}
+{\sffamily\footnotesize\textcolor{oupmuted}{\textbf{Prior Manuscript ID:} BIOADV-2026-804 \quad|\quad \textbf{Previous Title:} \textit{Cis-Regulatory Rewiring and Log-Space Baseline Dilution Resolve the AlphaGenome 2 Cell-Conditioning Paradox}}}\par
+\vspace{4pt}
+\textcolor{ouprule}{\rule{\textwidth}{0.6pt}}\par
+\vspace{6pt}
+
+Dear Associate Editor and Editorial Office,
+
+Thank you very much for your constructive assessment of our prior submission (\textbf{BIOADV-2026-804}) and for the invitation to submit a substantially rewritten manuscript. We carefully reflected on your central feedback:
+
+\begin{quote}
+\itshape ``The manuscript is written in a highly technical manner, making it difficult to assess the significance of the work and its suitability for Bioinformatics Advances. We would welcome a resubmission in which the manuscript has been substantially rewritten to improve its clarity and accessibility to a broader bioinformatics audience.''
+\end{quote}
+
+We completely agree. Our original draft relied heavily on software API identifiers, shorthand arm codes, and dense inline statistical strings that obscured both the biological story and the practical relevance of our findings for the broader bioinformatics community. Rather than performing a light copy-edit, we have \textbf{substantially rewritten the manuscript from the ground up} while keeping every underlying empirical measurement 100\% faithful to our primary data and verification suite.
+
+\section*{Summary of Major Changes Made for Broad-Audience Readability}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=4pt]
+  \item \textbf{Clearer, Broad-Audience Title:} We updated the title from \textit{``Cis-Regulatory Rewiring and Log-Space Baseline Dilution Resolve the AlphaGenome 2 Cell-Conditioning Paradox''} to \textit{``Why Single-Cell-Conditioned DNA Models Rewire Regulatory Motifs Yet Struggle on Response-eQTLs: A Mechanistic Audit of AlphaGenome 2.''} The new title states the exact biological puzzle and significance in plain language while remaining clearly connected to \textbf{BIOADV-2026-804}.
+  \item \textbf{Jargon-Free Structured Abstract (214 Words):} We rewrote the structured abstract (\textbf{Motivation}, \textbf{Results}, \textbf{Availability}) to remove all raw SDK enums, function names, and internal shorthand (such as \texttt{SC\_GENE\_EXPRESSION\_DENOISED}, \texttt{GeneMaskLFCScorer}, \texttt{FOLD\_1}, \texttt{isg\_up}, and \texttt{Arm~A--D}). The abstract now presents a concise three-part narrative: why single-cell conditioning matters, the two structural bottlenecks that resolve the response-eQTL paradox, and the practical value for bioinformaticians.
+  \item \textbf{Plain-English Framing and Significance in the Introduction:} Section~1 now opens from the broad computational genomics challenge of adapting static DNA-to-expression models to perturbed human cell states, explains the He et al.~(2026) paradox in accessible language, contrasts two intuitive hypotheses (a ``global volume-knob'' shortcut versus genuine regulatory rewiring masked by log-scale dilution and enhancer distance decay), and concludes with a three-bullet \textbf{Summary of Contributions and Practical Significance}.
+  \item \textbf{Intuitive Experimental Labels and Plain-English Methods Guide:} In Section~2, we replaced opaque ``Arm~A/B/C/D'' labels throughout the narrative with descriptive names---\textbf{Full Conditioning}, \textbf{Target-Gene Holdout}, \textbf{Cross-Validation Fold Holdout}, and \textbf{Single-Donor Conditioning}---and added a concise \emph{Plain-English Guide to Our Four Training-Free Diagnostics} explaining input-gradient rewiring energy, L2-normalized differential saliency, JASPAR motif AUROC with circular-shift permutations, and fine-mapped eQTLs in one clear sentence each. All exhaustive SDK enums, JASPAR accessions, eQTL Catalogue QTD dataset IDs, and command-line instructions were moved to \textbf{Supplementary Table~S2} (an explicit crosswalk between plain-English labels and code identifiers) and \textbf{Supplementary Notes~S1--S2}.
+  \item \textbf{Narrative-First Results, Box~1 Worked Example, and Rewritten Figure Captions:} Every Results subsection now begins with a plain-English biological question or takeaway before presenting numbers, and secondary statistics have been consolidated into Tables~1--4 to eliminate dense inline parentheticals. Crucially, we added \textbf{Box~1 (\textit{Worked Example: Why Log-Scale Dilution Inverts Variant Signs})} directly beneath Equation~1, using a simple three-line numerical illustration ($10 \rightarrow 100$ CPM baseline jump paired with a $-2 \rightarrow -10$ CPM variant effect) linked immediately to our real \textit{MX1} \texttt{rs464138} locus so any reader grasps sub-multiplicative dilution in seconds. All five figure captions and all four table headers were rewritten in plain English.
+  \item \textbf{Actionable Practical Guidelines in the Discussion:} Section~4 now includes a dedicated \textbf{Practical Guidelines for Bioinformaticians} subsection (Section~4.1) translating our audit into three concrete recommendations: (i)~normalizing differential saliency when auditing regulatory rewiring across expression shifts, (ii)~accounting for log-scale baseline dilution (and avoiding raw linear-CPM deltas as drop-in replacements for inverse-normal-transformed eQTL benchmarks), and (iii)~stratifying response-eQTL evaluations by promoter distance and active transcription factor motif overlap.
+\end{enumerate}
+
+\section*{Quantitative Readability and Integrity Audit}
+
+To verify that accessibility improved substantially without sacrificing scientific rigor, we ran an automated audit (\texttt{verify\_oup\_v2.py}) comparing the rewritten manuscript against our primary results archive:
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Quality Criterion} & \textbf{Prior Submission (BIOADV-2026-804)} & \textbf{Rewritten Resubmission} \\
+\midrule
+Raw SDK/code tokens in Title, Abstract, Intro & 5 occurrences (API enums, function calls) & \textbf{0 occurrences} \\
+Total code/jargon identifiers in main text & 140 occurrences across main text & \textbf{12 occurrences} (91\% reduction; Arm cross-refs only) \\
+Inline code-formatted spans (\texttt{\textbackslash texttt}) & 215 occurrences across main text & \textbf{9 occurrences} (96\% reduction; rsIDs/bases only) \\
+Main-text prose design labels & Opaque codes (\texttt{Arm A--D}, \texttt{isg\_up}, etc.) & Plain-English names + Supp.\ Table~S2 crosswalk \\
+Pedagogical dilution walkthrough & Equation only & \textbf{Box~1 Worked Example} + Equation~1 \\
+Practical benchmarking recommendations & Embedded in Discussion paragraphs & Dedicated \textbf{Section~4.1 (3 Practical Guidelines)} \\
+Abstract length (OUP limit: 250 words) & 218 words (dense API strings) & \textbf{214 words} (plain English, 0 SDK tokens) \\
+Main manuscript length (OUP limit: 8 pages) & 8 pages & \textbf{8 pages} (more open spacing, 0 warnings) \\
+Automated ground-truth numerical verification & 100\% verified against primary results & \textbf{100\% verified} (zero numerical discrepancies) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We hope that this thorough rewrite makes the biological significance, mathematical intuition, and practical utility of our audit immediately clear to the broad readership of \textit{Bioinformatics Advances}. Thank you again for your thoughtful guidance and consideration.
+
+\vspace{8pt}
+Sincerely,\\
+\textbf{Jagrit Vats}\\
+Independent Researcher, Bengaluru, India\\
+ORCID: \href{https://orcid.org/0009-0007-6256-031X}{0009-0007-6256-031X}
+
+\end{document}

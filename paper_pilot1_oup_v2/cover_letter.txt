@@ -1,0 +1,18 @@
+Dear Editors and Dr. Lina Ma,
+
+Please consider our substantially rewritten Original Article, "Why Single-Cell-Conditioned DNA Models Rewire Regulatory Motifs Yet Struggle on Response-eQTLs: A Mechanistic Audit of AlphaGenome 2," for publication in Bioinformatics Advances (Genome Analysis). Per Dr. Lina Ma's instructions, please link this resubmission to our prior manuscript ID BIOADV-2026-804 (previously titled "Cis-Regulatory Rewiring and Log-Space Baseline Dilution Resolve the AlphaGenome 2 Cell-Conditioning Paradox").
+
+In response to the Associate Editor's feedback on BIOADV-2026-804 (noting that the original version was written in a highly technical manner that made it difficult to assess its broader significance), we have substantially rewritten the entire manuscript for clarity and accessibility to the broad Bioinformatics Advances readership. Specifically, we removed raw software/API jargon from the Title, Abstract, and narrative prose; introduced plain-English experimental design names mapped cleanly to code identifiers in a new Supplementary Table S2; added an explicit Summary of Contributions and Practical Significance in the Introduction; added Box 1, a plain-English worked numerical example illustrating how natural-log baseline dilution flips response-eQTL interaction signs; streamlined the Results prose and rewrote all five figure captions in accessible language; and added a dedicated Practical Guidelines for Bioinformaticians subsection in the Discussion. A detailed Point-by-Point Response to the Associate Editor accompanies this submission.
+
+Every quantitative finding remains 100% faithful to our primary data and strictly training-free analysis pipeline. All code, summary artifacts, and our automated verification suite are publicly available under the Apache 2.0 license on GitHub (https://github.com/jagritvats/ag2-cellgemma-mechanistic-audit) and archived permanently on Zenodo (doi:10.5281/zenodo.24852435), in full compliance with the AlphaGenome 2 non-commercial API Terms of Service (zero raw AlphaGenome 2 output arrays or variant score dumps redistributed, and zero machine-learning models fitted to AlphaGenome 2 outputs).
+
+In accordance with Oxford University Press policy, our Acknowledgements section includes a complete disclosure of generative AI assistance (Google Antigravity CLI, version 1.5.25, model: Gemini 4 Neon; Google DeepMind) used for Python analysis scripting, code debugging, figure plotting, language editing, and LaTeX formatting; the author conceived the study, directed all analyses, verified all code and numerical outputs, and takes full responsibility for the manuscript. This manuscript is original, has not been published elsewhere, and is not under consideration by any other journal.
+
+Finally, because this work was conducted as unfunded independent research without institutional or grant support, I intend to request an Oxford University Press open-access APC waiver through the standard SciPris workflow if the manuscript is accepted for publication.
+
+Thank you very much for your time, guidance, and reconsideration of our work.
+
+Sincerely,
+Jagrit Vats
+Independent Researcher, Bengaluru, India
+ORCID: 0009-0007-6256-031X

@@ -1,0 +1,177 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[top=0.72in,bottom=0.72in,left=0.68in,right=0.68in,headheight=18pt,headsep=10pt]{geometry}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=oupnavy,citecolor=oupnavy,urlcolor=oupnavy]{hyperref}
+
+\definecolor{oupnavy}{HTML}{002147}
+\definecolor{oupblue}{HTML}{1B4F72}
+\definecolor{ouprule}{HTML}{B8C4D0}
+\definecolor{oupbg}{HTML}{F4F7FA}
+\definecolor{oupmuted}{HTML}{4A5568}
+
+\titleformat{\section}
+  {\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{oupnavy}}
+  {}{0pt}{}
+  [\vspace{-4pt}\textcolor{ouprule}{\rule{\linewidth}{0.5pt}}]
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt plus 1pt minus 1pt}
+
+\captionsetup{font={small,sf},labelfont={bf,color=oupnavy},labelsep=period,skip=5pt}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{oupbg},
+  frame=single,
+  rulecolor=\color{ouprule},
+  breaklines=true,
+  columns=fullflexible,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=4pt,
+  belowskip=4pt
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ouprule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\scriptsize\textcolor{oupmuted}{\textit{Bioinformatics Advances}, 2026 --- Supplementary Data}}
+\fancyhead[R]{\sffamily\scriptsize\textcolor{oupmuted}{Vats}}
+\fancyfoot[C]{\sffamily\scriptsize\textcolor{oupmuted}{S\thepage}}
+
+\fancypagestyle{suppfirst}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\sffamily\scriptsize\textcolor{oupmuted}{S\thepage}}%
+}
+
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+
+\begin{document}
+\thispagestyle{suppfirst}
+
+\vspace*{-12pt}
+{\sffamily\footnotesize\bfseries\textcolor{oupblue}{SUPPLEMENTARY DATA}\hfill\textcolor{oupmuted}{\textit{Bioinformatics Advances}, 2026, Original Article}}\par
+\vspace{2pt}
+\textcolor{oupnavy}{\rule{\textwidth}{1.4pt}}\par
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{12.8}{15.8}\selectfont\textcolor{oupnavy}{Why Single-Cell-Conditioned DNA Models Rewire Regulatory Motifs Yet Struggle on Response-eQTLs: A Mechanistic Audit of AlphaGenome~2}\par}
+\vspace{4pt}
+{\sffamily\fontsize{9.5}{11}\selectfont\textbf{Jagrit Vats}$^{1,*}$ \quad \textcolor{oupmuted}{\footnotesize $^{1}$Independent Researcher, Bengaluru, India \quad|\quad ORCID: \href{https://orcid.org/0009-0007-6256-031X}{0009-0007-6256-031X}}\par}
+\vspace{4pt}
+\textcolor{ouprule}{\rule{\textwidth}{0.6pt}}\par
+\vspace{6pt}
+
+\section*{Supplementary Table S1: Row-by-Row Audit of All 15 Proximal IFN/Viral Response-eQTLs}
+
+\begin{table}[h!]
+\centering
+\caption{Complete row-by-row audit of all 15 promoter-proximal ($\le 2\,$kb from canonical GRCh38 TSS) IFN/viral $\text{PIP}\ge 0.5$ response-eQTLs evaluated in CD14$^+$ monocytes under Full Conditioning (Arm~A). \texttt{Motif $10^{-4}$} indicates overlap within $\pm 10\,$bp of any of the seven canonical IFN-$\beta$ JASPAR PWMs ($p<10^{-4}$). Linear-CPM delta ratio ($|\Delta_{\text{lin,s}}|/|\Delta_{\text{lin,c}}|$) is reported strictly as a mechanistic diagnostic of sub-multiplicative baseline dilution ($\Delta_{\text{lin}} = e^{\text{scalar}}(e^{\text{raw}}-1)$), not as a drop-in predictor of INT-standardized eQTL Catalogue betas.}
+\label{tab:s1}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrlrrrrrrrrrrc@{}}
+\toprule
+\textbf{Gene} & \textbf{rsID} & \textbf{Dist} & \textbf{Motif $10^{-4}$ (TFs)} & \textbf{Naive} & \textbf{$\beta_{\text{ctrl}}$} & \textbf{$\beta_{\text{stim}}$} & \textbf{$\Delta\beta$} & \textbf{$s_{\text{ctrl}}$} & \textbf{$s_{\text{stim}}$} & \textbf{$\Delta s$} & \textbf{$|s_{\text{s}}|/|s_{\text{c}}|$} & \textbf{$|\Delta_{\text{lin}}|$} & \textbf{Log/Lin} \\
+ & & \textbf{(bp)} & & \textbf{PIP} & & & & & & & & \textbf{ratio} & \textbf{Sign} \\
+\midrule
+\textbf{PDGFRL} & rs2705051 & $-84$ & \textbf{YES} (IRF7,IRF9) & $0.000$ & unp. & $+0.581$ & $+0.581$ & $+0.0669$ & $+0.0820$ & $+0.0151$ & $1.23\times$ & $2.34\times$ & \textbf{Y / Y} \\
+\textbf{RSAD2} & rs75460609 & $-120$ & \textbf{YES} (STAT1::2,IRF9) & $0.000$ & unp. & $-1.369$ & $-1.369$ & $-1.0779$ & $-0.5515$ & $+0.5264$ & $0.51\times$ & $23.51\times$ & N / \textbf{Y} \\
+\textbf{GPR141} & rs73111399 & $-257$ & \textbf{YES} (IRF3) & $0.000$ & unp. & $+1.163$ & $+1.163$ & $+0.1301$ & $+0.2239$ & $+0.0938$ & $1.72\times$ & $2.85\times$ & \textbf{Y / Y} \\
+\textbf{TGM1} & rs941504 & $-1084$ & \textbf{YES} (IRF3) & $0.000$ & unp. & $+0.727$ & $+0.727$ & $-0.0134$ & $-0.0004$ & $+0.0130$ & $0.03\times$ & $0.06\times$ & \textbf{Y / Y} \\
+\textbf{APOBEC3A} & rs7292690 & $+1128$ & \textbf{YES} (IRF3) & $0.000$ & unp. & $-0.411$ & $-0.411$ & $-0.0059$ & $-0.0084$ & $-0.0025$ & $1.42\times$ & $2.38\times$ & \textbf{Y / Y} \\
+\textbf{IGFBP4} & rs10305283 & $+1695$ & \textbf{YES} (STAT1::2,STAT2) & $0.000$ & unp. & $-1.330$ & $-1.330$ & $-0.1863$ & $-0.4442$ & $-0.2579$ & $2.38\times$ & $4.02\times$ & \textbf{Y / Y} \\
+\midrule
+SFT2D1$^\dagger$ & rs34430737 & $+715$ & no (YES at $5\times 10^{-4}$) & $0.000$ & unp. & $+0.723$ & $+0.723$ & $+0.0287$ & $-0.0000$ & $-0.0287$ & $0.00\times$ & $0.00\times$ & N / N \\
+PLAC8 & rs17006484 & $-87$ & no & $0.000$ & unp. & $+0.828$ & $+0.828$ & $+0.1211$ & $+0.1138$ & $-0.0072$ & $0.94\times$ & $2.79\times$ & N / \textbf{Y} \\
+HES4 & rs116904365 & $-194$ & no & $0.000$ & unp. & $+0.585$ & $+0.585$ & $+0.0507$ & $+0.0357$ & $-0.0149$ & $0.71\times$ & $1.75\times$ & N / \textbf{Y} \\
+ARL5B & rs11015435 & $-288$ & no & $0.044$ & $-0.365$ & $-1.073$ & $-0.708$ & $-0.5652$ & $-0.4620$ & $+0.1032$ & $0.82\times$ & $1.40\times$ & N / \textbf{Y} \\
+IFITM3 & rs6421983 & $+466$ & no & $0.000$ & unp. & $-0.676$ & $-0.676$ & $+0.0064$ & $+0.0118$ & $+0.0054$ & $1.85\times$ & $13.91\times$ & N / N \\
+DEFB1 & rs2702877 & $-609$ & no & $0.000$ & unp. & $+0.054$ & $+0.054$ & $+0.0056$ & $-0.0039$ & $-0.0095$ & $0.70\times$ & $1.13\times$ & N / N \\
+ANXA5$^*$ & rs2306413 & $+642$ & no & $1.000^*$ & $-0.154$ & $-0.621$ & $-0.468$ & $-0.0302$ & $-0.0133$ & $+0.0168$ & $0.44\times$ & $0.35\times$ & N / N \\
+HAPLN3 & rs16942442 & $-757$ & no & $0.000$ & unp. & $-0.602$ & $-0.602$ & $+0.0056$ & $+0.0023$ & $-0.0033$ & $0.41\times$ & $1.04\times$ & \textbf{Y} / N \\
+FAM26F$^*$ & rs117361304 & $+1081$ & no & $1.000^*$ & $-0.891$ & $-1.396$ & $-0.505$ & $-0.8452$ & $-0.3734$ & $+0.4718$ & $0.44\times$ & $4.50\times$ & N / \textbf{Y} \\
+\bottomrule
+\multicolumn{14}{@{}p{0.99\textwidth}@{}}{\scriptsize $^\dagger$Matches \texttt{IRF1, STAT2} at $p<5\times 10^{-4}$ and $p<10^{-3}$. $^*$Stimulus-specific ($\text{naive PIP}<0.1$) in a primary monocyte dataset and paired amplifying reQTL ($\text{naive PIP}=1.0$) in Alasoo~2018. \texttt{unp.}: variant not present in paired naive credible set.}
+\end{tabular}%
+}
+\end{table}
+
+\newpage
+\section*{Supplementary Table S2: Crosswalk Between Main-Text Plain-English Terms and Code/SDK Identifiers}
+
+\begin{table}[ht!]
+\centering
+\caption{Exact correspondence between plain-English experimental labels used in the main manuscript and the software identifiers, API enums, and figure annotations in the public reproduction repository.}
+\label{tab:s2}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}p{3.5cm}p{5.1cm}>{\raggedright\arraybackslash}p{7.6cm}@{}}
+\toprule
+\textbf{Main-Text Term} & \textbf{Code / Figure Identifier} & \textbf{Exact AlphaGenome~2 SDK / Analysis Specification} \\
+\midrule
+Full Conditioning & \texttt{Arm A} & 155 genes; full 35,635-gene conditioning matrices; \texttt{ModelVersion.ALL\_FOLDS}; 310 gradient calls \\
+Target-Gene Holdout & \texttt{Arm B} & 155 genes; all 155 Arm~A \texttt{ENSG} columns dropped ($35{,}635 \rightarrow 35{,}480$); \texttt{ALL\_FOLDS}; 310 calls \\
+Cross-Validation Fold Holdout & \texttt{Arm C} & 30 stratified genes (15 ISGs, 10 constitutive, 5 downregulated); \texttt{ModelVersion.FOLD\_1}; 60 calls \\
+Single-Donor Conditioning & \texttt{Arm D} & 15 stratified genes $\times$ 2 single donors (\texttt{1015}, \texttt{1256}); 256 ctrl vs.\ 256 stim per donor; 60 calls \\
+Strongly induced ISGs & \texttt{isg\_up} & 80 protein-coding genes with held-out $\log_2\text{FC} \in [+3.75, +8.54]$ (median $+4.84$) \\
+Additional IFN reQTL genes & \texttt{reqtl\_extra} & 20 IFN-induced genes ($\log_2\text{FC} \in [+2.49, +3.64]$) carrying fine-mapped IFN/viral reQTLs \\
+Constitutive controls & \texttt{constitutive\_ctrl} & 35 stably expressed genes ($|\log_2\text{FC}| < 0.12$, lowest 8-donor RMS variance $\le 0.250$) \\
+Downregulated genes & \texttt{downregulated} & 20 strongly downregulated monocyte genes ($\log_2\text{FC} \in [-4.98, -2.83]$, median $-3.53$) \\
+Single-cell expression output & \texttt{SC\_GENE\_EXPRESSION\_DENOISED} & \texttt{OutputType.SC\_GENE\_EXPRESSION\_DENOISED}, \texttt{SEQUENCE\_LENGTH\_100KB} (131,072~bp) \\
+Input-gradient API call & \texttt{predict\_interval\_gradients\_batch} & Server-side reference-masked $(131{,}072, 4)$ \texttt{[A,C,G,T]} tensor; collapsed via $g = \sum_{b=0}^{3} G[:,b]$ \\
+Variant scoring call & \texttt{score\_variants} / \texttt{tidy\_scores} & \texttt{GeneMaskLFCScorer(SC\_GENE\_EXPRESSION\_DENOISED, DIFF\_SUM)}; returns $\ln(y_{\text{alt}}/y_{\text{ref}})$ \\
+Single-cell encoder & \texttt{encode\_cells()} & Encodes raw single-cell UMI count profiles into 256-dimensional conditioning embeddings \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Supplementary Note S1: Extended Methodological Details}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=2pt]
+  \item \textbf{Kang et al.~(2018) GSE96583 batch~2 preprocessing and donor stratification:} Raw UMI count matrices for GSM2560248 (control) and GSM2560249 (IFN-$\beta$ stimulated) were verified to contain non-negative integer counts across $35{,}635$ unique \texttt{ENSG} features. Normalizing the R-appended \texttt{-11} duplicate-barcode suffix in the published metadata table restored $100\%$ positional barcode alignment across $29{,}065$ cells ($24{,}679$ singlets; $5{,}385$ CD14$^+$ monocyte singlets: $2{,}785$ control, $2{,}600$ stimulated across 8 human donors). Largest-remainder proportional donor stratification (random seeds 42 and 43) reserved exactly $256$ control and $256$ stimulated cells strictly for \texttt{encode\_cells()} conditioning, leaving strictly disjoint held-out evaluation splits ($2{,}529$ control, $2{,}344$ stimulated; zero cell overlap). For resampling noise-floor quantification, two disjoint donor-stratified 256-cell replicates per condition (\texttt{ctrl\_A/B}, \texttt{stim\_A/B}) were evaluated across the five canonical ISGs (\textit{ISG15}, \textit{IFIT1}, \textit{MX1}, \textit{OAS1}, \textit{CXCL10}). For Single-Donor Conditioning (Arm~D), $256$ control and $256$ stimulated cells were sampled deterministically from donors \texttt{1015} ($779$ ctrl / $671$ stim available) and \texttt{1256} ($390$ / $375$ available).
+  \item \textbf{Ensembl GRCh38 coordinates and gradient decomposition:} Canonical GRCh38 primary-nuclear chromosomes (\texttt{chr1--22, chrX, chrY}), strand, biotype, and canonical transcript TSS coordinates were retrieved via two-step Ensembl REST \texttt{POST /lookup/id} queries. Exact $131{,}072\,$bp windows ($\text{TSS} \pm 65{,}536\,$bp) were constructed for every gene. From returned $(131{,}072, 4)$ reference-masked gradient tensors, 1D signed reference gradients $g = \sum_{b=0}^{3} G[:,b]$ were decomposed into optimal scalar projection $\alpha^* = \langle g_1, g_0\rangle / \|g_0\|_2^2$, L2 norm ratio $\|g_1\|_2/\|g_0\|_2$, signed cosine similarity $\cos(g_1, g_0)$, and orthogonal rewiring energy $1-\cos^2(g_1, g_0)$ across full (131~kb), proximal ($\pm 2\,$kb), and distal ($>2\,$kb) masks.
+  \item \textbf{eQTL Catalogue 17 monocyte/macrophage SuSiE archives:} Credible-set archives were downloaded directly from the eQTL Catalogue FTP spanning naive and IFN/viral/LPS-stimulated states: \texttt{QTD000001}, \texttt{QTD000006} (Alasoo~2018 macrophage naive/IFN-$\gamma$), \texttt{QTD000021} (BLUEPRINT monocyte), \texttt{QTD000081--QTD000084} (Fairfax~2014 monocyte naive/IFN-$\gamma$/LPS), \texttt{QTD000409}, \texttt{QTD000414}, \texttt{QTD000424}, \texttt{QTD000429} (Kim-Hellmuth~2017 monocyte naive/dsRNA/ssRNA/LPS), \texttt{QTD000595}, \texttt{QTD000596} (Quach~2016 monocyte naive/IAV), and \texttt{QTD000752--QTD000755} (Randolph~2021 monocyte naive/IAV). Strict filtering to variants within Arm~A $131{,}072\,$bp windows yielded $11{,}450$ credible-set records and $134$ unique $\text{PIP}\ge 0.5$ gene--variant pairs ($70$ IFN/viral reQTLs with paired naive $\text{PIP}<0.1$; $64$ naive/shared or LPS controls), of which $131/134$ matched the target gene in \texttt{tidy\_scores} ($67$ IFN/viral reQTLs, $64$ controls; 3 distal targets fell outside the variant's returned gene list; $105/105$ SNVs matched reconstructed GRCh38 reference alleles).
+  \item \textbf{JASPAR~2024 PWM accessions and exact threshold calibration:} Vertebrate CORE PFMs were fetched via the JASPAR REST API: IFN-$\beta$ TFs \texttt{STAT1} (\texttt{MA0137.4}), \texttt{STAT1::STAT2} (\texttt{MA0517.2}), \texttt{IRF1} (\texttt{MA0050.4}), \texttt{IRF7} (\texttt{MA0772.2}), \texttt{IRF9} (\texttt{MA0653.1}), \texttt{IRF3} (\texttt{MA1418.2}), \texttt{STAT2} (\texttt{MA1623.2}); negative controls \texttt{SPI1} (\texttt{MA0080.7}), \texttt{CEBPA} (\texttt{MA0102.5}), \texttt{CTCF} (\texttt{MA0139.2}), \texttt{SP1} (\texttt{MA0079.5}); and K562 erythroid TFs \texttt{GATA1} (\texttt{MA0035.5}), \texttt{GATA2} (\texttt{MA0036.4}), \texttt{GATA1::TAL1} (\texttt{MA0140.3}), \texttt{KLF1} (\texttt{MA0493.3}). Each PFM was converted to a Dirichlet-smoothed $\log_2$-odds PWM ($\text{GC}=0.42$, $\text{pseudocount}=\max(0.8, 0.01 \cdot \text{col\_sum})$) and calibrated for exact background $p$-value cutoffs ($p<10^{-4}$, $5\times 10^{-4}$, $10^{-3}$) via discrete dynamic-programming convolution. Non-overlapping hits were called by greedy peak suppression on both strands and tested against strided non-hit background windows via analytic Mann--Whitney U AUROC ($U/(n_1 n_0)$) and per-gene circular-shift permutations ($n=500$ monocytes; $n=2{,}000$ K562).
+  \item \textbf{Replogle et al.~(2022) K562 CRISPRi validation:} For latent embedding geometry, $5{,}705$ K562 cells spanning 20 active essential-gene perturbations plus non-targeting controls (NTC) across 48 GEM-group batches were encoded via \texttt{encode\_cells()}. For cis-regulatory gradient replication, all $108$ \textit{GATA1} CRISPRi knockdown cells were contrasted against $256$ NTC cells (seed 42) across $30$ lineage-defining genes ($15$ \texttt{erythroid\_down}, median observed $\log_2\text{FC}=-1.89$; $10$ \texttt{myeloid\_up}, $+3.72$; $5$ \texttt{constitutive\_ctrl}; $60$ gradient calls).
+\end{itemize}
+
+\section*{Supplementary Note S2: End-to-End Reproduction and AlphaGenome~2 Terms of Service}
+
+All analysis scripts and verification suites are released under the Apache~2.0 license at \url{https://github.com/jagritvats/ag2-cellgemma-mechanistic-audit} (Zenodo archive: \href{https://doi.org/10.5281/zenodo.24852435}{doi:10.5281/zenodo.24852435}). In strict compliance with the AlphaGenome~2 non-commercial API Terms of Service: (i)~zero machine-learning classifiers, regressors, or fitted estimators were trained on any AlphaGenome~2 output (\texttt{predict\_interval\_gradients}, \texttt{score\_variant}, or \texttt{encode\_cells}); (ii)~zero AlphaGenome~1 weights were used; and (iii)~zero raw per-gene gradient arrays or per-variant \texttt{score\_variant} dumps are redistributed in tracked repository paths (all raw API caches reside exclusively in gitignored \texttt{results/raw/} and \texttt{results/cache/}). Users supplying their own \texttt{ALPHAGENOME\_API\_KEY} under the AlphaGenome~2 Terms of Service can reproduce all Phase~0, Phase~1, and K562 analyses, tables, and figures end-to-end via:
+
+\begin{lstlisting}[language=bash]
+python src/ag2_conditioning/prepare_gse96583.py
+python src/ag2_conditioning/build_phase1_panel.py
+python src/ag2_conditioning/motif_enrichment.py
+python src/ag2_conditioning/fetch_monocyte_eqtls.py
+python src/ag2_conditioning/finalize_arm_a_panel.py
+python src/ag2_conditioning/phase1_run_gradients.py --arm all
+python src/ag2_conditioning/phase1_run_score_variant.py --arm A --mode all_pip50
+python src/ag2_conditioning/phase1_analyze.py --sv-mode all_pip50
+python src/ag2_conditioning/phase1_reviewer2_audit.py
+python src/ag2_conditioning/phase1_figures.py
+python paper_pilot1_oup_v2/verify_oup_v2.py
+\end{lstlisting}
+
+\end{document}

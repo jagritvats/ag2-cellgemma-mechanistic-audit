@@ -40,12 +40,13 @@ MAIN_LOG = OUP_DIR / "manuscript.log"
 SUPP_LOG = OUP_DIR / "supplementary_data.log"
 
 EXACT_AI_DISCLOSURE = (
-    "Google Antigravity (Gemini-based agentic coding and writing assistant) was used to "
-    "assist with Python analysis scripting, figure plotting, and LaTeX manuscript "
-    "editing/formatting. The author (Jagrit Vats) conceived the study, directed all "
-    "experimental design and methodological controls, programmatically verified every "
-    "reported statistic against primary experimental outputs, and takes full responsibility "
-    "for the accuracy and integrity of the manuscript."
+    r"\textbf{Use of AI tools:} Google Antigravity CLI (version~1.5.25, model: "
+    "Gemini~4~Neon; Google DeepMind) was used to assist with Python analysis scripting, "
+    "code debugging, figure plotting, language editing, and LaTeX formatting. No other "
+    "generative AI tools were used. The author (Jagrit Vats) conceived the study, "
+    "directed all experimental design and analysis decisions, reviewed and approved all "
+    "code, numerical results, and final wording, and takes full responsibility for the "
+    "content of the manuscript."
 )
 
 
